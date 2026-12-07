@@ -119,12 +119,13 @@ async function initializeScores() {
   window.setInterval(refreshScores, 15000);
 }
 
-
 function markSpotifySolved() {
   const challenge = document.querySelector("#spotify-challenge");
   challenge.setAttribute("data-complete", "");
   challenge.querySelector(".challenge-status").textContent = "Conclu\u00eddo";
   document.querySelector("#challenge-count").textContent = "1 / 7";
+  document.querySelector("#answer-row").hidden = true;
+  document.querySelector("#challenge").hidden = true;
 }
 
 binaryForm.addEventListener("submit", async (event) => {
@@ -139,17 +140,17 @@ binaryForm.addEventListener("submit", async (event) => {
   solvedAnswer = expectedAnswer;
   savePlayerSetting(spotifyAnswerKey, solvedAnswer);
   markSpotifySolved();
-  binaryStatus.textContent = "Resposta correta.";
   if (!player.value.trim() || !readPlayerSetting(playerIdKey) || !readPlayerSetting(playerTokenKey)) {
-    binaryStatus.textContent += " Entre no placar para registrar o ponto.";
+    registerStatus.textContent = "Resposta correta. Entre no placar para registrar o ponto.";
     return;
   }
 
   try {
     await syncPlayer(player.value.trim());
+    registerStatus.textContent = "";
     await refreshScores();
   } catch {
-    binaryStatus.textContent += " Confirme seu apelido para tentar salvar novamente.";
+    registerStatus.textContent = "Resposta correta. Confirme seu apelido para tentar salvar novamente.";
   }
 });
 
