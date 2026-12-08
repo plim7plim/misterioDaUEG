@@ -1,8 +1,11 @@
 "use strict";
 
 // Contador regressivo da semana, desenhado em pontos como o resto do site.
-// Para mudar a data de encerramento, troque só a linha abaixo (horário de Brasília).
-const fimDaSemana = new Date("2026-12-15T00:00:00-03:00");
+// A contagem fica parada em 7 dias enquanto inicioDaContagem for null.
+// Para começar, troque null pela data de início, por exemplo new Date("2026-12-14T08:00:00-03:00"):
+// o relógio passa a descer a partir daí e encerra 7 dias depois (horário de Brasília).
+const inicioDaContagem = null;
+const fimDaSemana = new Date((inicioDaContagem ? inicioDaContagem.getTime() : Date.now()) + 7 * 86400000);
 
 (function contador() {
   const header = document.querySelector("header");
@@ -35,7 +38,7 @@ const fimDaSemana = new Date("2026-12-15T00:00:00-03:00");
   quando.className = "contador-quando";
   const fimTexto = fimDaSemana.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })
     + " às " + String(fimDaSemana.getHours()).padStart(2, "0") + "h";
-  quando.textContent = "encerra em " + fimTexto;
+  quando.textContent = inicioDaContagem ? "encerra em " + fimTexto : "a contagem ainda não começou";
   topo.append(titulo, quando);
   const art = document.createElement("pre");
   art.className = "contador-pontos";
@@ -57,8 +60,9 @@ const fimDaSemana = new Date("2026-12-15T00:00:00-03:00");
   }
 
   function draw() {
-    const agora = Date.now();
-    const left = Math.max(0, fimDaSemana.getTime() - agora);
+    const parado = !inicioDaContagem || Date.now() < inicioDaContagem.getTime();
+    const agora = parado ? (inicioDaContagem ? inicioDaContagem.getTime() : Date.now()) : Date.now();
+    const left = parado ? 7 * 86400000 : Math.max(0, fimDaSemana.getTime() - agora);
     const total = Math.floor(left / 1000);
     const parts = [
       Math.floor(total / 86400),
@@ -85,6 +89,8 @@ const fimDaSemana = new Date("2026-12-15T00:00:00-03:00");
     const acesas = Math.round(passou * celulas);
     barra.innerHTML = "[ " + "●".repeat(acesas) + "<i>" + "·".repeat(celulas - acesas) + "</i> ] "
       + Math.round(passou * 100) + "% da semana já passou";
+    if (parado) quando.textContent = "a contagem ainda não começou";
+    else quando.textContent = "encerra em " + fimTexto;
 
     box.setAttribute("aria-label", parts[0] + " dias, " + parts[1] + " horas, " + parts[2] + " minutos e " + parts[3] + " segundos");
   }
