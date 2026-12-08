@@ -2,7 +2,7 @@
 
 Jogo de sete enigmas para a semana de calouros da UEG em Itaberaí.
 
-- [Site publicado](https://ueg07.vercel.app/)
+- [Site publicado](https://misteriodaueg.vercel.app/)
 - [Playlist do primeiro desafio](https://open.spotify.com/playlist/5DWTXFVwRyTyEuCkQ2ZUPk)
 - [Capa da playlist](assets/capa-spotify.png)
 
@@ -20,7 +20,7 @@ Sirva a pasta do projeto com um servidor estático. Por exemplo:
 python -m http.server 8765
 ```
 
-Abra [a tela de login](http://localhost:8765/), [a tela dos 7enigmas](http://localhost:8765/desafios/), [a tela dos acervos](http://localhost:8765/acervos/), [a tela das cartas](http://localhost:8765/cartas/) ou [a rota da primeira pista](http://localhost:8765/fita/). O placar usa o banco publicado. Para testar gravações com um banco separado, aplique as migrações em `supabase/migrations` (na ordem dos nomes) e troque o endpoint e a chave publicável em `comum.js`. A resposta esperada é validada pelo JavaScript e pelo banco. Se mudar o endereço publico da pista, atualize a resposta em `desafios.js` e na migração do banco e recodifique a descrição da playlist.
+Abra [a tela de login](http://localhost:8765/), [a tela dos 7enigmas](http://localhost:8765/desafios/), [a tela dos acervos](http://localhost:8765/acervos/), [a tela das cartas](http://localhost:8765/cartas/) ou [a rota complementar da fita](http://localhost:8765/fita/). O placar usa o banco publicado. Para testar gravações com um banco separado, aplique as migrações em `supabase/migrations` (na ordem dos nomes) e troque o endpoint e a chave publicável em `comum.js`. A resposta esperada é validada pelo JavaScript e pelo banco. Se mudar o endereço publico da pista, atualize a resposta em `desafios.js` e na migração do banco e recodifique a descrição da playlist.
 
 O deploy atual na Vercel serve HTML e JavaScript estáticos. Nenhuma chave de serviço do Supabase é necessária no navegador.
 

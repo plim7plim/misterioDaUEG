@@ -1,7 +1,7 @@
 "use strict";
 
 (function challengesScreen() {
-  const expectedAnswer = "https://ueg07.vercel.app/fita/";
+  const expectedAnswer = "https://misteriodaueg.vercel.app/";
   const recordingSalt = "arquivo7:02:";
   const originalSalt = "arquivo7:03:";
   const informantSalt = "arquivo7:05:";

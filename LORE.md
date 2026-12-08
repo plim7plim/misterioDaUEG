@@ -110,9 +110,9 @@ Como o jogador fica sabendo: a carta 1 avisa que dali em diante será muito mais
 
 O primeiro contato é um QR Code que direciona **diretamente à playlist no Spotify**. Não existe uma página intermediária antes da playlist.
 
-V. criou a playlist para disfarçar sua primeira mensagem. O código binário na descrição, quando decifrado, revela o endereço secreto da fita (rota atual: `/fita/`).
+V. criou a playlist para disfarçar sua primeira mensagem. O código binário na descrição, quando decifrado, revela o endereço de entrada do jogo. O jogador acessa o site, entra com seu nome e encontra o formulário em 7enigmas.
 
-A mecânica existente permanece: o jogador envia a resposta no formulário do jogo; visitar a rota por si só não concede o ponto.
+A mecânica existente permanece: o jogador envia a resposta no formulário do jogo; visitar o site por si só não concede o ponto.
 
 **Descoberta:** existe uma investigação inacabada.
 
