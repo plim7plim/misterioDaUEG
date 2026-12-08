@@ -51,7 +51,7 @@ begin
 
   if (new.solved & 1) = 1 and (previous_solved & 1) = 0
      and (headers ->> 'x-arquivo-answer')
-          is distinct from 'https://ueg07.vercel.app/fita/' then
+          is distinct from 'https://misteriodaueg.vercel.app/' then
     raise exception 'Resposta do desafio 1 incorreta.' using errcode = '23514';
   end if;
 
