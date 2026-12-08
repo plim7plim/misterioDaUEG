@@ -168,6 +168,29 @@ async function fetchPhotoAttempts() {
   return response.json();
 }
 
+// Espera por resposta errada nos desafios 1, 2, 3, 4 e 6: o banco guarda e devolve os segundos que faltam.
+async function fetchWait(name, challenge) {
+  const response = await fetch(restUrl + "/rpc/arquivo_espera", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: JSON.stringify({ p_desafio: challenge }),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível ler a espera.");
+  return Number(await response.json()) || 0;
+}
+
+// Avisa o banco de uma resposta errada (ele mesmo confere); devolve os segundos de espera.
+async function reportWait(name, challenge, answer) {
+  const response = await fetch(restUrl + "/rpc/arquivo_errou", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: JSON.stringify({ p_desafio: challenge, p_resposta: answer }),
+  });
+  if (!response.ok) throw new Error("Não foi possível registrar o erro.");
+  return Number(await response.json()) || 0;
+}
+
 // Presença: avisa o placar a cada 30 s (com a aba visível) que este jogador está online.
 (function presenca() {
   const name = readSetting(storageKeys.session);

@@ -531,13 +531,22 @@
     } catch { /* sem rede: a próxima atualização tenta de novo */ }
   }
 
-  function makeWait(id, form, input, status) {
+  // A espera vale no banco (para não sumir ao limpar o navegador); o navegador só mostra a contagem.
+  function makeWait(id, challenge, form, input, status) {
     const key = "arquivo7-espera-" + id + "-" + String(name).toLowerCase();
     const submit = form.querySelector("button[type=submit]");
     let timer = 0;
     const wait = {
       left() {
         return Math.max(0, (Number(readSetting(key)) || 0) - Date.now());
+      },
+      set(seconds) {
+        saveSetting(key, String(seconds > 0 ? Date.now() + seconds * 1000 : 0));
+        wait.update();
+      },
+      // Pergunta ao banco quanto falta (sem rede, vale o que o navegador lembra).
+      async sync() {
+        try { wait.set(await fetchWait(name, challenge)); } catch { wait.update(); }
       },
       update() {
         const left = wait.left();
@@ -560,34 +569,36 @@
         if (!timer) timer = window.setInterval(wait.update, 1000);
       },
       // true se ainda está em espera (a tentativa nem é conferida).
-      blocked() {
-        if (wait.left() <= 0) return false;
-        wait.update();
-        return true;
+      async blocked() {
+        await wait.sync();
+        return wait.left() > 0;
       },
-      fail() {
-        saveSetting(key, String(Date.now() + waitStep));
+      async fail(answer) {
         input.value = "";
-        wait.update();
+        try {
+          wait.set(await reportWait(name, challenge, answer));
+        } catch {
+          wait.set(waitStep / 1000);
+        }
       },
     };
     return wait;
   }
 
   const waits = {
-    spotify: makeWait("spotify", binaryForm, binaryAnswer, binaryStatus),
-    recording: makeWait("gravacao", recordingForm, recordingInput, recordingStatus),
-    original: makeWait("original", originalForm, originalInput, originalStatus),
-    blind: makeWait("ponto-cego", blindForm, blindInput, blindStatus),
-    trap: makeWait("armadilha", trapForm, trapInput, trapStatus),
+    spotify: makeWait("spotify", 1, binaryForm, binaryAnswer, binaryStatus),
+    recording: makeWait("gravacao", 2, recordingForm, recordingInput, recordingStatus),
+    original: makeWait("original", 3, originalForm, originalInput, originalStatus),
+    blind: makeWait("ponto-cego", 4, blindForm, blindInput, blindStatus),
+    trap: makeWait("armadilha", 6, trapForm, trapInput, trapStatus),
   };
 
   binaryForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (waits.spotify.blocked()) return;
+    if (await waits.spotify.blocked()) return;
     const answer = binaryAnswer.value.trim();
     if (answer !== expectedAnswer && answer + "/" !== expectedAnswer) {
-      waits.spotify.fail();
+      await waits.spotify.fail(answer.endsWith("/") ? answer : answer + "/");
       return;
     }
 
@@ -600,10 +611,10 @@
 
   recordingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (waits.recording.blocked()) return;
+    if (await waits.recording.blocked()) return;
     const answer = recordingInput.value.replace(/\D/g, "");
     if (!await matchesRecording(answer)) {
-      waits.recording.fail();
+      await waits.recording.fail(answer);
       return;
     }
 
@@ -616,10 +627,10 @@
 
   originalForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (waits.original.blocked()) return;
+    if (await waits.original.blocked()) return;
     const answer = originalInput.value.replace(/\D/g, "");
     if (!await matchesOriginal(answer)) {
-      waits.original.fail();
+      await waits.original.fail(answer);
       return;
     }
 
@@ -640,10 +651,10 @@
 
   blindForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (waits.blind.blocked()) return;
+    if (await waits.blind.blocked()) return;
     const answer = normalizeWord(blindInput.value);
     if (!await matchesBlindSpot(answer)) {
-      waits.blind.fail();
+      await waits.blind.fail(answer);
       return;
     }
 
@@ -681,10 +692,10 @@
 
   trapForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (waits.trap.blocked()) return;
+    if (await waits.trap.blocked()) return;
     const answer = trapInput.value.replace(/\D/g, "");
     if (!await matchesTrap(answer)) {
-      waits.trap.fail();
+      await waits.trap.fail(answer);
       return;
     }
 
@@ -714,7 +725,7 @@
   }
 
   async function start() {
-    Object.values(waits).forEach((wait) => wait.update());
+    Object.values(waits).forEach((wait) => { wait.update(); wait.sync(); });
     refreshPhotoPenalty();
     if (solvedBits & 1) markSpotifySolved();
     await restoreRecording();
