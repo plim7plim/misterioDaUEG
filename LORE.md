@@ -92,6 +92,18 @@ Protagonistas da investigação. Não são personagens passivos: recuperam, comp
 
 Cada arquivo deve entregar uma descoberta relevante, suscitar uma nova pergunta e fornecer a pista que conduz ao próximo. A vitória não depende apenas de descobrir códigos, mas de compreender o significado das evidências.
 
+### A segurança dos arquivos: por que a dificuldade aumenta
+
+O Arquivo 01 é fácil de propósito. Era a porta: precisava ser aberta por qualquer curioso que ouvisse a playlist e decifrasse o binário. V. não podia exigir mais do que isso de quem ainda não sabia no que estava entrando.
+
+**A partir do Arquivo 02, a dificuldade sobe muito, e isso faz parte da história.** V. sabe que o Olho também procura os arquivos e que o Curador acompanha cada passo dos investigadores. Se um arquivo fosse simples de abrir, o Curador também o abriria. Por isso, do segundo em diante, a dificuldade é a segurança: cada arquivo foi escondido para que só encontre quem presta atenção de verdade.
+
+Na prática, V. deixa de entregar pistas óbvias. Esconde o que importa onde ninguém costuma olhar (no próprio código das páginas, no meio de um ruído, em lugares físicos), espalha versões conflitantes do mesmo registro e divide peças entre pessoas diferentes, de modo que ninguém abre um arquivo sozinho com um atalho.
+
+Como o jogador fica sabendo: a carta 1 avisa que dali em diante será muito mais difícil e que isso é deliberado. Os enunciados passam a ser enigmáticos, sem dizer onde procurar.
+
+**Difícil não é injusto.** Toda conclusão continua precisando de evidência recuperável (ver as diretrizes narrativas). O que muda é que a evidência já não vem apontada: o jogador precisa pensar como investigador e, quando for o caso, como desenvolvedor.
+
 ### Arquivo 01 — A Fita
 
 **Situação:** implementado; contexto narrativo atualizado neste roteiro.
@@ -128,7 +140,7 @@ A mensagem conduz à última gravação de V. O método exato de ligação entre
 
 **Evidência:** uma conversa gravada entre duas pessoas, em que uma tenta impedir a divulgação de determinados documentos.
 
-O áudio contém uma informação oculta que pode exigir análise sonora, inversão ou interpretação de um espectrograma. A técnica definitiva ainda será escolhida.
+**Situação:** implementado. Em vez de áudio, a gravação está escondida como transcrição no código-fonte das páginas (comentário HTML no meio do código, sem aviso no site de que ele existe). O jogador precisa concluir que o registro que importa é o que o Curador pede para esquecer, e envia o número no formulário.
 
 A conversa estabelece que V. estava sob pressão antes de desaparecer. Uma referência a um registro específico leva ao Arquivo 03.
 
@@ -139,6 +151,8 @@ A conversa estabelece que V. estava sob pressão antes de desaparecer. Uma refer
 ### Arquivo 03 — Os Apagados
 
 **Evidência:** versões conflitantes de documentos do Olho.
+
+**Situação:** implementado. A versão adulterada do registro 25-0211 está no capítulo 2 dos acervos (data 11/03, V. como responsável, assinatura digitada). A original fica atrás do olho do 7enigmas: clicar nele leva a `/original/` (data 11/02, o Curador como responsável, assinatura à mão). A resposta é a data original, só os dígitos (`1102`), validada por hash no JavaScript e no banco.
 
 Os detetives comparam nomes, datas, assinaturas e alterações entre cópias aparentemente idênticas. Descobrem que os registros foram modificados para atribuir a V. a responsabilidade pela sabotagem.
 
@@ -151,6 +165,8 @@ Uma anotação preservada na versão original indica a existência de um ponto g
 ### Arquivo 04 — O Ponto Cego
 
 **Evidência:** coordenadas e um local de interesse no campus.
+
+**Situação:** implementado em versão 100% digital, sem deslocamento. O "ponto cego" é o do olho do site, em três passos: (1) a nota do enigma 3 e a carta 3 sugerem a cifra de César; (2) no 7enigmas, o jogador fecha o olho (botão) e vê `chave 7`; (3) o texto cifrado `ALZALTBUOH` está escrito no PDF original do registro 25-0211, em "Código do arquivo morto" (e repetido nas propriedades do documento). Deslocando 7 letras para trás sai `testemunha`. A resposta é validada por hash no JavaScript e no banco. A versão física no campus fica descartada por ora.
 
 As informações recuperadas conduzem a um ponto físico autorizado e acessível. A busca pode utilizar mapas digitais, coordenadas geográficas e recursos de cartografia.
 
@@ -262,6 +278,12 @@ Ao reconstruírem e divulgarem de maneira segura as evidências autenticadas, os
 > Não deixem que outra pessoa escreva a história que vocês viveram.
 >
 > — V.
+
+### Cartas e sequências
+
+Cada arquivo concluído libera uma **carta** de V. e uma **sequência de números** única (por exemplo, a carta 1 traz 2789). As sete sequências, juntas e na ordem dos arquivos, formam a chave da **carta final**, a última mensagem de V. acima.
+
+No site, as cartas, as sequências e a carta final ficam no banco, fora do código e fora do git. O servidor só entrega a carta de um arquivo a quem já o concluiu. O conteúdo é mantido em `supabase/seed-cartas.sql`, arquivo local ignorado pelo git. Se algum texto do roteiro público (como a última mensagem acima) já estiver neste documento, ele deixa de ser segredo.
 
 ### Tela de encerramento proposta
 

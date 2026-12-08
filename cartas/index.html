@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Cartas | Arquivo 7 | UEG</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/comum.js" defer></script>
+  <script src="/olho.js" defer></script>
+  <script src="/cartas.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="wordmarks" role="img" aria-label="Arquivo 7 UEG"><span class="wordmark" aria-hidden="true"> ...  ....   ...  .   . ... .   .  ...     .....
+.   . .   . .   . .   .  .  .   . .   .        .
+.   . .   . .   . .   .  .  .   . .   .       .
+..... ....  .   . .   .  .  .   . .   .      .
+.   . . .   . . . .   .  .  .   . .   .     .
+.   . .  .  .  .  .   .  .   . .  .   .     .
+.   . .   .  .. .  ...  ...   .    ...      .</span><span class="wordmark" aria-hidden="true">.   . .....  ...
+.   . .     .   .
+.   . .     .
+.   . ....  . ...
+.   . .     .   .
+.   . .     .   .
+ ...  .....  ...</span></div>
+  </header>
+  <nav aria-label="Navegação">[ <a href="/">início</a> | <a href="/desafios/">7enigmas</a> | <a href="/acervos/">acervos</a> | <a href="/cartas/">cartas</a> | <button type="button" id="logout" class="link link-button">sair</button> ]</nav>
+  <main>
+    <pre class="eye" role="img" aria-label="Olho desenhado com pontos">
+
+                               .........
+                          ...................
+                      ...........................
+                   ............  ..  .. ............
+               .......  ....  ..  .  ..  . ....  .......
+             .....     ... ..  .. .. .  ..  ....     .....
+          .....       ....   .  .  . . .. ..   ..       .....
+       ......        ..   ..  ...      . ..  .....        ......
+     .....          ......   .....         ..    ..          .....
+   ....            ...    ..  ...            .......            ....
+ ....              .........               .      ..              ....
+ ..                ..                      .........                ..
+ ....              ........                       ..              ....
+   ....            ...    ..                 .......            ....
+     .....          ......  ..             ..    ..          .....
+       ......        ..   ..  .          ..  .....        ......
+          .....       ....   .  . .  . .. ...  ..       .....
+             .....     ...  .  .. .  .  ..  ....     .....
+               .......  ....   .  .  ..  ......  .......
+                   .............  ..  . ............
+                      ...........................
+                          ...................
+                               .........
+
+    </pre>
+    <h1>Cartas</h1>
+    <p class="meta"><span id="player-name"></span> | OLHO-V</p>
+    <p id="sequencia" class="meta" hidden></p>
+    <p id="status" class="meta" role="status"></p>
+
+    <p id="cartas-vazio" class="meta">Nenhuma carta ainda. Cada enigma resolvido abre uma carta de V. aqui.</p>
+    <div id="cartas-lista"></div>
+
+    <h2 id="carta-final">Carta final</h2>
+    <p id="final-locked" class="meta">Trancada. Reúna as sete sequências e junte-as, na ordem.</p>
+    <form id="final-form" hidden>
+      <label for="final-code">Junte as sete sequências, na ordem, e digite aqui.</label>
+      <div class="answer-controls">
+        <input id="final-code" name="code" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="64" required>
+        <button type="submit">Abrir</button>
+      </div>
+      <p id="final-status" class="answer-status" role="status"></p>
+    </form>
+    <blockquote id="final-letter" hidden></blockquote>
+  </main>
+  <footer>
+    <p>O Olho, desde 2023 | UEG Itaberaí</p>
+  </footer>
+</div>
+</body>
+</html>

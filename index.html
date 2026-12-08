@@ -5,143 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Arquivo 7 | UEG</title>
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      background: #000;
-      color: #fff;
-      font-family: "Courier New", Courier, monospace;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: start;
-      gap: 16px;
-      margin: clamp(16px, 4vw, 48px);
-      padding-bottom: 12px;
-      border-bottom: 1px solid #555;
-      font-size: clamp(1rem, 2.4vw, 1.4rem);
-      font-weight: 700;
-    }
-    h1 { margin: 0; font: inherit; }
-    .wordmark {
-      display: block;
-      white-space: pre;
-      margin: 0;
-      color: #fff;
-      font: 700 clamp(7px, 1.45vw, 14px)/.68 "Courier New", Courier, monospace;
-    }
-    main {
-      display: grid;
-      justify-items: center;
-      gap: clamp(26px, 6vh, 54px);
-      padding: clamp(40px, 10vh, 100px) 12px 36px;
-    }
-    .eye {
-      margin: 0;
-      color: #e5e5e5;
-      font: 700 clamp(7px, 2vw, 15px)/.68 "Courier New", Courier, monospace;
-    }
-    .welcome {
-      width: min(100%, 68ch);
-      color: #e5e5e5;
-      font-size: clamp(.875rem, 2vw, 1rem);
-      line-height: 1.65;
-      text-align: center;
-    }
-    .welcome p { margin: 0; }
-    .welcome form { margin: 0 0 1em; }
-    .welcome input {
-      box-sizing: border-box;
-      width: 13ch;
-      padding: 0;
-      border: 0;
-      border-bottom: 1px solid currentColor;
-      border-radius: 0;
-      background: #000;
-      color: #fff;
-      font: inherit;
-    }
-    .welcome input::placeholder { color: #ddd; opacity: 1; }
-    .welcome input:placeholder-shown { border-bottom-color: transparent; }
-    .welcome input:focus-visible { outline: 1px dashed #fff; outline-offset: 3px; }
-    .welcome.typing input { visibility: hidden; }
-    .challenges {
-      width: min(100%, 58ch);
-      border-top: 1px solid #555;
-      color: #e5e5e5;
-      font-size: clamp(.8rem, 1.8vw, .95rem);
-    }
-    .challenge-header, .challenges li {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-    }
-    .challenge-header h2 { font: inherit; font-weight: 700; margin: 0; }
-    .challenges ol { list-style: none; padding: 0; margin: 0; }
-    .challenges li { border-top: 1px dashed #494949; }
-    .challenge-header span, .challenge-status { color: #bcbcbc; white-space: nowrap; }
-    .challenges [data-complete] .challenge-status { color: #fff; font-weight: 700; }
-    .welcome.typing + .challenges { visibility: hidden; }
-    .welcome form { margin-bottom: .5em; }
-    #register-player {
-      margin: .65em 0 0;
-      padding: .35em .7em;
-      border: 1px solid #777;
-      color: inherit;
-      background: #000;
-      font: inherit;
-      cursor: pointer;
-    }
-    #register-player:disabled { opacity: .55; cursor: wait; }
-    .welcome.typing #register-player, .welcome.typing #player-note { visibility: hidden; }
-    #player-note, #register-status, #score-status { color: #bcbcbc; font-size: .875rem; }
-    #register-status:not(:empty) { margin-bottom: .5em; }
-    .scoreboard { width: min(100%, 58ch); border-top: 1px solid #555; }
-    .scoreboard h2 { font-size: 1rem; margin: 12px 0; }
-    .table-scroll { overflow-x: auto; }
-    .scoreboard table { border-collapse: collapse; width: 100%; font-size: .8rem; }
-    .scoreboard th, .scoreboard td { border-bottom: 1px dashed #494949; padding: 8px 4px; text-align: center; }
-    .scoreboard th:first-child { text-align: left; overflow-wrap: anywhere; max-width: 16ch; }
-    .welcome.typing ~ .scoreboard { visibility: hidden; }
-    .challenges .answer-row { display: block; padding: 0 0 14px; border-top: 0; }
-    [hidden] { display: none !important; }
-    #binary-form label { display: block; margin-bottom: 6px; }
-    .answer-controls { display: flex; flex-wrap: wrap; gap: 6px; }
-    .answer-controls input, .answer-controls button {
-      min-height: 2.3rem;
-      border: 1px solid #777;
-      background: #000;
-      color: #fff;
-      font: inherit;
-      padding: .35em .6em;
-    }
-    .answer-controls input { flex: 1 1 16ch; min-width: 0; }
-    .answer-controls button { cursor: pointer; }
-    #binary-status { margin: 6px 0 0; color: #bcbcbc; }
-    #binary-status:empty { margin: 0; }
-  </style>
-  <script src="/placar.js" defer></script>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/comum.js" defer></script>
+  <script src="/login.js" defer></script>
   <script src="/olho.js" defer></script>
 </head>
 <body>
-  <header><h1 aria-label="Arquivo 7"><span class="wordmark" aria-hidden="true"> ...  ....   ...  .   . ... .   .  ...     .....
+<div class="page">
+  <header>
+    <div class="wordmarks" role="img" aria-label="Arquivo 7 UEG"><span class="wordmark" aria-hidden="true"> ...  ....   ...  .   . ... .   .  ...     .....
 .   . .   . .   . .   .  .  .   . .   .        .
 .   . .   . .   . .   .  .  .   . .   .       .
 ..... ....  .   . .   .  .  .   . .   .      .
 .   . . .   . . . .   .  .  .   . .   .     .
 .   . .  .  .  .  .   .  .   . .  .   .     .
-.   . .   .  .. .  ...  ...   .    ...      .</span></h1><span aria-label="UEG" role="img"><span class="wordmark" aria-hidden="true">.   . .....  ...
+.   . .   .  .. .  ...  ...   .    ...      .</span><span class="wordmark" aria-hidden="true">.   . .....  ...
 .   . .     .   .
 .   . .     .
 .   . ....  . ...
 .   . .     .   .
 .   . .     .   .
- ...  .....  ...</span></span></header>
-  <main>
+ ...  .....  ...</span></div>
+  </header>
+  <nav aria-label="Navegação">[ <a href="#inicio">início</a> | <a href="#caso">o caso</a> | <a href="#avisos">avisos</a> | <a href="#como">como funciona</a> | <a href="#membros">membros</a> ]</nav>
+  <main id="inicio">
+    <h1 class="sr-only">Arquivo 7 | UEG</h1>
     <pre class="eye" role="img" aria-label="Olho desenhado com pontos">
 
                                .........
@@ -169,105 +57,49 @@
                                .........
 
     </pre>
-    <section class="welcome" aria-label="Boas-vindas">
-      <p id="greeting">seja bem vindo jogador!</p>
-      <form id="player-form">
-        <label id="player-label" for="player">Como devemos te chamar?</label>
-        <input id="player" name="player" type="text" maxlength="32"
-               autocomplete="nickname" placeholder="_____________" required>
-        <div><button type="submit" id="register-player">Entrar no placar</button></div>
-        <p id="player-note">Seu apelido e seu progresso ficam vis&iacute;veis no placar.</p>
-      </form>
-      <p id="register-status" role="status"></p>
-      <p id="challenge">Acha que consegue resolver esse desafio?</p>
-    </section>
-    <section class="challenges" aria-labelledby="challenges-title">
-      <div class="challenge-header">
-        <h2 id="challenges-title">Os sete desafios</h2>
-        <span id="challenge-count">0 / 7</span>
-      </div>
-      <ol>
-        <li id="spotify-challenge"><span>01 / Spotify &middot; c&oacute;digo bin&aacute;rio</span><span class="challenge-status">Pendente</span></li>
-        <li class="answer-row" id="answer-row">
-          <form id="binary-form">
-            <label for="binary-answer">Digite o endere&ccedil;o que saiu do bin&aacute;rio no Spotify.</label>
-            <div class="answer-controls">
-              <input id="binary-answer" name="answer" type="text" inputmode="url" autocomplete="off"
-                     autocapitalize="off" spellcheck="false" maxlength="160" required>
-              <button type="submit">Conferir</button>
-            </div>
-            <p id="binary-status" role="status"></p>
-          </form>
-        </li>
-        <li><span>02 / Desafio 2</span><span class="challenge-status">A revelar</span></li>
-        <li><span>03 / Desafio 3</span><span class="challenge-status">A revelar</span></li>
-        <li><span>04 / Desafio 4</span><span class="challenge-status">A revelar</span></li>
-        <li><span>05 / Desafio 5</span><span class="challenge-status">A revelar</span></li>
-        <li><span>06 / Desafio 6</span><span class="challenge-status">A revelar</span></li>
-        <li><span>07 / Desafio 7</span><span class="challenge-status">A revelar</span></li>
-      </ol>
-    </section>
-    <section class="scoreboard" aria-labelledby="score-title">
-      <h2 id="score-title">Placar de enigmas</h2>
-      <div class="table-scroll">
-        <table aria-labelledby="score-title">
-          <thead><tr><th scope="col">Jogador</th><th scope="col" aria-label="Desafio 1">1</th><th scope="col" aria-label="Desafio 2">2</th><th scope="col" aria-label="Desafio 3">3</th><th scope="col" aria-label="Desafio 4">4</th><th scope="col" aria-label="Desafio 5">5</th><th scope="col" aria-label="Desafio 6">6</th><th scope="col" aria-label="Desafio 7">7</th><th scope="col">Total</th></tr></thead>
-          <tbody id="score-rows"></tbody>
-        </table>
-      </div>
-      <p id="score-status" role="status">Carregando placar...</p>
-    </section>
+    <p id="greeting" class="welcome-line">seja bem vindo jogador!</p>
+    <p>O Olho é um coletivo privado de estudantes da UEG em Itaberaí. Procuramos o que a vida universitária deixa para trás: fotografias, depoimentos, projetos, histórias que nenhum sistema oficial guardou.</p>
+    <p>Copiamos o que encontramos. Anotamos de onde veio. A maior parte, guardamos só para nós.</p>
+    <p>Não divulgamos. Se você está lendo isto, seguiu algo até aqui.</p>
+
+    <h2 id="caso">Caso atual</h2>
+    <p><strong>OLHO-V:</strong> V., ex-veterano <span class="meta">(aberto desde 2025)</span></p>
+    <p>Um dos fundadores do coletivo. Foi responsabilizado por sabotar o próprio arquivo e se afastou da universidade. O caso foi dado como encerrado.</p>
+    <p>Antes de sumir, V. dividiu o que sabia em sete arquivos e escondeu cada um onde só quem presta atenção encontra. O primeiro está numa playlist.</p>
+    <p>Nesta semana de calouros, a investigação foi reaberta. Ela precisa de gente nova.</p>
+
+    <h2 id="avisos">Avisos</h2>
+    <table class="notices">
+      <tbody>
+        <tr><td class="date">2026</td><td>A nova turma de calouros chegou. A investigação foi reaberta.</td><td class="by">— O Olho</td></tr>
+        <tr><td class="date">2025</td><td>Caso OLHO-V encerrado. Os registros foram corrigidos.</td><td class="by">— O Olho</td></tr>
+        <tr><td class="date">2025</td><td>V. deixou de responder. Se você sabe onde ele está, avise o Olho.</td><td class="by">— O Olho</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="como">Como funciona</h2>
+    <ol>
+      <li>São sete arquivos. Cada um traz uma descoberta e a pista para o próximo.</li>
+      <li>O primeiro começa na descrição de uma playlist.</li>
+      <li>Chegar a um endereço não vale ponto. Vale enviar a resposta no formulário.</li>
+      <li>Seu nome e seu progresso aparecem no placar, que qualquer pessoa pode ver.</li>
+    </ol>
+
+    <h2 id="membros">Membros</h2>
+    <p>Quem tem um nome é membro. Informe o seu para entrar.</p>
+    <form id="player-form" class="inline-form">
+      <label for="player">Nome:</label>
+      <input id="player" name="player" type="text" maxlength="32" autocomplete="nickname" required>
+      <button type="submit" id="register-player">Entrar</button>
+    </form>
+    <p id="player-return" class="meta">retornou jogador? informe seu nome!</p>
+    <p id="register-status" class="meta" role="status"></p>
+    <p id="session-box" hidden>Você está dentro como <strong id="session-name"></strong>. <a href="/desafios/">entrar nos arquivos »</a> | <button type="button" id="session-logout" class="link link-button">não sou eu</button></p>
   </main>
-  <script>
-    const welcome = document.querySelector(".welcome");
-    const form = document.querySelector("#player-form");
-    const player = document.querySelector("#player");
-    const firstVisitKey = "arquivo7-boas-vindas";
-    const playerKey = "arquivo7-jogador";
-
-    function readPlayerSetting(key) {
-      try { return localStorage.getItem(key); }
-      catch { return null; }
-    }
-
-    function savePlayerSetting(key, value) {
-      try { localStorage.setItem(key, value); }
-      catch { /* The interaction remains available without browser storage. */ }
-    }
-
-    player.value = readPlayerSetting(playerKey) || "";
-    player.addEventListener("change", () => savePlayerSetting(playerKey, player.value.trim()));
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      player.value = player.value.trim();
-      savePlayerSetting(playerKey, player.value);
-      player.blur();
-    });
-
-    async function typeWelcome() {
-      if (readPlayerSetting(firstVisitKey)) return;
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const lines = ["#greeting", "#player-label", "#challenge"].map((selector) => {
-          const element = document.querySelector(selector);
-          return { element, message: element.textContent };
-        });
-        welcome.classList.add("typing");
-        form.inert = true;
-        for (const { element } of lines) element.textContent = "";
-        for (const { element, message } of lines) {
-          for (const character of message) {
-            element.textContent += character;
-            await new Promise((resolve) => setTimeout(resolve, 36));
-          }
-          await new Promise((resolve) => setTimeout(resolve, 220));
-        }
-        form.inert = false;
-        welcome.classList.remove("typing");
-      }
-      savePlayerSetting(firstVisitKey, "sim");
-    }
-
-    typeWelcome();
-  </script>
+  <footer>
+    <p>O Olho, desde 2023 | UEG Itaberaí</p>
+    <p>Jogo de realidade alternativa fictício para a semana de calouros. Personagens, organizações e fatos são inventados e não representam pessoas ou órgãos reais da universidade.</p>
+  </footer>
+</div>
 </body>
 </html>

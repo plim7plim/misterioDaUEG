@@ -28,8 +28,6 @@
 
   const opened = lashed.join("\n");
   eye.textContent = opened;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
   // Cada quadro mantém o mesmo número de linhas e a mesma largura, para a página não se mexer.
   function frame(build) {
     const lines = baseLines.map(build);
@@ -55,14 +53,37 @@
     return "";
   });
 
+  // Ponto cego: com o olho fechado de propósito, uma palavra aparece sob a pálpebra.
+  const hiddenWord = "ponto cego: chave 7";
+  let held = false;
+  let caption = null;
+  window.fecharOlho = (shut) => {
+    held = Boolean(shut);
+    eye.textContent = held ? closed : opened;
+    if (held && !caption) {
+      caption = document.createElement("p");
+      caption.className = "eye-word";
+      caption.textContent = hiddenWord;
+      eye.after(caption);
+    } else if (!held && caption) {
+      caption.remove();
+      caption = null;
+    }
+    return held;
+  };
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   async function blink() {
+    if (held) return;
     for (const [art, ms] of [[half, 70], [closed, 120], [half, 70]]) {
+      if (held) return;
       eye.textContent = art;
       await wait(ms);
     }
-    eye.textContent = opened;
+    if (!held) eye.textContent = opened;
   }
 
   async function loop() {

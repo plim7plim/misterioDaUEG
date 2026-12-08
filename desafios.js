@@ -1,0 +1,585 @@
+"use strict";
+
+(function challengesScreen() {
+  const expectedAnswer = "https://ueg07.vercel.app/fita/";
+  const recordingSalt = "arquivo7:02:";
+  const originalSalt = "arquivo7:03:";
+  const informantSalt = "arquivo7:05:";
+  const informantHash = "87ec77736f96e7c696d402721fc759b69e28050df35754739f2c5417c7db0ec0";
+  const trapSalt = "arquivo7:06:";
+  const trapHash = "c6b897172b29ea3e615a32c6c1af95e090508bf83e968d0584cebbdd85c45233";
+  const blindSpotSalt = "arquivo7:04:";
+  const blindSpotHash = "1092d2efdb4bf83c6c2727e490e090079102a1a968f52a5ed2c32478286a147c";
+  const originalHash = "00c4633aa734dd01e0429e158249e17478137b8a53e55f2125cea5d5f0af4e26";
+  const recordingHash = "def96ec731af92ea416a15a63b2eb262bb0c5c14105d8c44207e76f3eda1a886";
+
+  const name = readSetting(storageKeys.session);
+  if (!name) {
+    location.replace("/");
+    return;
+  }
+
+  const playerName = document.querySelector("#player-name");
+  const pageStatus = document.querySelector("#status");
+  const binaryForm = document.querySelector("#binary-form");
+  const binaryAnswer = document.querySelector("#binary-answer");
+  const binaryStatus = document.querySelector("#binary-status");
+  const recordingForm = document.querySelector("#gravacao-form");
+  const recordingInput = document.querySelector("#gravacao-answer");
+  const recordingStatus = document.querySelector("#gravacao-status");
+  const originalForm = document.querySelector("#original-form");
+  const originalInput = document.querySelector("#original-answer");
+  const originalStatus = document.querySelector("#original-status");
+  const blindForm = document.querySelector("#cego-form");
+  const blindInput = document.querySelector("#cego-answer");
+  const blindStatus = document.querySelector("#cego-status");
+  const blindToggle = document.querySelector("#cego-fechar");
+  const informantForm = document.querySelector("#informante-form");
+  const informantInput = document.querySelector("#informante-answer");
+  const informantStatus = document.querySelector("#informante-status");
+  const trapForm = document.querySelector("#armadilha-form");
+  const trapInput = document.querySelector("#armadilha-answer");
+  const trapStatus = document.querySelector("#armadilha-status");
+  const scoreTable = document.querySelector("#score-rows");
+  const scoreStatus = document.querySelector("#score-status");
+
+  // Respostas guardadas neste navegador servem de prova ao banco quando um ponto novo é gravado.
+  let solvedAnswer = readSetting(storageKeys.spotify) === expectedAnswer ? expectedAnswer : "";
+  let recordingAnswer = "";
+  let originalAnswer = "";
+  let blindAnswer = "";
+  let informantAnswer = "";
+  let trapAnswer = "";
+  let finalAnswer = "";
+  let decoyClicks = 0;
+  let decoyRevealed = false;
+  // Desafios concluídos, um bit por desafio (1 = desafio 1, 2 = desafio 2, 4 = desafio 3...). Vem das respostas locais e do banco.
+  let solvedBits = solvedAnswer ? 1 : 0;
+  let account = null;
+
+  playerName.textContent = name;
+  document.querySelector("#logout").addEventListener("click", () => {
+    leaveGame();
+    location.href = "/";
+  });
+
+  function proofs() {
+    return { first: solvedAnswer, second: recordingAnswer, third: originalAnswer, fourth: blindAnswer, fifth: informantAnswer, sixth: trapAnswer, seventh: finalAnswer };
+  }
+
+  function updateChallengeCount() {
+    let count = 0;
+    for (let bit = 0; bit < 7; bit += 1) count += (solvedBits >> bit) & 1;
+    document.querySelector("#challenge-count").textContent = count + " / 7";
+  }
+
+  function markSpotifySolved() {
+    const challenge = document.querySelector("#spotify-challenge");
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Concluído";
+    document.querySelector("#answer-row").hidden = true;
+    document.querySelector("#spotify-note").hidden = false;
+    updateChallengeCount();
+    if (!(solvedBits & 2)) unlockRecording();
+  }
+
+  function unlockRecording() {
+    const challenge = document.querySelector("#gravacao-challenge");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "A Última Gravação";
+    challenge.querySelector(".challenge-status").textContent = "Pendente";
+    document.querySelector("#gravacao-row").hidden = false;
+  }
+
+  function markRecordingSolved() {
+    const challenge = document.querySelector("#gravacao-challenge");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "A Última Gravação";
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Concluído";
+    document.querySelector("#gravacao-row").hidden = true;
+    document.querySelector("#gravacao-note").hidden = false;
+    updateChallengeCount();
+    if (!(solvedBits & 4)) unlockOriginal();
+  }
+
+  function unlockOriginal() {
+    const challenge = document.querySelector("#arquivo-3");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "Os Apagados";
+    challenge.querySelector(".challenge-status").textContent = "Pendente";
+    document.querySelector("#original-row").hidden = false;
+  }
+
+  function markOriginalSolved() {
+    const challenge = document.querySelector("#arquivo-3");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "Os Apagados";
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Concluído";
+    document.querySelector("#original-row").hidden = true;
+    document.querySelector("#original-note").hidden = false;
+    updateChallengeCount();
+    if (!(solvedBits & 8)) unlockBlindSpot();
+  }
+
+  function unlockBlindSpot() {
+    const challenge = document.querySelector("#arquivo-4");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "O Ponto Cego";
+    challenge.querySelector(".challenge-status").textContent = "Pendente";
+    document.querySelector("#cego-row").hidden = false;
+  }
+
+  function markBlindSpotSolved() {
+    const challenge = document.querySelector("#arquivo-4");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "O Ponto Cego";
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Conclu"+"\u00eddo";
+    document.querySelector("#cego-row").hidden = true;
+    document.querySelector("#cego-note").hidden = false;
+    if (window.fecharOlho) window.fecharOlho(false);
+    updateChallengeCount();
+    if (!(solvedBits & 16)) unlockInformant();
+  }
+
+  function unlockInformant() {
+    const challenge = document.querySelector("#arquivo-5");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "O Informante";
+    challenge.querySelector(".challenge-status").textContent = "Pendente";
+    document.querySelector("#informante-row").hidden = false;
+  }
+
+  function markInformantSolved() {
+    const challenge = document.querySelector("#arquivo-5");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "O Informante";
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Concluído";
+    document.querySelector("#informante-row").hidden = true;
+    document.querySelector("#informante-note").hidden = false;
+    updateChallengeCount();
+    if (!(solvedBits & 32)) unlockTrap();
+  }
+
+  function unlockTrap() {
+    const challenge = document.querySelector("#arquivo-6");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "A Armadilha";
+    challenge.querySelector(".challenge-status").textContent = "Pendente";
+    document.querySelector("#armadilha-row").hidden = false;
+  }
+
+  function markTrapSolved() {
+    const challenge = document.querySelector("#arquivo-6");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "A Armadilha";
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Conclu\u00eddo";
+    document.querySelector("#armadilha-row").hidden = true;
+    document.querySelector("#armadilha-note").hidden = false;
+    updateChallengeCount();
+    if (!(solvedBits & 64)) unlockFinal();
+  }
+
+  function unlockFinal() {
+    const challenge = document.querySelector("#arquivo-7");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "O Olho";
+    challenge.querySelector(".challenge-status").textContent = "Pendente";
+    document.querySelector("#final-row").hidden = false;
+  }
+
+  function markFinalSolved() {
+    const challenge = document.querySelector("#arquivo-7");
+    challenge.classList.remove("locked");
+    challenge.children[1].textContent = "O Olho";
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Conclu\u00eddo";
+    document.querySelector("#final-row").hidden = true;
+    document.querySelector("#final-note").hidden = false;
+    decoyRevealed = true;
+    updateChallengeCount();
+  }
+
+  // (Desafio 7 tem tela pr\u00f3pria.) Restos gen\u00e9ricos: não têm tela própria: só aparecem como concluídos.
+  function markGenericSolved(number) {
+    const challenge = document.querySelector("#arquivo-" + number);
+    if (!challenge) return;
+    challenge.classList.remove("locked");
+    challenge.setAttribute("data-complete", "");
+    challenge.querySelector(".challenge-status").textContent = "Conclu\u00eddo";
+  }
+
+  function applyServerProgress(bits) {
+    if (bits & 1) {
+      solvedBits |= 1;
+      markSpotifySolved();
+    }
+    if (bits & 2) {
+      solvedBits |= 2;
+      markRecordingSolved();
+    }
+    if (bits & 4) {
+      solvedBits |= 4;
+      markOriginalSolved();
+    }
+    if (bits & 8) {
+      solvedBits |= 8;
+      markBlindSpotSolved();
+    }
+    if (bits & 16) {
+      solvedBits |= 16;
+      markInformantSolved();
+    }
+    if (bits & 32) {
+      solvedBits |= 32;
+      markTrapSolved();
+    }
+    if (bits & 64) {
+      solvedBits |= 64;
+      markFinalSolved();
+    }
+    for (let number = 8; number <= 7; number += 1) {
+      if (bits & (1 << (number - 1))) {
+        solvedBits |= 1 << (number - 1);
+        markGenericSolved(number);
+      }
+    }
+    updateChallengeCount();
+  }
+
+  async function matchesRecording(answer) {
+    if (!answer || !crypto.subtle) return false;
+    return await sha256Hex(recordingSalt + answer) === recordingHash;
+  }
+
+  // A resposta do ponto cego \u00e9 comparada em min\u00fasculas, sem acento e sem espa\u00e7os.
+  function normalizeWord(text) {
+    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  }
+
+  async function matchesTrap(answer) {
+    if (!answer || !crypto.subtle) return false;
+    return await sha256Hex(trapSalt + answer) === trapHash;
+  }
+
+  async function restoreTrap() {
+    const saved = readSetting(storageKeys.trap);
+    if (saved && (solvedBits & 16) && await matchesTrap(saved)) {
+      trapAnswer = saved;
+      solvedBits |= 32;
+      markTrapSolved();
+    }
+  }
+
+  async function matchesInformant(answer) {
+    if (!answer || !crypto.subtle) return false;
+    return await sha256Hex(informantSalt + answer) === informantHash;
+  }
+
+  async function restoreInformant() {
+    const saved = readSetting(storageKeys.informant);
+    if (saved && (solvedBits & 8) && await matchesInformant(saved)) {
+      informantAnswer = saved;
+      solvedBits |= 16;
+      markInformantSolved();
+    }
+  }
+
+  async function matchesBlindSpot(answer) {
+    if (!answer || !crypto.subtle) return false;
+    return await sha256Hex(blindSpotSalt + answer) === blindSpotHash;
+  }
+
+  async function restoreBlindSpot() {
+    const saved = readSetting(storageKeys.blindSpot);
+    if (saved && (solvedBits & 4) && await matchesBlindSpot(saved)) {
+      blindAnswer = saved;
+      solvedBits |= 8;
+      markBlindSpotSolved();
+    }
+  }
+
+  async function matchesOriginal(answer) {
+    if (!answer || !crypto.subtle) return false;
+    return await sha256Hex(originalSalt + answer) === originalHash;
+  }
+
+  async function restoreOriginal() {
+    const saved = readSetting(storageKeys.original);
+    if (saved && (solvedBits & 2) && await matchesOriginal(saved)) {
+      originalAnswer = saved;
+      solvedBits |= 4;
+      markOriginalSolved();
+    }
+  }
+
+  async function restoreRecording() {
+    const saved = readSetting(storageKeys.recording);
+    if (saved && await matchesRecording(saved)) {
+      recordingAnswer = saved;
+      solvedBits |= 2;
+      markRecordingSolved();
+    }
+  }
+
+  // Confere o cadastro no banco, recupera o progresso e envia o que só existe neste aparelho.
+  async function connect() {
+    const row = await findPlayer(name);
+    if (!row) {
+      leaveGame();
+      location.replace("/");
+      return false;
+    }
+    account = { id: row.id, name: row.nickname };
+    playerName.textContent = row.nickname;
+    const unsaved = (solvedBits | row.solved) !== row.solved;
+    applyServerProgress(row.solved);
+    if (unsaved) await pushProgress(account, solvedBits, proofs());
+    return true;
+  }
+
+  async function saveNewProgress(confirmation) {
+    try {
+      if (!account && !await connect()) return;
+      await pushProgress(account, solvedBits, proofs());
+      await refreshScores();
+      pageStatus.textContent = "Carta liberada. Leia na aba cartas.";
+    } catch {
+      pageStatus.textContent = confirmation + " Não foi possível salvar no placar. Tente de novo.";
+    }
+  }
+
+  // O jogador-isca tem um nome que \u00e9 anagrama de PLINIO (e n\u00e3o \u00e9 o pr\u00f3prio PLINIO).
+  function isDecoy(nickname) {
+    const letters = nickname.toLowerCase().split("").sort().join("");
+    return letters === "iilnop" && nickname.toLowerCase() !== "plinio";
+  }
+
+  function decoyLabel(nickname) {
+    if (!decoyClicks) return nickname;
+    const letters = nickname.split("");
+    for (let i = letters.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [letters[i], letters[j]] = [letters[j], letters[i]];
+    }
+    return letters.join("");
+  }
+
+  async function decoyClick(nickname) {
+    if ((solvedBits & 63) !== 63 || (solvedBits & 64) || decoyRevealed) return;
+    decoyClicks += 1;
+    if (decoyClicks < 7) {
+      refreshScores();
+      return;
+    }
+    decoyClicks = 0;
+    try {
+      const code = await fetchReveal(name);
+      if (!code) return;
+      finalAnswer = code;
+      decoyRevealed = true;
+      solvedBits |= 64;
+      markFinalSolved();
+      pageStatus.textContent = "O nome se desfaz: PLINIO. C\u00f3digo do Olho: " + code + ". A \u00faltima carta foi liberada.";
+      await pushProgress(account || (await connect(), account), solvedBits, proofs());
+      await refreshScores();
+    } catch {
+      pageStatus.textContent = "N\u00e3o foi poss\u00edvel salvar. Tente de novo.";
+    }
+  }
+
+  function renderScores(scores) {
+    const rows = scores.map(({ nickname, solved }) => {
+      const row = document.createElement("tr");
+      const label = document.createElement("td");
+      label.textContent = nickname;
+      if (isDecoy(nickname)) {
+        label.textContent = decoyRevealed ? "PLINIO" : decoyLabel(nickname);
+        label.addEventListener("click", () => decoyClick(nickname));
+      }
+      row.append(label);
+
+      let completed = 0;
+      for (let challenge = 0; challenge < 7; challenge += 1) {
+        const cell = document.createElement("td");
+        const complete = Boolean(solved & (1 << challenge));
+        cell.textContent = complete ? "✓" : "·";
+        cell.setAttribute("aria-label", complete ? "Concluído" : "Pendente");
+        completed += Number(complete);
+        row.append(cell);
+      }
+      const total = document.createElement("td");
+      total.textContent = completed + "/7";
+      row.append(total);
+      return row;
+    });
+    scoreTable.replaceChildren(...rows);
+  }
+
+  async function refreshScores() {
+    try {
+      const scores = [];
+      const pageSize = 100;
+      for (let offset = 0; ; offset += pageSize) {
+        const query = "?select=nickname,solved,joined_at&order=solved.desc,joined_at.asc,id.asc"
+          + "&limit=" + pageSize + "&offset=" + offset;
+        const response = await fetch(scoreboardUrl + query, {
+          headers: { apikey: publicKey },
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Placar indisponível.");
+        const page = await response.json();
+        scores.push(...page);
+        if (page.length < pageSize) break;
+      }
+      renderScores(scores);
+      scoreStatus.textContent = scores.length ? "" : "Nenhum jogador no placar ainda.";
+    } catch {
+      scoreStatus.textContent = "Placar indisponível no momento. Tentando novamente.";
+    }
+  }
+
+  binaryForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const answer = binaryAnswer.value.trim();
+    if (answer !== expectedAnswer && answer + "/" !== expectedAnswer) {
+      binaryStatus.textContent = "Resposta incorreta. Confira o texto que saiu do binário.";
+      binaryAnswer.focus();
+      return;
+    }
+
+    solvedAnswer = expectedAnswer;
+    solvedBits |= 1;
+    saveSetting(storageKeys.spotify, solvedAnswer);
+    markSpotifySolved();
+    await saveNewProgress("Resposta correta.");
+  });
+
+  recordingForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const answer = recordingInput.value.replace(/\D/g, "");
+    if (!await matchesRecording(answer)) {
+      recordingStatus.textContent = "O registro não confere. Releia a gravação.";
+      recordingInput.focus();
+      return;
+    }
+
+    recordingAnswer = answer;
+    solvedBits |= 2;
+    saveSetting(storageKeys.recording, recordingAnswer);
+    markRecordingSolved();
+    await saveNewProgress("Registro confirmado.");
+  });
+
+  originalForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const answer = originalInput.value.replace(/\D/g, "");
+    if (!await matchesOriginal(answer)) {
+      originalStatus.textContent = "A data não confere. Compare as duas versões do registro.";
+      originalInput.focus();
+      return;
+    }
+
+    originalAnswer = answer;
+    solvedBits |= 4;
+    saveSetting(storageKeys.original, originalAnswer);
+    markOriginalSolved();
+    await saveNewProgress("Data confirmada.");
+  });
+
+  blindToggle.addEventListener("click", () => {
+    if (!window.fecharOlho) return;
+    const shut = blindToggle.getAttribute("aria-pressed") !== "true";
+    window.fecharOlho(shut);
+    blindToggle.setAttribute("aria-pressed", String(shut));
+    blindToggle.textContent = shut ? "abrir o olho" : "fechar o olho";
+  });
+
+  blindForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const answer = normalizeWord(blindInput.value);
+    if (!await matchesBlindSpot(answer)) {
+      blindStatus.textContent = "Essa n\u00e3o é a palavra. Feche o olho e leia com aten\u00e7\u00e3o.";
+      blindInput.focus();
+      return;
+    }
+
+    blindAnswer = answer;
+    solvedBits |= 8;
+    saveSetting(storageKeys.blindSpot, blindAnswer);
+    markBlindSpotSolved();
+    await saveNewProgress("Palavra confirmada.");
+  });
+
+  informantForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const answer = informantInput.value.replace(/\D/g, "");
+    if (!await matchesInformant(answer)) {
+      informantStatus.textContent = "Esse não é o código. Ilumine a imagem e leia com atenção.";
+      informantInput.focus();
+      return;
+    }
+
+    informantAnswer = answer;
+    solvedBits |= 16;
+    saveSetting(storageKeys.informant, informantAnswer);
+    markInformantSolved();
+    await saveNewProgress("Código confirmado.");
+  });
+
+  trapForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const answer = trapInput.value.replace(/\D/g, "");
+    if (!await matchesTrap(answer)) {
+      trapStatus.textContent = "A conta n\u00e3o fecha. Releia as cartas e os documentos dos acervos com aten\u00e7\u00e3o.";
+      trapInput.focus();
+      return;
+    }
+
+    trapAnswer = answer;
+    solvedBits |= 32;
+    saveSetting(storageKeys.trap, trapAnswer);
+    markTrapSolved();
+    await saveNewProgress("C\u00f3digo confirmado.");
+  });
+
+  // O olho leva à cópia que o Curador não quis que circulasse.
+  const eye = document.querySelector(".eye");
+  if (eye) {
+    eye.classList.add("eye-link");
+    eye.setAttribute("role", "link");
+    eye.setAttribute("tabindex", "0");
+    eye.setAttribute("aria-label", "Olho");
+    eye.title = "O Olho guarda o que foi apagado";
+    const goToOriginal = () => { location.href = "/original/"; };
+    eye.addEventListener("click", goToOriginal);
+    eye.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        goToOriginal();
+      }
+    });
+  }
+
+  async function start() {
+    if (solvedBits & 1) markSpotifySolved();
+    await restoreRecording();
+    await restoreOriginal();
+    await restoreBlindSpot();
+    await restoreInformant();
+    await restoreTrap();
+    try {
+      await connect();
+    } catch {
+      pageStatus.textContent = "Não foi possível conferir seu progresso. Recarregue a página para tentar de novo.";
+    }
+    await refreshScores();
+    window.setInterval(refreshScores, 15000);
+  }
+
+  start();
+})();

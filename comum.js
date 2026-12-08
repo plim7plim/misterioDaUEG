@@ -1,0 +1,134 @@
+"use strict";
+
+const restUrl = "https://mkuzwwnjqpsbgwoejfdt.supabase.co/rest/v1";
+const scoreboardUrl = restUrl + "/arquivo_players";
+const publicKey = "sb_publishable_gWgz5JCF-No5Vel60Ze6Ew_4rsNLXlA";
+
+const storageKeys = {
+  welcome: "arquivo7-boas-vindas",
+  player: "arquivo7-jogador",
+  session: "arquivo7-sessao",
+  spotify: "arquivo7-resposta-spotify",
+  recording: "arquivo7-resposta-gravacao",
+  original: "arquivo7-resposta-original",
+  blindSpot: "arquivo7-resposta-ponto-cego",
+  informant: "arquivo7-resposta-informante",
+  trap: "arquivo7-resposta-armadilha",
+  finalLetter: "arquivo7-carta-final",
+};
+
+function readSetting(key) {
+  try { return localStorage.getItem(key); }
+  catch { return null; }
+}
+
+function saveSetting(key, value) {
+  try { localStorage.setItem(key, value); }
+  catch { /* O jogo continua funcionando sem armazenamento do navegador. */ }
+}
+
+function removeSetting(key) {
+  try { localStorage.removeItem(key); }
+  catch { /* Sem armazenamento, não há o que remover. */ }
+}
+
+function cleanName(text) {
+  return text.trim().replace(/\s+/g, " ");
+}
+
+async function sha256Hex(text) {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+// O nome em minúsculas, em hash, é a chave de acesso. Hash porque cabeçalhos HTTP não aceitam qualquer caractere.
+async function accessKey(name) {
+  return sha256Hex(name.toLowerCase());
+}
+
+// proofs: respostas guardadas neste navegador, enviadas ao banco só para validar pontos novos.
+async function ownerHeaders(name, proofs = {}) {
+  return {
+    apikey: publicKey,
+    "Content-Type": "application/json",
+    "x-arquivo-player": await accessKey(name),
+    "x-arquivo-answer": proofs.first || "",
+    "x-arquivo-answer-2": proofs.second || "",
+    "x-arquivo-answer-3": proofs.third || "",
+    "x-arquivo-answer-4": proofs.fourth || "",
+    "x-arquivo-answer-5": proofs.fifth || "",
+    "x-arquivo-answer-6": proofs.sixth || "",
+    "x-arquivo-answer-7": proofs.seventh || "",
+  };
+}
+
+async function findPlayer(name) {
+  const query = "?select=id,nickname,solved&limit=1&nickname_key=eq."
+    + encodeURIComponent(name.toLowerCase());
+  const response = await fetch(scoreboardUrl + query, {
+    headers: { apikey: publicKey },
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível procurar o jogador.");
+  const rows = await response.json();
+  return rows[0] || null;
+}
+
+// Devolve false quando o nome já existe (outra pessoa registrou no mesmo instante).
+async function createPlayer(id, name) {
+  const response = await fetch(scoreboardUrl, {
+    method: "POST",
+    headers: { ...await ownerHeaders(name), Prefer: "return=minimal" },
+    body: JSON.stringify({ id, nickname: name, solved: 0 }),
+  });
+  if (response.status === 409) return false;
+  if (!response.ok) throw new Error("Não foi possível registrar o jogador.");
+  return true;
+}
+
+async function pushProgress(account, solved, proofs) {
+  const response = await fetch(scoreboardUrl + "?id=eq." + encodeURIComponent(account.id), {
+    method: "PATCH",
+    headers: { ...await ownerHeaders(account.name, proofs), Prefer: "return=minimal" },
+    body: JSON.stringify({ solved }),
+  });
+  if (!response.ok) throw new Error("Não foi possível salvar o progresso.");
+}
+
+// Sai do jogo neste aparelho. O progresso continua guardado no banco e volta ao entrar com o mesmo nome.
+function leaveGame() {
+  for (const key of ["session", "player", "spotify", "recording", "original", "blindSpot", "informant", "trap", "finalLetter"]) removeSetting(storageKeys[key]);
+}
+
+// Carta e sequência de um desafio já concluído. O servidor só entrega a quem concluiu (null caso contrário).
+async function fetchLetter(name, number) {
+  const response = await fetch(restUrl + "/rpc/arquivo_carta", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: JSON.stringify({ p_numero: number }),
+  });
+  if (!response.ok) throw new Error("Não foi possível buscar a carta.");
+  return response.json();
+}
+
+// Texto da carta final se a junção das sete sequências estiver certa; senão, null.
+async function fetchFinalLetter(code) {
+  const response = await fetch(restUrl + "/rpc/arquivo_carta_final", {
+    method: "POST",
+    headers: { apikey: publicKey, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_codigo: code }),
+  });
+  if (!response.ok) throw new Error("Não foi possível abrir a carta final.");
+  return response.json();
+}
+
+// Código do desafio 7: o servidor só entrega a quem concluiu os seis primeiros (null caso contrário).
+async function fetchReveal(name) {
+  const response = await fetch(restUrl + "/rpc/arquivo_revelar", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: "{}",
+  });
+  if (!response.ok) throw new Error("Não foi possível revelar o código.");
+  return response.json();
+}

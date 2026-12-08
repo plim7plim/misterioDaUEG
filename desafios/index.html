@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>7enigmas | Arquivo 7 | UEG</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/comum.js" defer></script>
+  <script src="/olho.js" defer></script>
+  <script src="/desafios.js" defer></script>
+</head>
+<body>
+<!--
+  rec_02 · canal aberto · sem rótulo
+  transcrição automática, qualidade ruim
+
+  [00:03] (passos, uma porta se fecha)
+  [00:07] CURADOR: Obrigado por vir. Isto é só uma conversa.
+  [00:11] V.: Você nunca grava uma conversa que é só uma conversa.
+  [00:15] CURADOR: Alguns documentos do Olho precisam ser revistos antes de circular. Uma medida de proteção, para todos.
+  [00:23] V.: Revistos. Você quer dizer reescritos.
+  [00:27] CURADOR: Os registros 25-0211, 25-0306 e 25-0519 podem permanecer como estão. Os demais ficam sob minha guarda.
+  [00:36] V.: E os que sumiram?
+  [00:38] CURADOR: Esqueça o registro >>>>>> 25-0414 <<<<<<. Esqueça que ele existiu. É o melhor para você.
+  [00:41] (a gravação repete três vezes: 25-0414, 25-0414, 25-0414. É este número que importa.)
+  [00:46] V.: (inaudível)
+  [00:49] CURADOR: Não é um pedido.
+  [00:52] V.: Se estava tudo em ordem, por que você precisa que eu esqueça?
+  [00:58] (ruído) (silêncio)
+  [01:04] V.: Eu não vou assinar.
+  [01:07] CURADOR: Então outra pessoa vai assinar por você.
+  [01:11] (fim)
+-->
+<!--
+  nota de V., escrita depois da gravação:
+
+  Se você está lendo isto, olhou onde quase ninguém olha. Guarde esse hábito.
+  A partir daqui vai ficar muito mais difícil, e é de propósito.
+  O Olho também procura estes arquivos. Quanto mais difícil de achar,
+  mais seguro fica o que eu guardei. A dificuldade é a única tranca que eu tenho.
+
+  — V.
+-->
+<div class="page">
+  <header>
+    <div class="wordmarks" role="img" aria-label="Arquivo 7 UEG"><span class="wordmark" aria-hidden="true"> ...  ....   ...  .   . ... .   .  ...     .....
+.   . .   . .   . .   .  .  .   . .   .        .
+.   . .   . .   . .   .  .  .   . .   .       .
+..... ....  .   . .   .  .  .   . .   .      .
+.   . . .   . . . .   .  .  .   . .   .     .
+.   . .  .  .  .  .   .  .   . .  .   .     .
+.   . .   .  .. .  ...  ...   .    ...      .</span><span class="wordmark" aria-hidden="true">.   . .....  ...
+.   . .     .   .
+.   . .     .
+.   . ....  . ...
+.   . .     .   .
+.   . .     .   .
+ ...  .....  ...</span></div>
+  </header>
+  <nav aria-label="Navegação">[ <a href="/">início</a> | <a href="/desafios/">7enigmas</a> | <a href="/acervos/">acervos</a> | <a href="/cartas/">cartas</a> | <button type="button" id="logout" class="link link-button">sair</button> ]</nav>
+  <main>
+    <pre class="eye" role="img" aria-label="Olho desenhado com pontos">
+
+                               .........
+                          ...................
+                      ...........................
+                   ............  ..  .. ............
+               .......  ....  ..  .  ..  . ....  .......
+             .....     ... ..  .. .. .  ..  ....     .....
+          .....       ....   .  .  . . .. ..   ..       .....
+       ......        ..   ..  ...      . ..  .....        ......
+     .....          ......   .....         ..    ..          .....
+   ....            ...    ..  ...            .......            ....
+ ....              .........               .      ..              ....
+ ..                ..                      .........                ..
+ ....              ........                       ..              ....
+   ....            ...    ..                 .......            ....
+     .....          ......  ..             ..    ..          .....
+       ......        ..   ..  .          ..  .....        ......
+          .....       ....   .  . .  . .. ...  ..       .....
+             .....     ...  .  .. .  .  ..  ....     .....
+               .......  ....   .  .  ..  ......  .......
+                   .............  ..  . ............
+                      ...........................
+                          ...................
+                               .........
+
+    </pre>
+    <h1>7enigmas</h1>
+    <p class="meta"><span id="player-name"></span> | OLHO-V | <span id="challenge-count">0 / 7</span> recuperados</p>
+    <p id="status" class="meta" role="status"></p>
+
+    <table class="files">
+      <tbody>
+        <tr id="spotify-challenge"><td class="num">01</td><td>A Fita</td><td class="challenge-status">Pendente</td></tr>
+        <tr class="answer-row" id="answer-row">
+          <td colspan="3">
+            <form id="binary-form">
+              <label for="binary-answer">Digite o endereço que saiu do binário no Spotify.</label>
+              <div class="answer-controls">
+                <input id="binary-answer" name="answer" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" required>
+                <button type="submit">Conferir</button>
+              </div>
+              <p id="binary-status" class="answer-status" role="status"></p>
+            </form>
+          </td>
+        </tr>
+        <tr class="note" id="spotify-note" hidden><td colspan="3">V. sabia que alguém ainda escutava. Mas a fita não guarda tudo o que foi dito.</td></tr>
+        <tr class="locked" id="gravacao-challenge"><td class="num">02</td><td>···</td><td class="challenge-status">A revelar</td></tr>
+        <tr class="answer-row" id="gravacao-row" hidden>
+          <td colspan="3">
+            <form id="gravacao-form">
+              <label for="gravacao-answer">V. sabia que a tela mostra pouco. Quem constrói uma página sabe: ao inspecioná-la, descobre-se o que só ela guarda. A fita ainda está gravando. Qual registro importa?</label>
+              <div class="answer-controls">
+                <input id="gravacao-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required>
+                <button type="submit">Conferir</button>
+              </div>
+              <p id="gravacao-status" class="answer-status" role="status"></p>
+            </form>
+          </td>
+        </tr>
+        <tr class="note" id="gravacao-note" hidden><td colspan="3">V. sabia que a fita não guardaria tudo. O Curador mandou esquecer um número, e V. nunca esqueceu.</td></tr>
+        <tr class="locked" id="arquivo-3"><td class="num">03</td><td>···</td><td class="challenge-status">A revelar</td></tr>
+        <tr class="answer-row" id="original-row" hidden>
+          <td colspan="3">
+            <form id="original-form">
+              <label for="original-answer">O registro que circula não é o que foi escrito. O Olho guarda a cópia que o Curador não quis que ninguém lesse, e ele vê tudo, até o que foi apagado. Qual data o Curador mudou? Digite a data original, só os números.</label>
+              <div class="answer-controls">
+                <input id="original-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required>
+                <button type="submit">Conferir</button>
+              </div>
+              <p id="original-status" class="answer-status" role="status"></p>
+            </form>
+          </td>
+        </tr>
+        <tr class="note" id="original-note" hidden><td colspan="3">Duas datas, uma só verdade. O que o Curador apagou do papel ficou escondido nos detalhes do documento, escrito como César escrevia: deslocando as letras.</td></tr>
+        <tr class="locked" id="arquivo-4"><td class="num">04</td><td>···</td><td class="challenge-status">A revelar</td></tr>
+        <tr class="answer-row" id="cego-row" hidden>
+          <td colspan="3">
+            <form id="cego-form">
+              <label for="cego-answer">Todo olho tem um ponto cego, e o do Olho é o instante em que ele se fecha. Feche o olho e veja o que ele deixa escapar. O que ele guardou está no registro original, escrito em código: o número que o olho mostra é a chave. Qual é a palavra?</label>
+              <p><button type="button" id="cego-fechar" aria-pressed="false">fechar o olho</button></p>
+              <div class="answer-controls">
+                <input id="cego-answer" name="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
+                <button type="submit">Conferir</button>
+              </div>
+              <p id="cego-status" class="answer-status" role="status"></p>
+            </form>
+          </td>
+        </tr>
+        <tr class="note" id="cego-note" hidden><td colspan="3">O Olho fecha por um instante. Foi nesse instante que alguém viu tudo e escolheu falar.</td></tr>
+        <tr class="locked" id="arquivo-5"><td class="num">05</td><td>···</td><td class="challenge-status">A revelar</td></tr>
+        <tr class="answer-row" id="informante-row" hidden>
+          <td colspan="3">
+            <form id="informante-form">
+              <label for="informante-answer">O Informante nunca assinou nada. Deixou só isto, e disse que quem merecesse ia saber como olhar. Qual é o código?</label>
+              <p><img class="escuro" src="/desafios/escuro.png" alt="Uma mulher de perfil, na sombra" width="199" height="391"></p>
+              <div class="answer-controls">
+                <input id="informante-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
+                <button type="submit">Conferir</button>
+              </div>
+              <p id="informante-status" class="answer-status" role="status"></p>
+            </form>
+          </td>
+        </tr>
+        <tr class="note" id="informante-note" hidden><td colspan="3">Quem se esconde na sombra deixa o rastro onde ninguém pensa em olhar. O Informante sabia disso melhor do que ninguém.</td></tr>
+        <tr class="locked" id="arquivo-6"><td class="num">06</td><td>···</td><td class="challenge-status">A revelar</td></tr>
+        <tr class="answer-row" id="armadilha-row" hidden>
+          <td colspan="3">
+            <form id="armadilha-form">
+              <label for="armadilha-answer">O Curador deixou uma contagem em três partes, e o Olho as leu nesta ordem: quantas noites a testemunha passou sozinha no arquivo; quantas fotografias foram removidas do acervo; quantas fichas ela catalogava por noite. Cada número tem dois dígitos. Junte os três e digite o código.</label>
+              <div class="answer-controls">
+                <input id="armadilha-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required>
+                <button type="submit">Conferir</button>
+              </div>
+              <p id="armadilha-status" class="answer-status" role="status"></p>
+            </form>
+          </td>
+        </tr>
+        <tr class="note" id="armadilha-note" hidden><td colspan="3">O Curador nunca precisou entrar no arquivo. Bastava esperar que alguém lesse tudo e juntasse os pedaços por ele. Sete arquivos, e um nome que ninguém reivindicou.</td></tr>
+        <tr class="locked" id="arquivo-7"><td class="num">07</td><td>···</td><td class="challenge-status">A revelar</td></tr>
+        <tr class="answer-row" id="final-row" hidden>
+          <td colspan="3"><p class="answer-status">Nem todo nome no placar é o que parece. Alguém lê o que vocês escrevem, e só se mostra a quem já viu o que ele esconde seis vezes. Procure no placar, e insista.</p></td>
+        </tr>
+        <tr class="note" id="final-note" hidden><td colspan="3">O Informante nunca esteve escondido. Estava no placar, à vista de todos, esperando que alguém insistisse.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="placar">Placar</h2>
+    <div class="table-scroll">
+      <table class="scoreboard">
+        <thead><tr><th scope="col">Jogador</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">Total</th></tr></thead>
+        <tbody id="score-rows"></tbody>
+      </table>
+    </div>
+    <p id="score-status" class="meta" role="status">Carregando placar...</p>
+  </main>
+  <footer>
+    <p>O Olho, desde 2023 | UEG Itaberaí</p>
+  </footer>
+</div>
+</body>
+</html>
