@@ -1,126 +1,304 @@
-# Arquivo 7 | Lore
+# ARQUIVO 7 — O Último Veterano
 
-Documento de trabalho. Tudo aqui é ficção e pode ser ajustado. Este arquivo cuida só da história: os desafios 2 a 7 ainda não foram definidos.
+> Algumas verdades não desaparecem. São apagadas.
 
-## A ideia em uma frase
+**Documento interno de roteiro — contém spoilers integrais.**
 
-Alguém que passou pela UEG antes de você guardou sete arquivos no campus e deixou uma carta rasgada em sete pedaços, um escondido em cada arquivo. Quem junta os pedaços descobre que o sétimo arquivo é o próprio calouro.
+Este é um universo ficcional criado para um jogo de realidade alternativa (ARG) destinado à semana de calouros da UEG em Itaberaí. O Olho, seus integrantes, os crimes, os registros e os acontecimentos descritos são fictícios. Não representam pessoas, ocorrências ou órgãos reais da universidade.
 
-## O mundo
+O documento define a história e a progressão narrativa. O primeiro desafio conserva sua mecânica atual; os demais são propostas narrativas ainda não implementadas.
 
-- **O Arquivo** é uma coleção secreta de memórias do campus: sons, papéis, objetos, nomes. Ninguém sabe quem começou. Cada geração de calouros acrescenta algo.
-- **O Olho** é o símbolo do Arquivo. Todo mundo acha que ele vigia. Na verdade ele só lembra. Essa virada é revelada na parte 5.
-- **A fita** é o primeiro objeto. A playlist do Spotify é a fita digitalizada. O binário na descrição é o sinal escondido no começo da gravação. O endereço `/fita/` é o lugar onde a carta começa.
-- **O placar** é o registro do Arquivo. Cada apelido que entra é uma pessoa que passou a existir nele. O final fecha o círculo: seu nome já estava na lista desde o primeiro dia.
-- **Quem escreveu** assina apenas "quem veio antes". Não tem nome, idade nem gênero definidos. Escreve com carinho e com um pouco de pressa, como quem sabe que a carta pode ser a última coisa deixada.
+## 1. Premissa
 
-## A regra do jogo
+Um antigo veterano desapareceu da vida universitária depois de ser incriminado por um crime que não cometeu. Antes de partir, fragmentou sua investigação em sete arquivos. Anos depois, uma nova turma de calouros encontra um QR Code que leva a uma playlist aparentemente comum no Spotify.
 
-A carta tem sete partes. Cada parte termina com **uma palavra de ordem**, em destaque. Juntas, as sete palavras formam a mensagem final:
+Os calouros assumem o papel de detetives: precisam continuar a investigação, reconstruir os acontecimentos, inocentar o veterano e descobrir quem controla o Olho.
 
-> **Chegue. Escute. Decifre. Procure. Junte. Escreva. Fique.**
+O problema é que alguém deseja que eles encontrem as evidências tanto quanto o próprio veterano.
 
-Cada palavra é o fecho de uma parte da carta e pode servir de tema para o desafio correspondente, quando ele existir.
+## 2. O que realmente aconteceu
 
----
+### 2023 — A fundação
 
-## A carta
+Dois estudantes, conhecidos na investigação como V. e o Curador, fundaram o Olho, uma organização clandestina destinada a preservar memórias da vida universitária. Fotografias, depoimentos, projetos e histórias compunham um arquivo privado, independente dos sistemas acadêmicos oficiais.
 
-Cada trecho aparece no site quando o desafio correspondente é resolvido. Os títulos são só para organização e não precisam aparecer.
+O Curador passou a acreditar que preservar tudo era um erro. Para ele, uma história perfeita valia mais que uma história verdadeira. Começou a selecionar quais relatos seriam mantidos, alterados ou apagados.
 
-### Parte 1 · A fita
+V. inicialmente desconhecia a extensão dessas alterações.
 
-> Se você está lendo isto, a fita ainda toca.
+### 2025 — O crime
+
+V. descobriu que o Curador havia adulterado registros do próprio Olho, apagado contribuições de estudantes e atribuído a outras pessoas feitos que não eram delas, inclusive para encobrir suas próprias ações.
+
+Uma testemunha, posteriormente conhecida como o Informante, ajudou V. a reunir cópias autênticas dos registros e uma prova capaz de vincular as alterações ao Curador.
+
+Ao perceber que estava prestes a ser exposto, o Curador destruiu parte da coleção e fabricou evidências que atribuíam a sabotagem a V.
+
+Incriminado e temendo comprometer a testemunha, V. dividiu sua investigação em sete arquivos, deixou pistas para recuperá-los e se afastou da universidade. O Olho declarou o caso encerrado.
+
+V. não morreu. Seu destino permanece desconhecido para os jogadores até o desfecho.
+
+### A semana de calouros — A investigação recomeça
+
+O Curador nunca encontrou a última prova nem identificou o Informante. Sabendo que V. preparara uma trilha de enigmas, coloca novamente em circulação o QR Code original da playlist.
+
+Os recém-chegados são investigadores ideais: curiosos, sem vínculos com a antiga disputa e capazes de avançar sem despertar suspeitas dentro da organização.
+
+Eles acreditam estar cumprindo exclusivamente a missão de V., mas o Curador também acompanha seu progresso através do registro conhecido como placar.
+
+Ao final da semana, ele pretende executar o **Protocolo Zero**, consolidando a versão adulterada dos fatos e eliminando as últimas evidências sob seu controle.
+
+## 3. Personagens
+
+### V. — O Veterano
+
+Cofundador do Olho e investigador desaparecido. Inteligente, paciente e observador. Acredita que a memória pertence às pessoas que viveram os acontecimentos, não a quem administra seus registros.
+
+- Objetivo: preservar a verdade, inocentar-se e proteger o Informante.
+- Método: fragmentar evidências, deixar pistas verificáveis e impedir que uma única pessoa detenha toda a verdade.
+- Voz: pessoal, direta, por vezes cansada; escreve como alguém que precisa confiar em pessoas que ainda não conhece.
+- Assinatura: **— V.**
+- Segredo: está vivo e se afastou voluntariamente após ser incriminado.
+
+### O Curador — O Antagonista
+
+Cofundador do Olho. Manipulador, metódico e convencido de que a estabilidade depende de uma versão controlada do passado.
+
+- Objetivo: identificar o Informante, recuperar a prova final e apagar o que ameaça sua autoridade.
+- Motivação: medo de perder o controle da história que construiu e de ser responsabilizado pelas adulterações.
+- Método: desinformação, contradições, falsas orientações e o uso involuntário dos calouros para recuperar provas.
+- Voz: formal, impessoal e aparentemente prestativa. Raramente ameaça diretamente; prefere apresentar ordens como medidas de proteção.
+- Contradição: criou o Olho para preservar memórias e terminou destruindo aquilo que jurou proteger.
+
+### O Informante
+
+Testemunha das adulterações. Auxiliou V. na recuperação dos registros originais.
+
+- Objetivo: comprovar o crime sem ter sua identidade exposta.
+- Função narrativa: autenticar a evidência decisiva.
+- Sua identidade civil não precisa ser revelada ao jogador nem ao Curador. A autenticação da prova deve ser independente dessa exposição.
+
+### O Olho
+
+Organização fictícia que começou como uma coleção de memórias e se tornou instrumento de controle da informação.
+
+Seu símbolo é um olho. O olho que pisca no site representa a presença do Curador e sua atenção aos investigadores. A mesma imagem pode possuir sentidos diferentes antes e depois das revelações.
+
+### Os Calouros — Os Detetives
+
+Protagonistas da investigação. Não são personagens passivos: recuperam, comparam e interpretam evidências, compartilham descobertas e decidem como tornar a verdade conhecida.
+
+## 4. Os sete arquivos
+
+Cada arquivo deve entregar uma descoberta relevante, suscitar uma nova pergunta e fornecer a pista que conduz ao próximo. A vitória não depende apenas de descobrir códigos, mas de compreender o significado das evidências.
+
+### Arquivo 01 — A Fita
+
+**Situação:** implementado; contexto narrativo atualizado neste roteiro.
+
+O primeiro contato é um QR Code que direciona **diretamente à playlist no Spotify**. Não existe uma página intermediária antes da playlist.
+
+V. criou a playlist para disfarçar sua primeira mensagem. O código binário na descrição, quando decifrado, revela o endereço secreto da fita (rota atual: `/fita/`).
+
+A mecânica existente permanece: o jogador envia a resposta no formulário do jogo; visitar a rota por si só não concede o ponto.
+
+**Descoberta:** existe uma investigação inacabada.
+
+**Pergunta:** o que V. descobriu e por que precisou esconder sua mensagem?
+
+**Mensagem de V.:**
+
+> Se vocês chegaram até aqui, ainda existe esperança.
 >
-> Quase ninguém chega até aqui. A maioria ouve a música, acha bonita e segue a vida. Você ficou escutando o que vinha por baixo. Eu gostei de saber disso antes mesmo de te conhecer.
+> Meu nome não importa. Pelo menos, não agora.
 >
-> Vou direto ao ponto: não tenho muito tempo para explicar, e a carta não cabe inteira em um lugar só. Rasguei em sete. Cada pedaço está guardado onde só quem presta atenção encontra.
+> Passei os últimos meses investigando algo que jamais deveria ter encontrado. Eles sabem disso.
 >
-> Você está olhando de volta para o olho, e ele está olhando para você. Pode relaxar. Ele só quer saber seu nome.
+> Dividi tudo o que descobri em sete arquivos. Este é o primeiro.
 >
-> **Chegue.**
+> Se eu desaparecer, continuem a investigação.
+>
+> E lembrem-se: enquanto vocês procuram respostas, o Olho procura por vocês.
+>
+> — V.
 
-### Parte 2 · A voz
+A mensagem conduz à última gravação de V. O método exato de ligação entre os arquivos será definido na construção do segundo enigma.
 
-> Você chegou. Agora fique em silêncio por um minuto.
->
-> Na minha primeira semana aqui eu quase fui embora. Tudo era barulho: gente demais, sala errada, fila de tudo. Foi numa tarde qualquer, num banco longe de todo mundo, que percebi que o campus também fala. Só que baixo.
->
-> Gravei o que consegui ouvir. Está escondido no som. Não tente escutar com pressa. Algumas coisas só aparecem quando você vira do avesso.
->
-> **Escute.**
+### Arquivo 02 — A Última Gravação
 
-### Parte 3 · O código
+**Evidência:** uma conversa gravada entre duas pessoas, em que uma tenta impedir a divulgação de determinados documentos.
 
-> Eu sabia que um dia alguém ia achar isso e que eu não ia estar por perto para explicar. Então escrevi em código.
->
-> Não foi para esconder de você. Foi para ter certeza de que quem lesse queria mesmo ler. É um jeito antigo de pedir licença: "se você tem paciência, entre".
->
-> Existe uma chave em algum lugar desta mesma carta. Eu já deixei ela ao seu alcance e sempre achei que a pista mais boba é a que ninguém olha.
->
-> **Decifre.**
+O áudio contém uma informação oculta que pode exigir análise sonora, inversão ou interpretação de um espectrograma. A técnica definitiva ainda será escolhida.
 
-### Parte 4 · O lugar
+A conversa estabelece que V. estava sob pressão antes de desaparecer. Uma referência a um registro específico leva ao Arquivo 03.
 
-> Agora você vai ter que levantar da cadeira.
->
-> O Arquivo nunca foi digital. A playlist, o site, tudo isso é só a porta. O que importa está num lugar do campus, esperando faz tempo. Passei por ele centenas de vezes sem perceber o quanto ele significava.
->
-> Desculpe não dar o endereço. Descobri que a gente só se apega a um lugar depois de ter procurado por ele.
->
-> **Procure.**
+**Descoberta:** o veterano estava sendo ameaçado.
 
-### Parte 5 · O olho
+**Pergunta:** quais documentos eram tão importantes a ponto de alguém querer silenciá-lo?
 
-> Eu preciso corrigir uma coisa que deixei você acreditar.
->
-> Muita gente pensa que o olho vigia. Já ouvi isso, e confesso que gostava, porque deixava o Arquivo mais misterioso. Mas não é verdade.
->
-> O olho não vigia: ele lembra. Cada nome que passou por aqui está guardado, não para cobrar nada de ninguém, mas para que ninguém fique esquecido.
->
-> E tem outra coisa. Este pedaço da carta eu não deixei inteiro. Dividi entre vários, de propósito. Sozinho, ninguém consegue ler o que escrevi aqui, e eu sempre soube disso.
->
-> **Junte.**
+### Arquivo 03 — Os Apagados
 
-### Parte 6 · O espaço em branco
+**Evidência:** versões conflitantes de documentos do Olho.
 
-> Chegamos perto do fim, e agora eu preciso de uma coisa sua.
->
-> Quando comecei, achei que o Arquivo era feito de coisas que já tinham acontecido. Estava errado. Ele é feito do que a gente decide deixar para quem vem depois.
->
-> A próxima linha desta carta está em branco. Não é erro. É para você.
->
-> Escreva uma frase para o calouro que vai chegar quando você já tiver ido. Não precisa ser sábia nem bonita. Precisa ser sua.
->
-> **Escreva.**
+Os detetives comparam nomes, datas, assinaturas e alterações entre cópias aparentemente idênticas. Descobrem que os registros foram modificados para atribuir a V. a responsabilidade pela sabotagem.
 
-### Parte 7 · O sétimo arquivo
+Uma anotação preservada na versão original indica a existência de um ponto geográfico de interesse.
 
-> Você chegou, escutou, decifrou, procurou, juntou, escreveu.
->
-> Fiz uma pergunta durante a carta inteira e deixei sem resposta, porque queria que você chegasse até aqui para ouvir: o que é o sétimo arquivo?
->
-> É você.
->
-> Os seis primeiros guardam coisas. O sétimo guarda alguém. Seu nome já estava na lista desde o primeiro dia, junto com o meu, e o de todo mundo que veio antes.
->
-> Eu não vou estar aqui para te receber, mas o Arquivo vai. Agora você faz parte dele.
->
-> Fico feliz que você tenha vindo.
->
-> **Fique.**
->
-> — *quem veio antes*
+**Descoberta:** o crime atribuído ao veterano foi forjado.
 
----
+**Pergunta:** quem preservou a versão original e onde está a próxima prova?
 
-## Como a mensagem final aparece
+### Arquivo 04 — O Ponto Cego
 
-Quando as sete partes estiverem reveladas, o site mostra a carta inteira e, embaixo, as sete palavras de ordem em sequência. A última linha do site passa a ser o nome do jogador na lista do Arquivo, como se ele sempre tivesse estado ali.
+**Evidência:** coordenadas e um local de interesse no campus.
 
-## Pontos para decidir depois
+As informações recuperadas conduzem a um ponto físico autorizado e acessível. A busca pode utilizar mapas digitais, coordenadas geográficas e recursos de cartografia.
 
-1. A carta pode citar a UEG e Itaberaí pelo nome? Hoje ela é propositalmente vaga.
-2. Os desafios 2 a 7 vão seguir os temas dos verbos (som, código, lugar, grupo, escrita, encontro)? As partes 2 a 6 da carta já insinuam esses temas e podem ser reescritas se mudarem.
-3. Se o jogador escrever a frase da parte 6, ela fica pública? Nesse caso, precisa de moderação.
-4. Em que ponto do site cada parte da carta aparece quando é revelada?
+A evidência encontrada demonstra que uma terceira pessoa testemunhou as adulterações e colaborou com V.
+
+**Descoberta:** existe uma testemunha cuja identidade foi protegida.
+
+**Pergunta:** quem era essa testemunha e o que ela sabia sobre o Olho?
+
+Nenhuma etapa deve exigir invasão de espaços, acesso a sistemas reais ou exposição a riscos. Deve existir alternativa acessível para quem não puder realizar o deslocamento.
+
+### Arquivo 05 — O Informante
+
+**Evidência:** fragmentos complementares distribuídos entre os investigadores.
+
+A colaboração permite reconstruir um documento ou depoimento incompleto. A evidência revela que V. e o Curador fundaram o Olho juntos e que a organização possuía originalmente uma finalidade legítima.
+
+O Informante confirma que a prova final existe, mas alerta os detetives sobre o risco de entregá-la ao responsável pelo registro do progresso.
+
+**Descoberta:** o antagonista e o veterano foram aliados.
+
+**Pergunta:** por que alguém está acompanhando tão de perto os avanços da investigação?
+
+### Arquivo 06 — A Armadilha
+
+**Evidência:** registros fictícios do Curador, inconsistências em mensagens e a origem da recirculação do QR Code.
+
+Os investigadores descobrem que foi o próprio Curador quem recolocou a primeira pista em circulação. Ele estava usando os calouros para recuperar as evidências que nunca conseguiu encontrar.
+
+O placar adquire um novo significado narrativo: dentro da ficção, representa o registro dos investigadores pelo antagonista. O olho que pisca nunca foi apenas decorativo.
+
+O Curador anuncia o Protocolo Zero e exige que os jogadores entreguem o que encontraram.
+
+**Descoberta:** os detetives foram manipulados desde o primeiro dia.
+
+**Pergunta:** como concluir a investigação sem permitir que o Curador destrua a verdade?
+
+### Arquivo 07 — A Verdade
+
+**Evidência:** a reconstrução autenticada dos fatos, obtida pela combinação dos seis arquivos anteriores.
+
+O desafio final exige que os investigadores identifiquem o responsável, expliquem a adulteração dos registros e distingam provas verdadeiras de informações fabricadas.
+
+Eles devem escolher uma forma de divulgar as evidências sem revelar a identidade do Informante. Entregar tudo exclusivamente ao Curador não soluciona o caso.
+
+V. é inocentado. O Protocolo Zero é frustrado porque a verdade deixa de depender de uma única cópia ou de um único guardião.
+
+**Descoberta final:** V. continua vivo e o sétimo arquivo são os próprios investigadores.
+
+Os seis primeiros arquivos guardam evidências. O sétimo representa as pessoas capazes de compreendê-las e preservá-las.
+
+## 5. A grande reviravolta
+
+**Foi o Curador quem colocou o QR Code em circulação novamente.**
+
+A playlist é legítima. As mensagens de V. são legítimas. A investigação e as provas são verdadeiras dentro da ficção.
+
+O antagonista não criou a investigação: apropriou-se da trilha deixada por V. para tentar localizar a última prova e o Informante.
+
+A revelação deve permitir que o jogador reinterprete os eventos anteriores sem invalidar suas conquistas.
+
+### Prenúncios narrativos
+
+Estes são elementos planejados para os próximos desafios, não pistas já presentes ou verificadas no jogo:
+
+| Momento | Primeira interpretação | Significado após a revelação |
+| --- | --- | --- |
+| QR Code em circulação | Alguém preservou a mensagem do veterano. | O Curador reativou a trilha para atrair investigadores. |
+| Olho que pisca | Identidade visual do jogo. | Símbolo da presença do antagonista. |
+| Placar | Registro neutro da competição. | Representação fictícia do acompanhamento do Curador. |
+| Gravação do Arquivo 02 | Uma ameaça isolada. | Evidência do interesse em recuperar documentos específicos. |
+| Aviso do Informante | Excesso de cautela. | Orientação necessária para escapar da manipulação. |
+| Mensagens do Curador | Auxílio aparentemente legítimo. | Tentativas de direcionar a investigação para sua própria finalidade. |
+
+A autoria da recirculação do QR Code deve ser comprovada no Arquivo 06, e não simplesmente revelada em um monólogo. As pistas anteriores devem permitir que jogadores atentos suspeitem dessa possibilidade.
+
+## 6. Protocolo Zero
+
+O Protocolo Zero é o plano final do Curador: consolidar a versão adulterada dos acontecimentos, localizar as provas que faltam e eliminar as últimas evidências ainda sob seu controle.
+
+O encerramento da semana de calouros estabelece o limite narrativo. A data e o horário concretos dependem do calendário do evento.
+
+O objetivo dos investigadores não é apenas resolver sete enigmas. É impedir que a verdade continue nas mãos de uma única pessoa.
+
+A urgência pertence à ficção. Não há destruição real de arquivos, dados universitários, contas ou dispositivos. O placar não deve coletar informações pessoais adicionais sob o pretexto da história.
+
+## 7. Desfecho
+
+V. está vivo. Afastou-se da universidade após ser incriminado, para proteger a testemunha e preservar a investigação.
+
+Ao reconstruírem e divulgarem de maneira segura as evidências autenticadas, os calouros demonstram que a memória do Olho não pode mais ser monopolizada pelo Curador.
+
+### Última mensagem de V.
+
+> Vocês provavelmente imaginavam que encontrariam meu nome, meu rosto ou alguma explicação para o meu desaparecimento.
+>
+> Mas nunca foram essas as respostas que importavam.
+>
+> O Curador acreditava que poderia controlar a verdade porque controlava onde ela estava guardada.
+>
+> Por isso, dividi tudo em sete arquivos.
+>
+> Seis deles guardavam evidências.
+>
+> O sétimo precisava guardar a verdade longe do alcance dele.
+>
+> O sétimo arquivo são vocês.
+>
+> Não deixem que outra pessoa escreva a história que vocês viveram.
+>
+> — V.
+
+### Tela de encerramento proposta
+
+```text
+PROTOCOLO ZERO INTERROMPIDO
+
+O OLHO FOI FECHADO.
+
+7 arquivos recuperados.
+1 verdade preservada.
+
+Caso encerrado.
+
+Ou pelo menos é nisso que queremos que vocês acreditem.
+```
+
+A frase final conserva a atmosfera de mistério sem anular a resolução do caso. A investigação principal termina; apenas o futuro do Olho permanece aberto.
+
+## 8. Diretrizes narrativas
+
+- A investigação deve ser justa: toda conclusão necessária precisa de evidências recuperáveis.
+- Cada arquivo precisa avançar a história, não apenas oferecer um código desconectado.
+- O Curador deve agir de maneira coerente com sua motivação, sem depender de coincidências convenientes.
+- A reviravolta deve ser dedutível retrospectivamente.
+- A linguagem de V. e do Curador deve ser distinguível.
+- A tecnologia e a geografia devem servir à narrativa.
+- O primeiro desafio permanece com sua mecânica atual.
+- Os desafios 2 a 7 ainda necessitam de especificação, implementação e testes.
+- O universo ficcional deve permanecer claramente separado de pessoas, registros e acontecimentos reais da UEG.
+- A participação é voluntária; pistas físicas devem ser autorizadas, seguras e acessíveis.
+
+## 9. Decisões pendentes
+
+1. Definir o conteúdo exato das evidências, códigos e respostas dos Arquivos 02 a 07.
+2. Definir como cada arquivo entrega a pista seguinte.
+3. Construir a prova documental que inocenta V. e identifica o Curador.
+4. Definir a autenticação da prova final sem expor a testemunha.
+5. Selecionar pontos geográficos autorizados e a tecnologia cartográfica.
+6. Definir a representação narrativa do Protocolo Zero e do resultado final.
+7. Revisar as pistas com jogadores de teste para verificar dificuldade, clareza e coerência.
