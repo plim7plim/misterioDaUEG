@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="/estilo.css">
   <script src="/comum.js" defer></script>
   <script src="/olho.js" defer></script>
+  <script src="/contador.js" defer></script>
   <script src="/desafios.js" defer></script>
+  <script src="/musica.js" defer></script>
 </head>
 <body>
 <!--
@@ -58,7 +60,7 @@
 .   . .     .   .
  ...  .....  ...</span></div>
   </header>
-  <nav aria-label="Navegação">[ <a href="/">início</a> | <a href="/desafios/">7enigmas</a> | <a href="/acervos/">acervos</a> | <a href="/cartas/">cartas</a> | <button type="button" id="logout" class="link link-button">sair</button> ]</nav>
+  <nav aria-label="Navegação">[ <a href="/">início</a> | <a href="/desafios/">7enigmas</a> | <a href="/acervos/">acervos</a> | <a href="/cartas/">cartas</a> | <a href="/creditos/">créditos</a> | <button type="button" id="logout" class="link link-button">sair</button> ]</nav>
   <main>
     <pre class="eye" role="img" aria-label="Olho desenhado com pontos">
 
@@ -161,6 +163,13 @@
                 <button type="submit">Conferir</button>
               </div>
               <p id="informante-status" class="answer-status" role="status"></p>
+              <div class="table-scroll" id="foto-tentativas" hidden>
+                <table class="scoreboard">
+                  <caption>Tentativas até agora</caption>
+                  <thead><tr><th scope="col">Jogador</th><th scope="col">Digitou</th><th scope="col">Quando</th></tr></thead>
+                  <tbody id="foto-tentativas-corpo"></tbody>
+                </table>
+              </div>
             </form>
           </td>
         </tr>

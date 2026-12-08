@@ -115,7 +115,7 @@
     const saved = readSetting(storageKeys.finalLetter);
     if (saved && (solvedBits & allSolved) === allSolved) {
       try {
-        const text = await fetchFinalLetter(saved);
+        const text = await fetchFinalLetter(saved, name);
         if (text) showFinalLetter(text);
       } catch { /* A carta final pode ser aberta de novo pelo formul\u00e1rio. */ }
     }
@@ -124,7 +124,7 @@
   finalForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     try {
-      const text = await fetchFinalLetter(finalCode.value);
+      const text = await fetchFinalLetter(finalCode.value, name);
       if (!text) {
         finalStatus.textContent = "Essa jun\u00e7\u00e3o n\u00e3o abre a carta. Confira os n\u00fameros e a ordem.";
         finalCode.focus();

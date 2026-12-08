@@ -112,10 +112,10 @@ async function fetchLetter(name, number) {
 }
 
 // Texto da carta final se a junção das sete sequências estiver certa; senão, null.
-async function fetchFinalLetter(code) {
+async function fetchFinalLetter(code, name) {
   const response = await fetch(restUrl + "/rpc/arquivo_carta_final", {
     method: "POST",
-    headers: { apikey: publicKey, "Content-Type": "application/json" },
+    headers: name ? await ownerHeaders(name) : { apikey: publicKey, "Content-Type": "application/json" },
     body: JSON.stringify({ p_codigo: code }),
   });
   if (!response.ok) throw new Error("Não foi possível abrir a carta final.");
@@ -132,3 +132,57 @@ async function fetchReveal(name) {
   if (!response.ok) throw new Error("Não foi possível revelar o código.");
   return response.json();
 }
+
+// Penalidade compartilhada do enigma da foto: {jogador, tentativa, restante (segundos)} ou null.
+async function fetchPhotoPenalty() {
+  const response = await fetch(restUrl + "/rpc/arquivo_penalidade_foto", {
+    method: "POST",
+    headers: { apikey: publicKey, "Content-Type": "application/json" },
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível ler a penalidade.");
+  return response.json();
+}
+
+// Registra o erro no banco; devolve a penalidade que passa a valer para todos.
+async function reportPhotoMistake(name, attempt) {
+  const response = await fetch(restUrl + "/rpc/arquivo_errou_foto", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: JSON.stringify({ p_tentativa: attempt }),
+  });
+  if (!response.ok) throw new Error("Não foi possível registrar o erro.");
+  return response.json();
+}
+
+// Todas as tentativas erradas no enigma da foto, da mais nova para a mais antiga.
+async function fetchPhotoAttempts() {
+  const response = await fetch(restUrl + "/rpc/arquivo_tentativas_foto", {
+    method: "POST",
+    headers: { apikey: publicKey, "Content-Type": "application/json" },
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível ler as tentativas.");
+  return response.json();
+}
+
+// Presença: avisa o placar a cada 30 s (com a aba visível) que este jogador está online.
+(function presenca() {
+  const name = readSetting(storageKeys.session);
+  if (!name) return;
+  async function avisar() {
+    if (document.hidden) return;
+    try {
+      await fetch(restUrl + "/rpc/arquivo_presenca", {
+        method: "POST",
+        headers: await ownerHeaders(name),
+        body: "{}",
+      });
+    } catch { /* sem rede: a próxima tentativa avisa de novo */ }
+  }
+  avisar();
+  window.setInterval(avisar, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) avisar(); });
+})();

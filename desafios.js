@@ -14,6 +14,9 @@
   const recordingHash = "def96ec731af92ea416a15a63b2eb262bb0c5c14105d8c44207e76f3eda1a886";
 
   const name = readSetting(storageKeys.session);
+  // Cada tentativa errada soma 10 minutos de espera naquele enigma. A espera fica guardada por jogador,
+  // e não some ao sair e entrar de novo.
+  const waitStep = 10 * 60 * 1000;
   if (!name) {
     location.replace("/");
     return;
@@ -150,6 +153,7 @@
     challenge.children[1].textContent = "O Informante";
     challenge.querySelector(".challenge-status").textContent = "Pendente";
     document.querySelector("#informante-row").hidden = false;
+    refreshPhotoPenalty();
   }
 
   function markInformantSolved() {
@@ -393,12 +397,36 @@
   }
 
   function renderScores(scores) {
-    const rows = scores.map(({ nickname, solved }) => {
+    // Quem concluiu os 7 desafios primeiro ganha uma coroa ao lado do nome.
+    const concluidos = scores.filter((score) => score.solved === 127 && score.concluiu_em);
+    const vencedor = concluidos.length
+      ? concluidos.reduce((a, b) => (Date.parse(b.concluiu_em) < Date.parse(a.concluiu_em) ? b : a)).nickname
+      : null;
+    const rows = scores.map(({ nickname, solved, ultimo_visto }) => {
       const row = document.createElement("tr");
       const label = document.createElement("td");
-      label.textContent = nickname;
+      const online = Boolean(ultimo_visto) && Date.now() - Date.parse(ultimo_visto) < 75000;
+      const dot = document.createElement("span");
+      dot.className = "bolinha " + (online ? "on" : "off");
+      dot.textContent = "●";
+      dot.setAttribute("role", "img");
+      dot.setAttribute("aria-label", online ? "online" : "offline");
+      dot.title = online ? "online" : "offline";
+      const nameText = document.createElement("span");
+      nameText.textContent = nickname;
+      label.append(dot);
+      if (nickname === vencedor) {
+        const crown = document.createElement("span");
+        crown.className = "coroa";
+        crown.textContent = "♛";
+        crown.setAttribute("role", "img");
+        crown.setAttribute("aria-label", "primeiro a concluir os sete desafios");
+        crown.title = "Primeiro a concluir os sete desafios";
+        label.append(crown);
+      }
+      label.append(nameText);
       if (isDecoy(nickname)) {
-        label.textContent = decoyRevealed ? "PLINIO" : decoyLabel(nickname);
+        nameText.textContent = decoyRevealed ? "PLINIO" : decoyLabel(nickname);
         label.addEventListener("click", () => decoyClick(nickname));
       }
       row.append(label);
@@ -425,7 +453,7 @@
       const scores = [];
       const pageSize = 100;
       for (let offset = 0; ; offset += pageSize) {
-        const query = "?select=nickname,solved,joined_at&order=solved.desc,joined_at.asc,id.asc"
+        const query = "?select=nickname,solved,joined_at,ultimo_visto,concluiu_em&order=solved.desc,joined_at.asc,id.asc"
           + "&limit=" + pageSize + "&offset=" + offset;
         const response = await fetch(scoreboardUrl + query, {
           headers: { apikey: publicKey },
@@ -443,12 +471,123 @@
     }
   }
 
+  // Penalidade compartilhada do enigma da foto: um erro de qualquer jogador trava o enigma para todos por 24 horas.
+  let photoDeadline = 0;
+  let photoInfo = null;
+  let photoTimer = 0;
+
+  function applyPhotoPenalty(penalty) {
+    photoInfo = penalty;
+    photoDeadline = penalty ? Date.now() + Number(penalty.restante) * 1000 : 0;
+    showPhotoPenalty();
+  }
+
+  function showPhotoPenalty() {
+    const submit = informantForm.querySelector("button[type=submit]");
+    const left = photoDeadline - Date.now();
+    if (!photoInfo || left <= 0) {
+      informantInput.disabled = false;
+      submit.disabled = false;
+      if (photoTimer) {
+        window.clearInterval(photoTimer);
+        photoTimer = 0;
+        informantStatus.textContent = "";
+      }
+      return;
+    }
+    informantInput.disabled = true;
+    submit.disabled = true;
+    const total = Math.ceil(left / 1000);
+    const hours = String(Math.floor(total / 3600)).padStart(2, "0");
+    const minutes = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+    const seconds = String(total % 60).padStart(2, "0");
+    informantStatus.textContent = photoInfo.jogador + " digitou " + photoInfo.tentativa
+      + ". Está errado, como punição todos devem aguardar " + hours + ":" + minutes + ":" + seconds + ".";
+    if (!photoTimer) photoTimer = window.setInterval(showPhotoPenalty, 1000);
+  }
+
+  async function refreshPhotoAttempts() {
+    const box = document.querySelector("#foto-tentativas");
+    const body = document.querySelector("#foto-tentativas-corpo");
+    const attempts = await fetchPhotoAttempts();
+    box.hidden = attempts.length === 0;
+    body.replaceChildren(...attempts.map(({ jogador, tentativa, feito_em }) => {
+      const row = document.createElement("tr");
+      const when = new Date(feito_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      for (const text of [jogador, tentativa, when]) {
+        const cell = document.createElement("td");
+        cell.textContent = text;
+        row.append(cell);
+      }
+      return row;
+    }));
+  }
+
+  async function refreshPhotoPenalty() {
+    if (solvedBits & 16) return;
+    try {
+      applyPhotoPenalty(await fetchPhotoPenalty());
+      await refreshPhotoAttempts();
+    } catch { /* sem rede: a próxima atualização tenta de novo */ }
+  }
+
+  function makeWait(id, form, input, status) {
+    const key = "arquivo7-espera-" + id + "-" + String(name).toLowerCase();
+    const submit = form.querySelector("button[type=submit]");
+    let timer = 0;
+    const wait = {
+      left() {
+        return Math.max(0, (Number(readSetting(key)) || 0) - Date.now());
+      },
+      update() {
+        const left = wait.left();
+        if (left <= 0) {
+          input.disabled = false;
+          submit.disabled = false;
+          if (timer) {
+            window.clearInterval(timer);
+            timer = 0;
+            status.textContent = "";
+          }
+          return;
+        }
+        input.disabled = true;
+        submit.disabled = true;
+        const total = Math.ceil(left / 1000);
+        const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+        const seconds = String(total % 60).padStart(2, "0");
+        status.textContent = "Resposta incorreta. Nova tentativa em " + minutes + ":" + seconds + ".";
+        if (!timer) timer = window.setInterval(wait.update, 1000);
+      },
+      // true se ainda está em espera (a tentativa nem é conferida).
+      blocked() {
+        if (wait.left() <= 0) return false;
+        wait.update();
+        return true;
+      },
+      fail() {
+        saveSetting(key, String(Date.now() + waitStep));
+        input.value = "";
+        wait.update();
+      },
+    };
+    return wait;
+  }
+
+  const waits = {
+    spotify: makeWait("spotify", binaryForm, binaryAnswer, binaryStatus),
+    recording: makeWait("gravacao", recordingForm, recordingInput, recordingStatus),
+    original: makeWait("original", originalForm, originalInput, originalStatus),
+    blind: makeWait("ponto-cego", blindForm, blindInput, blindStatus),
+    trap: makeWait("armadilha", trapForm, trapInput, trapStatus),
+  };
+
   binaryForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (waits.spotify.blocked()) return;
     const answer = binaryAnswer.value.trim();
     if (answer !== expectedAnswer && answer + "/" !== expectedAnswer) {
-      binaryStatus.textContent = "Resposta incorreta. Confira o texto que saiu do binário.";
-      binaryAnswer.focus();
+      waits.spotify.fail();
       return;
     }
 
@@ -461,10 +600,10 @@
 
   recordingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (waits.recording.blocked()) return;
     const answer = recordingInput.value.replace(/\D/g, "");
     if (!await matchesRecording(answer)) {
-      recordingStatus.textContent = "O registro não confere. Releia a gravação.";
-      recordingInput.focus();
+      waits.recording.fail();
       return;
     }
 
@@ -477,10 +616,10 @@
 
   originalForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (waits.original.blocked()) return;
     const answer = originalInput.value.replace(/\D/g, "");
     if (!await matchesOriginal(answer)) {
-      originalStatus.textContent = "A data não confere. Compare as duas versões do registro.";
-      originalInput.focus();
+      waits.original.fail();
       return;
     }
 
@@ -501,10 +640,10 @@
 
   blindForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (waits.blind.blocked()) return;
     const answer = normalizeWord(blindInput.value);
     if (!await matchesBlindSpot(answer)) {
-      blindStatus.textContent = "Essa n\u00e3o é a palavra. Feche o olho e leia com aten\u00e7\u00e3o.";
-      blindInput.focus();
+      waits.blind.fail();
       return;
     }
 
@@ -517,10 +656,19 @@
 
   informantForm.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const answer = informantInput.value.replace(/\D/g, "");
+    if (photoDeadline > Date.now()) {
+      showPhotoPenalty();
+      return;
+    }
+    const typed = informantInput.value.trim();
+    const answer = typed.replace(/\D/g, "");
     if (!await matchesInformant(answer)) {
-      informantStatus.textContent = "Esse não é o código. Ilumine a imagem e leia com atenção.";
-      informantInput.focus();
+      try {
+        applyPhotoPenalty(await reportPhotoMistake(name, typed));
+        refreshPhotoAttempts().catch(() => {});
+      } catch {
+        informantStatus.textContent = "Não foi possível conferir agora. Tente de novo.";
+      }
       return;
     }
 
@@ -533,10 +681,10 @@
 
   trapForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (waits.trap.blocked()) return;
     const answer = trapInput.value.replace(/\D/g, "");
     if (!await matchesTrap(answer)) {
-      trapStatus.textContent = "A conta n\u00e3o fecha. Releia as cartas e os documentos dos acervos com aten\u00e7\u00e3o.";
-      trapInput.focus();
+      waits.trap.fail();
       return;
     }
 
@@ -566,6 +714,8 @@
   }
 
   async function start() {
+    Object.values(waits).forEach((wait) => wait.update());
+    refreshPhotoPenalty();
     if (solvedBits & 1) markSpotifySolved();
     await restoreRecording();
     await restoreOriginal();
@@ -579,6 +729,7 @@
     }
     await refreshScores();
     window.setInterval(refreshScores, 15000);
+    window.setInterval(refreshPhotoPenalty, 15000);
   }
 
   start();
