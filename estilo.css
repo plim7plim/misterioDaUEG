@@ -458,6 +458,21 @@ body { padding-bottom: 76px; }
 .rede-icone { display: block; line-height: 0; }
 .rede-icone svg { display: block; }
 .rede-nome { min-width: 76px; color: #9a9a9a; }
+.agradecido { display: flex; align-items: flex-start; gap: 18px; margin: 12px 0 20px; }
+.agradecido-foto { display: block; flex: none; width: 96px; height: 96px; object-fit: cover; border: 1px solid #fff; }
+.agradecido .redes { margin: 0; flex: 1; min-width: 0; }
+.agradecido .redes li { margin: 0 0 10px; }
+.agradecido .redes li:last-child { margin-bottom: 0; }
+.agradecido .redes p { margin: 0; }
+
+/* Créditos: pata e patinhos que seguem o cursor */
+.bichinhos { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
+.pato { position: absolute; left: 0; top: 0; overflow: visible; will-change: transform; transform-origin: center; }
+.pato * { fill: #000; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pato .bico, .pato .olho { fill: #fff; stroke: none; }
+.pato .asa, .pato .perna-a path, .pato .perna-b path { fill: none; }
+.pato.passo .perna-a { transform: translateX(2px); }
+.pato.passo .perna-b { transform: translateX(-2px); }
 
 /* Celular: campos sem zoom do iOS, alvos de toque maiores, nav e tabelas respirando */
 @media (max-width: 700px) {
