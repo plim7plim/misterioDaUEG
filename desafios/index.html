@@ -185,9 +185,7 @@
                 <input id="armadilha-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required>
                 <button type="submit">Conferir</button>
               </div>
-              <p id="armadilha-status" class="answer-status" role="status"></p>
-              <p id="armadilha-dica" class="answer-status dica" hidden>Dica: um mesmo símbolo marca os três números. Procure ◈ nas cartas e nos documentos dos acervos.</p>
-            </form>
+              <p id="armadilha-status" class="answer-status" role="status"></p>            </form>
           </td>
         </tr>
         <tr class="note" id="armadilha-note" hidden><td colspan="3">O Curador nunca precisou entrar no arquivo. Bastava esperar que alguém lesse tudo e juntasse os pedaços por ele. Sete arquivos, e um nome que ninguém reivindicou.</td></tr>
@@ -207,6 +205,17 @@
       </table>
     </div>
     <p id="score-status" class="meta" role="status">Carregando placar...</p>
+
+    <h2 id="erros">Erros</h2>
+    <p class="meta">Quantas vezes cada jogador errou cada enigma. A soma de todos libera as dicas.</p>
+    <div class="table-scroll">
+      <table class="scoreboard">
+        <thead><tr><th scope="col">Jogador</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">Total</th></tr></thead>
+        <tbody id="erros-rows"></tbody>
+        <tfoot><tr id="erros-totais"></tr></tfoot>
+      </table>
+    </div>
+    <p id="erros-status" class="meta" role="status"></p>
   </main>
   <footer>
     <p>O Olho, desde 2023 | UEG Itaberaí</p>

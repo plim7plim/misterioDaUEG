@@ -169,6 +169,30 @@ async function fetchWait(name, challenge) {
   return Number(await response.json()) || 0;
 }
 
+// Contador público de erros: {jogadores: [{nickname, e1..e6, total}], totais: [6 números]}.
+async function fetchErrors() {
+  const response = await fetch(restUrl + "/rpc/arquivo_erros", {
+    method: "POST",
+    headers: { apikey: publicKey, "Content-Type": "application/json" },
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Contador de erros indisponível.");
+  return response.json();
+}
+
+// Dicas em degraus: lista, por enigma aberto e ainda não resolvido, os erros somados, os jogadores presos e as dicas já liberadas.
+async function fetchHints(name) {
+  const response = await fetch(restUrl + "/rpc/arquivo_dicas", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível ler as dicas.");
+  return response.json();
+}
+
 // Tenta a resposta de um desafio (1 a 6). Quem confere é o servidor: o navegador não guarda resposta nem hash.
 // Devolve {certa, espera (segundos de espera por erro), penalidade (só no desafio 5)}.
 async function tryAnswer(name, challenge, answer) {

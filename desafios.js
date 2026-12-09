@@ -680,25 +680,125 @@
     await saveNewProgress("Código confirmado.");
   });
 
-  const trapHint = document.querySelector("#armadilha-dica");
-  const trapMissesKey = "arquivo7-erros-armadilha-" + String(name).toLowerCase();
-  function showTrapHint() {
-    if (trapHint) trapHint.hidden = (Number(readSetting(trapMissesKey)) || 0) < 2;
+  // Dicas em degraus ("checkpoint"): liberam para todos quando os erros somados e os jogadores presos
+  // chegam ao mínimo. Quem decide é o banco; aqui só se mostra o progresso.
+  const hintSlots = [
+    [1, binaryStatus], [2, recordingStatus], [3, originalStatus],
+    [4, blindStatus], [5, informantStatus], [6, trapStatus],
+  ];
+  const hintOpen = new Set();
+  const hintBoxes = new Map();
+
+  function hintBox(challenge, status) {
+    if (hintBoxes.has(challenge)) return hintBoxes.get(challenge);
+    const box = document.createElement("div");
+    box.className = "dicas";
+    box.hidden = true;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "dicas-botao";
+    const meter = document.createElement("span");
+    meter.className = "dicas-medidor";
+    const list = document.createElement("ol");
+    list.className = "dicas-lista";
+    list.hidden = true;
+    button.addEventListener("click", () => {
+      if (button.disabled) return;
+      if (hintOpen.has(challenge)) hintOpen.delete(challenge); else hintOpen.add(challenge);
+      list.hidden = !hintOpen.has(challenge);
+      button.setAttribute("aria-expanded", String(!list.hidden));
+    });
+    box.append(button, meter, list);
+    status.closest("form").append(box);
+    const parts = { box, button, meter, list };
+    hintBoxes.set(challenge, parts);
+    return parts;
   }
-  showTrapHint();
+
+  function renderHints(data) {
+    const byChallenge = new Map(data.map((item) => [Number(item.desafio), item]));
+    for (const [challenge, status] of hintSlots) {
+      const item = byChallenge.get(challenge);
+      const parts = hintBox(challenge, status);
+      if (!item || !(item.niveis || []).length) {
+        parts.box.hidden = true;
+        continue;
+      }
+      const levels = item.niveis || [];
+      const open = levels.filter((level) => level.liberada);
+      const next = levels.find((level) => !level.liberada);
+      parts.box.hidden = false;
+      parts.button.textContent = "Dica " + open.length + "/" + levels.length;
+      parts.button.disabled = open.length === 0;
+      parts.meter.textContent = next
+        ? "erros " + item.erros + "/" + next.erros_min + " · presos " + item.presos + "/" + item.presos_min
+        : "todas liberadas";
+      parts.list.replaceChildren(...open.map((level) => {
+        const row = document.createElement("li");
+        // **palavra** vira destaque.
+        String(level.texto).split("**").forEach((piece, index) => {
+          if (index % 2) {
+            const strong = document.createElement("strong");
+            strong.textContent = piece;
+            row.append(strong);
+          } else row.append(piece);
+        });
+        return row;
+      }));
+      if (open.length === 0) hintOpen.delete(challenge);
+      parts.list.hidden = !hintOpen.has(challenge);
+      parts.button.setAttribute("aria-expanded", String(!parts.list.hidden));
+    }
+  }
+
+  // Contador público de erros, por enigma e por jogador.
+  async function refreshErrors() {
+    const body = document.querySelector("#erros-rows");
+    const foot = document.querySelector("#erros-totais");
+    const status = document.querySelector("#erros-status");
+    if (!body || !foot) return;
+    try {
+      const data = await fetchErrors();
+      const cell = (text, tag = "td") => {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        return element;
+      };
+      const count = (value) => (Number(value) > 0 ? String(value) : "·");
+      body.replaceChildren(...(data.jogadores || []).map((player) => {
+        const row = document.createElement("tr");
+        row.append(cell(player.nickname));
+        for (let challenge = 1; challenge <= 6; challenge += 1) row.append(cell(count(player["e" + challenge])));
+        row.append(cell(String(player.total)));
+        return row;
+      }));
+      const totals = data.totais || [];
+      foot.replaceChildren(
+        cell("Todos", "th"),
+        ...[0, 1, 2, 3, 4, 5].map((index) => cell(String(totals[index] || 0))),
+        cell(String(totals.reduce((sum, value) => sum + Number(value || 0), 0))),
+      );
+      status.textContent = (data.jogadores || []).length ? "" : "Ninguém errou ainda.";
+    } catch {
+      status.textContent = "Contador de erros indisponível no momento. Tentando novamente.";
+    }
+  }
+
+  async function refreshHints() {
+    if (!name || document.hidden) return;
+    try {
+      renderHints(await fetchHints(name));
+    } catch { /* sem rede: a próxima atualização tenta de novo */ }
+  }
+  for (const [, status] of hintSlots) {
+    status.closest("form").addEventListener("submit", () => window.setTimeout(refreshHints, 1500));
+  }
 
   trapForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (await waits.trap.blocked()) return;
     const answer = trapInput.value.replace(/\D/g, "");
-    if (!await waits.trap.attempt(answer)) {
-      // A dica aparece depois de 2 respostas erradas (conta só no navegador: é uma ajuda, não um segredo).
-      if (waits.trap.wrong) {
-        saveSetting(trapMissesKey, String((Number(readSetting(trapMissesKey)) || 0) + 1));
-        showTrapHint();
-      }
-      return;
-    }
+    if (!await waits.trap.attempt(answer)) return;
 
     trapAnswer = answer;
     solvedBits |= 32;
@@ -740,6 +840,10 @@
       pageStatus.textContent = "Não foi possível conferir seu progresso. Recarregue a página para tentar de novo.";
     }
     await refreshScores();
+    refreshHints();
+    refreshErrors();
+    window.setInterval(refreshHints, 20000);
+    window.setInterval(refreshErrors, 15000);
     window.setInterval(refreshScores, 15000);
     window.setInterval(refreshPhotoPenalty, 15000);
   }

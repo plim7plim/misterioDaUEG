@@ -111,6 +111,18 @@ form label { display: block; margin-bottom: 6px; color: #aaa; }
 .answer-controls input { flex: 1 1 18ch; min-width: 0; }
 .answer-status { margin: 6px 0 0; color: #999; }
 .answer-status:empty { margin: 0; }
+
+/* Dicas em degraus (checkpoint) */
+.dicas { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.dicas[hidden] { display: none; }
+.dicas-botao { font: inherit; padding: 4px 12px; background: transparent; color: #ddd; border: 1px solid #666; cursor: pointer; transition: border-color .2s, color .2s; }
+.dicas-botao:hover:not(:disabled) { border-color: #fff; color: #fff; }
+.dicas-botao:disabled { color: #777; border-color: #444; cursor: default; }
+.dicas-medidor { color: #999; font-size: .9em; }
+.dicas-lista { flex-basis: 100%; margin: 4px 0 0; padding-left: 22px; color: #ccc; }
+.dicas-lista[hidden] { display: none; }
+.dicas-lista strong { color: #fff; }
+.dicas-lista li { margin: 4px 0; animation: aparecer .3s ease both; }
 #register-status:empty, #status:empty { display: none; }
 .welcome-line { color: #fff; font-weight: 700; }
 
