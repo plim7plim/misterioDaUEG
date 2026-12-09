@@ -1,18 +1,6 @@
 "use strict";
 
 (function challengesScreen() {
-  const expectedAnswer = "https://misteriodaueg.vercel.app/";
-  const recordingSalt = "arquivo7:02:";
-  const originalSalt = "arquivo7:03:";
-  const informantSalt = "arquivo7:05:";
-  const informantHash = "87ec77736f96e7c696d402721fc759b69e28050df35754739f2c5417c7db0ec0";
-  const trapSalt = "arquivo7:06:";
-  const trapHash = "c6b897172b29ea3e615a32c6c1af95e090508bf83e968d0584cebbdd85c45233";
-  const blindSpotSalt = "arquivo7:04:";
-  const blindSpotHash = "1092d2efdb4bf83c6c2727e490e090079102a1a968f52a5ed2c32478286a147c";
-  const originalHash = "00c4633aa734dd01e0429e158249e17478137b8a53e55f2125cea5d5f0af4e26";
-  const recordingHash = "def96ec731af92ea416a15a63b2eb262bb0c5c14105d8c44207e76f3eda1a886";
-
   const name = readSetting(storageKeys.session);
   // Cada tentativa errada soma 10 minutos de espera naquele enigma. A espera fica guardada por jogador,
   // e não some ao sair e entrar de novo.
@@ -47,7 +35,7 @@
   const scoreStatus = document.querySelector("#score-status");
 
   // Respostas guardadas neste navegador servem de prova ao banco quando um ponto novo é gravado.
-  let solvedAnswer = readSetting(storageKeys.spotify) === expectedAnswer ? expectedAnswer : "";
+  let solvedAnswer = "";
   let recordingAnswer = "";
   let originalAnswer = "";
   let blindAnswer = "";
@@ -57,7 +45,7 @@
   let decoyClicks = 0;
   let decoyRevealed = false;
   // Desafios concluídos, um bit por desafio (1 = desafio 1, 2 = desafio 2, 4 = desafio 3...). Vem das respostas locais e do banco.
-  let solvedBits = solvedAnswer ? 1 : 0;
+  let solvedBits = 0;
   let account = null;
 
   playerName.textContent = name;
@@ -255,78 +243,73 @@
     updateChallengeCount();
   }
 
-  async function matchesRecording(answer) {
-    if (!answer || !crypto.subtle) return false;
-    return await sha256Hex(recordingSalt + answer) === recordingHash;
-  }
-
-  // A resposta do ponto cego \u00e9 comparada em min\u00fasculas, sem acento e sem espa\u00e7os.
+  // A resposta do ponto cego é comparada em minúsculas, sem acento e sem espaços.
   function normalizeWord(text) {
     return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
   }
 
-  async function matchesTrap(answer) {
-    if (!answer || !crypto.subtle) return false;
-    return await sha256Hex(trapSalt + answer) === trapHash;
-  }
-
-  async function restoreTrap() {
-    const saved = readSetting(storageKeys.trap);
-    if (saved && (solvedBits & 16) && await matchesTrap(saved)) {
-      trapAnswer = saved;
-      solvedBits |= 32;
-      markTrapSolved();
+  // Quem confere é o servidor. Aqui só se pergunta se uma resposta guardada neste aparelho ainda vale.
+  async function confirmed(challenge, answer) {
+    if (!answer) return false;
+    try {
+      const result = await tryAnswer(name, challenge, answer);
+      return Boolean(result.certa);
+    } catch {
+      return false;
     }
   }
 
-  async function matchesInformant(answer) {
-    if (!answer || !crypto.subtle) return false;
-    return await sha256Hex(informantSalt + answer) === informantHash;
-  }
-
-  async function restoreInformant() {
-    const saved = readSetting(storageKeys.informant);
-    if (saved && (solvedBits & 8) && await matchesInformant(saved)) {
-      informantAnswer = saved;
-      solvedBits |= 16;
-      markInformantSolved();
+  async function restoreSpotify() {
+    const saved = readSetting(storageKeys.spotify);
+    if (saved && await confirmed(1, saved)) {
+      solvedAnswer = saved;
+      solvedBits |= 1;
+      markSpotifySolved();
     }
   }
 
-  async function matchesBlindSpot(answer) {
-    if (!answer || !crypto.subtle) return false;
-    return await sha256Hex(blindSpotSalt + answer) === blindSpotHash;
-  }
-
-  async function restoreBlindSpot() {
-    const saved = readSetting(storageKeys.blindSpot);
-    if (saved && (solvedBits & 4) && await matchesBlindSpot(saved)) {
-      blindAnswer = saved;
-      solvedBits |= 8;
-      markBlindSpotSolved();
+  async function restoreRecording() {
+    const saved = readSetting(storageKeys.recording);
+    if (saved && await confirmed(2, saved)) {
+      recordingAnswer = saved;
+      solvedBits |= 2;
+      markRecordingSolved();
     }
-  }
-
-  async function matchesOriginal(answer) {
-    if (!answer || !crypto.subtle) return false;
-    return await sha256Hex(originalSalt + answer) === originalHash;
   }
 
   async function restoreOriginal() {
     const saved = readSetting(storageKeys.original);
-    if (saved && (solvedBits & 2) && await matchesOriginal(saved)) {
+    if (saved && (solvedBits & 2) && await confirmed(3, saved)) {
       originalAnswer = saved;
       solvedBits |= 4;
       markOriginalSolved();
     }
   }
 
-  async function restoreRecording() {
-    const saved = readSetting(storageKeys.recording);
-    if (saved && await matchesRecording(saved)) {
-      recordingAnswer = saved;
-      solvedBits |= 2;
-      markRecordingSolved();
+  async function restoreBlindSpot() {
+    const saved = readSetting(storageKeys.blindSpot);
+    if (saved && (solvedBits & 4) && await confirmed(4, saved)) {
+      blindAnswer = saved;
+      solvedBits |= 8;
+      markBlindSpotSolved();
+    }
+  }
+
+  async function restoreInformant() {
+    const saved = readSetting(storageKeys.informant);
+    if (saved && (solvedBits & 8) && await confirmed(5, saved)) {
+      informantAnswer = saved;
+      solvedBits |= 16;
+      markInformantSolved();
+    }
+  }
+
+  async function restoreTrap() {
+    const saved = readSetting(storageKeys.trap);
+    if (saved && (solvedBits & 16) && await confirmed(6, saved)) {
+      trapAnswer = saved;
+      solvedBits |= 32;
+      markTrapSolved();
     }
   }
 
@@ -573,13 +556,18 @@
         await wait.sync();
         return wait.left() > 0;
       },
-      async fail(answer) {
-        input.value = "";
+      // Manda a tentativa ao servidor. true se está certa; se errada, mostra a espera que o servidor impôs.
+      async attempt(answer) {
         try {
-          wait.set(await reportWait(name, challenge, answer));
+          const result = await tryAnswer(name, challenge, answer);
+          if (result.certa) return true;
+          input.value = "";
+          if (Number(result.espera) > 0) wait.set(Number(result.espera));
+          else status.textContent = "Não foi possível conferir agora. Tente de novo.";
         } catch {
-          wait.set(waitStep / 1000);
+          status.textContent = "Não foi possível conferir agora. Tente de novo.";
         }
+        return false;
       },
     };
     return wait;
@@ -596,13 +584,11 @@
   binaryForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (await waits.spotify.blocked()) return;
-    const answer = binaryAnswer.value.trim();
-    if (answer !== expectedAnswer && answer + "/" !== expectedAnswer) {
-      await waits.spotify.fail(answer.endsWith("/") ? answer : answer + "/");
-      return;
-    }
+    const typed = binaryAnswer.value.trim();
+    const answer = typed.endsWith("/") ? typed : typed + "/";
+    if (!await waits.spotify.attempt(answer)) return;
 
-    solvedAnswer = expectedAnswer;
+    solvedAnswer = answer;
     solvedBits |= 1;
     saveSetting(storageKeys.spotify, solvedAnswer);
     markSpotifySolved();
@@ -613,10 +599,7 @@
     event.preventDefault();
     if (await waits.recording.blocked()) return;
     const answer = recordingInput.value.replace(/\D/g, "");
-    if (!await matchesRecording(answer)) {
-      await waits.recording.fail(answer);
-      return;
-    }
+    if (!await waits.recording.attempt(answer)) return;
 
     recordingAnswer = answer;
     solvedBits |= 2;
@@ -629,10 +612,7 @@
     event.preventDefault();
     if (await waits.original.blocked()) return;
     const answer = originalInput.value.replace(/\D/g, "");
-    if (!await matchesOriginal(answer)) {
-      await waits.original.fail(answer);
-      return;
-    }
+    if (!await waits.original.attempt(answer)) return;
 
     originalAnswer = answer;
     solvedBits |= 4;
@@ -653,10 +633,7 @@
     event.preventDefault();
     if (await waits.blind.blocked()) return;
     const answer = normalizeWord(blindInput.value);
-    if (!await matchesBlindSpot(answer)) {
-      await waits.blind.fail(answer);
-      return;
-    }
+    if (!await waits.blind.attempt(answer)) return;
 
     blindAnswer = answer;
     solvedBits |= 8;
@@ -672,18 +649,24 @@
       return;
     }
     const typed = informantInput.value.trim();
-    const answer = typed.replace(/\D/g, "");
-    if (!await matchesInformant(answer)) {
-      try {
-        applyPhotoPenalty(await reportPhotoMistake(name, typed));
+    let result;
+    try {
+      result = await tryAnswer(name, 5, typed);
+    } catch {
+      informantStatus.textContent = "Não foi possível conferir agora. Tente de novo.";
+      return;
+    }
+    if (!result.certa) {
+      if (result.penalidade) {
+        applyPhotoPenalty(result.penalidade);
         refreshPhotoAttempts().catch(() => {});
-      } catch {
+      } else {
         informantStatus.textContent = "Não foi possível conferir agora. Tente de novo.";
       }
       return;
     }
 
-    informantAnswer = answer;
+    informantAnswer = typed.replace(/\D/g, "");
     solvedBits |= 16;
     saveSetting(storageKeys.informant, informantAnswer);
     markInformantSolved();
@@ -694,10 +677,7 @@
     event.preventDefault();
     if (await waits.trap.blocked()) return;
     const answer = trapInput.value.replace(/\D/g, "");
-    if (!await matchesTrap(answer)) {
-      await waits.trap.fail(answer);
-      return;
-    }
+    if (!await waits.trap.attempt(answer)) return;
 
     trapAnswer = answer;
     solvedBits |= 32;
@@ -727,7 +707,7 @@
   async function start() {
     Object.values(waits).forEach((wait) => { wait.update(); wait.sync(); });
     refreshPhotoPenalty();
-    if (solvedBits & 1) markSpotifySolved();
+    await restoreSpotify();
     await restoreRecording();
     await restoreOriginal();
     await restoreBlindSpot();

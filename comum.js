@@ -145,17 +145,6 @@ async function fetchPhotoPenalty() {
   return response.json();
 }
 
-// Registra o erro no banco; devolve a penalidade que passa a valer para todos.
-async function reportPhotoMistake(name, attempt) {
-  const response = await fetch(restUrl + "/rpc/arquivo_errou_foto", {
-    method: "POST",
-    headers: await ownerHeaders(name),
-    body: JSON.stringify({ p_tentativa: attempt }),
-  });
-  if (!response.ok) throw new Error("Não foi possível registrar o erro.");
-  return response.json();
-}
-
 // Todas as tentativas erradas no enigma da foto, da mais nova para a mais antiga.
 async function fetchPhotoAttempts() {
   const response = await fetch(restUrl + "/rpc/arquivo_tentativas_foto", {
@@ -180,15 +169,17 @@ async function fetchWait(name, challenge) {
   return Number(await response.json()) || 0;
 }
 
-// Avisa o banco de uma resposta errada (ele mesmo confere); devolve os segundos de espera.
-async function reportWait(name, challenge, answer) {
-  const response = await fetch(restUrl + "/rpc/arquivo_errou", {
+// Tenta a resposta de um desafio (1 a 6). Quem confere é o servidor: o navegador não guarda resposta nem hash.
+// Devolve {certa, espera (segundos de espera por erro), penalidade (só no desafio 5)}.
+async function tryAnswer(name, challenge, answer) {
+  const response = await fetch(restUrl + "/rpc/arquivo_tentar", {
     method: "POST",
     headers: await ownerHeaders(name),
     body: JSON.stringify({ p_desafio: challenge, p_resposta: answer }),
+    cache: "no-store",
   });
-  if (!response.ok) throw new Error("Não foi possível registrar o erro.");
-  return Number(await response.json()) || 0;
+  if (!response.ok) throw new Error("Não foi possível conferir a resposta.");
+  return response.json();
 }
 
 // Presença: avisa o placar a cada 30 s (com a aba visível) que este jogador está online.

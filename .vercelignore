@@ -1,0 +1,9 @@
+# Nada disto precisa ir ao ar: contem roteiro, spoilers e a estrutura do banco.
+LORE.md
+README.md
+LICENSE
+tools/
+supabase/
+acervos/README.md
+foto-mulher.png
+.claude/
