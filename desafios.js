@@ -30,6 +30,7 @@
   const informantStatus = document.querySelector("#informante-status");
   const trapForm = document.querySelector("#armadilha-form");
   const trapInput = document.querySelector("#armadilha-answer");
+  const trapWord = document.querySelector("#armadilha-palavra");
   const trapStatus = document.querySelector("#armadilha-status");
   const scoreTable = document.querySelector("#score-rows");
   const scoreStatus = document.querySelector("#score-status");
@@ -794,10 +795,12 @@
     status.closest("form").addEventListener("submit", () => window.setTimeout(refreshHints, 1500));
   }
 
+  // Pista dupla: o código de seis dígitos e a palavra escondida no espectrograma de uma faixa do player.
+  // As duas vão juntas ao servidor ("código:palavra") e só passam se as duas estiverem certas.
   trapForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (await waits.trap.blocked()) return;
-    const answer = trapInput.value.replace(/\D/g, "");
+    const answer = trapInput.value.replace(/\D/g, "") + ":" + normalizeWord(trapWord.value);
     if (!await waits.trap.attempt(answer)) return;
 
     trapAnswer = answer;

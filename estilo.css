@@ -109,6 +109,7 @@ form label { display: block; margin-bottom: 6px; color: #aaa; }
 .inline-form input { width: 20ch; max-width: 100%; }
 .answer-controls { display: flex; flex-wrap: wrap; gap: 6px; }
 .answer-controls input { flex: 1 1 18ch; min-width: 0; }
+form label.segunda-chave { margin-top: 12px; }
 .answer-status { margin: 6px 0 0; color: #999; }
 .answer-status:empty { margin: 0; }
 

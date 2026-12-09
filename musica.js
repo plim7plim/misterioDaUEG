@@ -8,6 +8,7 @@
     { arquivo: "/assets/musica/03-rooms.mp3", titulo: "ROOMS", artista: "loopgarden" },
     { arquivo: "/assets/musica/04-film-noir.m4a", titulo: "Film Noir", artista: "Scott Hallgren" },
     { arquivo: "/assets/musica/05-femme-fatale.mp3", titulo: "Femme fatale", artista: "loopgarden" },
+    { arquivo: "/assets/musica/06-coffee-and-cigarettes.mp3", titulo: "Coffee and Cigarettes", artista: "afour" },
   ];
   const chave = "arquivo7-musica";
 
