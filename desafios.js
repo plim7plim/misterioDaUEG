@@ -558,12 +558,17 @@
       },
       // Manda a tentativa ao servidor. true se está certa; se errada, mostra a espera que o servidor impôs.
       async attempt(answer) {
+        wait.wrong = false;
         try {
           const result = await tryAnswer(name, challenge, answer);
           if (result.certa) return true;
           input.value = "";
-          if (Number(result.espera) > 0) wait.set(Number(result.espera));
-          else status.textContent = "Não foi possível conferir agora. Tente de novo.";
+          if (Number(result.espera) > 0) {
+            wait.wrong = true;
+            wait.set(Number(result.espera));
+          } else if (result.livre) {
+            status.textContent = "Resposta incorreta. Pode tentar de novo.";
+          } else status.textContent = "Não foi possível conferir agora. Tente de novo.";
         } catch {
           status.textContent = "Não foi possível conferir agora. Tente de novo.";
         }
@@ -660,6 +665,8 @@
       if (result.penalidade) {
         applyPhotoPenalty(result.penalidade);
         refreshPhotoAttempts().catch(() => {});
+      } else if (result.livre) {
+        informantStatus.textContent = "Resposta incorreta. Pode tentar de novo.";
       } else {
         informantStatus.textContent = "Não foi possível conferir agora. Tente de novo.";
       }
@@ -673,11 +680,25 @@
     await saveNewProgress("Código confirmado.");
   });
 
+  const trapHint = document.querySelector("#armadilha-dica");
+  const trapMissesKey = "arquivo7-erros-armadilha-" + String(name).toLowerCase();
+  function showTrapHint() {
+    if (trapHint) trapHint.hidden = (Number(readSetting(trapMissesKey)) || 0) < 2;
+  }
+  showTrapHint();
+
   trapForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (await waits.trap.blocked()) return;
     const answer = trapInput.value.replace(/\D/g, "");
-    if (!await waits.trap.attempt(answer)) return;
+    if (!await waits.trap.attempt(answer)) {
+      // A dica aparece depois de 2 respostas erradas (conta só no navegador: é uma ajuda, não um segredo).
+      if (waits.trap.wrong) {
+        saveSetting(trapMissesKey, String((Number(readSetting(trapMissesKey)) || 0) + 1));
+        showTrapHint();
+      }
+      return;
+    }
 
     trapAnswer = answer;
     solvedBits |= 32;

@@ -30,6 +30,9 @@
     return text.split(/\n\s*\n/).map((paragraph) => {
       const line = document.createElement("p");
       line.textContent = paragraph;
+      // Assinatura ("— V.") e instrução do prêmio ganham estilo próprio na folha.
+      if (/^[—-]\s*V\.?$/.test(paragraph.trim())) line.className = "assinatura";
+      if (/^Mas um de vocês chegou primeiro/.test(paragraph.trim())) line.className = "premio";
       return line;
     });
   }

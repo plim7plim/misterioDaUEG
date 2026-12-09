@@ -76,7 +76,17 @@ tr.note td { color: #999; font-size: 12px; }
 div.carta { margin: 0 0 6px; padding: 6px 8px; border: 1px solid #2a2a2a; }
 div.carta summary { color: #6f8fff; cursor: pointer; }
 div.carta summary:hover { color: #fff; }
-div.carta details p { margin: 8px 0 0 12px; color: #bbb; font-style: italic; }
+/* Cartas de V.: aberta, vira uma folha de carta com a letra de quem escreve à mão */
+div.carta details[open] { margin: 4px 0 6px; padding: 0 0 6px; }
+div.carta details[open] summary { margin: 0 0 4px; }
+div.carta details p, blockquote#final-letter p { margin: 0 0 1.05em; color: #d2d2d2; font: italic 15px/1.85 Georgia, "Times New Roman", serif; text-indent: 1.6em; }
+div.carta details[open] { padding: 10px 18px 8px; border-left: 3px solid #6f8fff; background: #0d0d0d; }
+div.carta details p:first-of-type { margin-top: 10px; padding-top: 12px; border-top: 1px dotted #444; }
+div.carta details p.assinatura, blockquote#final-letter p.assinatura { margin-top: 18px; text-align: right; text-indent: 0; color: #fff; font-size: 17px; letter-spacing: .04em; }
+blockquote#final-letter { margin: 14px 0 22px; padding: 20px 24px 12px; border: 1px solid #333; border-left: 3px solid #6f8fff; background: #0d0d0d; box-shadow: 0 0 0 4px #050505; font-style: normal; }
+blockquote#final-letter::before { content: "O OLHO \00b7 CARTA FINAL"; display: block; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px dotted #444; color: #6f8fff; font: 11px/1 "Courier New", Courier, monospace; letter-spacing: .22em; }
+blockquote#final-letter p.premio { margin-top: 22px; padding: 14px 16px; border: 1px dotted #ffd24a; text-indent: 0; color: #ffd24a; font-style: normal; font-family: "Courier New", Courier, monospace; font-size: 13px; line-height: 1.7; }
+@media (max-width: 520px) { div.carta details[open] { padding: 8px 12px 6px; } blockquote#final-letter { padding: 16px 14px 8px; } }
 .codigo { color: #fff; font-weight: 700; letter-spacing: .15em; }
 #final-letter p { margin: 0 0 .9em; }
 .scoreboard th:first-child, .scoreboard td:first-child { max-width: 16ch; overflow-wrap: anywhere; }
@@ -141,9 +151,125 @@ footer p { margin: 0 0 .4em; }
 .foto img { display: block; width: 100%; height: auto; border: 1px solid #333; filter: grayscale(.2) contrast(1.1); }
 .foto figcaption { margin-top: 4px; color: #777; font-size: 11px; }
 .foto-falta { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px dashed #333; color: #555; font-size: 12px; }
-.documento { margin: 10px 0; padding: 8px 10px; border: 1px solid #2a2a2a; background: #0b0b0b; }
-.documento strong { color: #fff; font-size: 12px; }
-.documento pre { margin: 6px 0 0; white-space: pre-wrap; color: #bbb; font: inherit; }
+/* Documentos do acervo: folha de papel, com timbre, campos e assinatura */
+.documento { margin: 14px 0; padding: 18px 22px 16px; border: 1px solid #333; border-left: 3px solid #6f8fff; background: #0d0d0d; box-shadow: 0 0 0 4px #050505; }
+.documento-timbre { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px dotted #444; color: #6f8fff; font-size: 11px; letter-spacing: .22em; }
+.documento strong { display: block; margin: 0 0 12px; color: #fff; font-size: 13px; letter-spacing: .04em; }
+.documento-corpo p { margin: 0 0 4px; color: #bbb; line-height: 1.6; }
+.documento-campo { display: inline-block; min-width: 150px; color: #777; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; }
+.documento-valor { color: #e6e6e6; }
+.documento-espaco { height: 10px; margin: 0; }
+.documento-assinatura { margin-top: 6px; padding-top: 10px; border-top: 1px dotted #333; text-align: right; font-style: italic; }
+.documento-assinatura .documento-campo { min-width: 0; margin-right: 8px; }
+.documento > a { display: inline-block; margin-top: 12px; }
+
+.filtro-docs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
+.filtro-docs button { padding: 5px 10px; border: 1px solid #333; background: #0b0b0b; color: #aaa; font: inherit; font-size: 12px; cursor: pointer; }
+.filtro-docs button:hover { color: #fff; border-color: #6f8fff; }
+.filtro-docs button[aria-pressed="true"] { border-color: #6f8fff; color: #fff; background: #10142a; }
+.documento[hidden] { display: none; }
+
+/* Animações leves. Só usam opacity e as propriedades translate/scale, que não brigam com as inclinações. */
+html { scroll-behavior: smooth; }
+@keyframes subir { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes papel { from { opacity: .35; translate: 0 -8px; scale: .985; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes carimbar { 0% { opacity: 0; scale: 1.7; } 55% { opacity: 1; scale: .94; } 100% { opacity: 1; scale: 1; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+.capitulo { animation: subir .5s ease-out both; animation-delay: calc(var(--c, 0) * 60ms); }
+.documento.entra { animation: subir .38s ease-out both; animation-delay: calc(var(--i, 0) * 32ms); }
+.documento.aberto:not(.v-chave):not(.entra) { animation: papel .3s ease-out; }
+.documento.aberto .documento-carimbo { animation: carimbar .45s cubic-bezier(.2,.9,.3,1.3) .18s both; }
+.docs-lista .documento { transition: box-shadow .18s, filter .18s, translate .18s; }
+.docs-lista .documento:not(.aberto):not(.v-chave):hover { translate: 0 -2px; }
+.docs-lista .documento:not(.aberto):not(.v-chave):active { translate: 0 0; scale: .985; }
+.filtro-docs button { transition: color .15s, border-color .15s, background .15s; }
+.v-chave { animation: aparecer .6s ease-out both; }
+.documento.v-chave > a { transition: background .18s, color .18s; }
+a, .eye-link, nav a { transition: color .15s; }
+div.carta details[open] > p, details.carta-capitulo[open] > p { animation: aparecer .35s ease-out both; }
+div.carta summary, details.carta-capitulo summary { transition: color .15s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Lista de documentos: etiquetas pequenas em grade; tocar numa abre o papel inteiro, na largura toda */
+.docs-dica { margin: 4px 0 8px; }
+.docs-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; margin: 0 0 10px; align-items: start; }
+.docs-lista .documento.aberto, .docs-lista .documento.v-chave { grid-column: 1 / -1; }
+.documento-abrir { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.documento-abrir-tipo { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #6b604a; }
+.documento-abrir-titulo { display: block; margin-top: 2px; font-size: 12px; line-height: 1.3; color: #1b160c; font-weight: 700; }
+.documento-abrir-fechar { display: none; }
+.documento-abrir:focus-visible { outline: 2px solid #6f8fff; outline-offset: 2px; }
+
+/* fechado: etiqueta compacta, sem inclinação, sem recorte rasgado, sem carimbo */
+.docs-lista .documento:not(.aberto):not(.v-chave) { margin: 0; padding: 9px 11px; max-width: none; transform: none; clip-path: none; box-shadow: 0 2px 6px rgba(0,0,0,.6); min-height: 54px; }
+.docs-lista .documento:not(.aberto):not(.v-chave) > :not(.documento-abrir) { display: none; }
+.docs-lista .documento:not(.aberto):not(.v-chave):hover { filter: brightness(1.07); box-shadow: 0 0 0 2px #6f8fff; }
+.documento.v-bilhete:not(.aberto) .documento-abrir-tipo { color: #8c7a2c; }
+.documento.v-recorte:not(.aberto) .documento-abrir-tipo { color: #5d5849; }
+
+/* aberto: o papel inteiro, com o botão "fechar" no canto */
+.docs-lista .documento.aberto:not(.v-chave) { margin: 2px 0 6px; }
+.docs-lista .documento.aberto .documento-abrir { position: absolute; top: 8px; right: 12px; z-index: 2; width: auto; padding: 2px 6px; background: rgba(0,0,0,.08); }
+.docs-lista .documento.aberto .documento-abrir-tipo, .docs-lista .documento.aberto .documento-abrir-titulo { display: none; }
+.docs-lista .documento.aberto .documento-abrir-fechar { display: block; font-size: 11px; color: #2a2418; letter-spacing: .08em; }
+.documento.v-bilhete.aberto, .documento.v-recorte.aberto { max-width: 520px; }
+@media (max-width: 520px) { .docs-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .documento.v-bilhete.aberto, .documento.v-recorte.aberto { max-width: none; } }
+
+/* Tipos de papel. Todos são "folhas" claras sobre o fundo preto; só o documento-chave fica escuro. */
+.documento { position: relative; }
+.documento.v-ficha, .documento.v-oficio, .documento.v-transcricao, .documento.v-bilhete, .documento.v-recorte {
+  border: 0; border-left: 0; box-shadow: 0 6px 18px rgba(0,0,0,.7); color: #2a2418; padding: 20px 24px 46px;
+}
+.documento.v-ficha strong, .documento.v-oficio strong, .documento.v-transcricao strong, .documento.v-bilhete strong, .documento.v-recorte strong { color: #1b160c; }
+.documento.v-ficha .documento-corpo p, .documento.v-oficio .documento-corpo p, .documento.v-transcricao .documento-corpo p, .documento.v-bilhete .documento-corpo p, .documento.v-recorte .documento-corpo p { color: #3a3224; }
+.documento.v-ficha .documento-valor, .documento.v-oficio .documento-valor, .documento.v-transcricao .documento-valor { color: #1b160c; }
+.documento.v-ficha .documento-campo, .documento.v-oficio .documento-campo, .documento.v-transcricao .documento-campo { color: #7a6f55; }
+.documento.v-ficha .documento-timbre, .documento.v-oficio .documento-timbre, .documento.v-transcricao .documento-timbre { color: #6b604a; border-bottom: 3px double #2a2418; letter-spacing: .18em; }
+.documento.v-ficha .documento-assinatura, .documento.v-oficio .documento-assinatura { border-top: 1px dotted #8a7f68; }
+
+/* ficha: formulário creme, valores sublinhados */
+.documento.v-ficha .documento-campo, .documento.v-oficio .documento-campo { min-width: 190px; }
+.documento.v-ficha { background: #ece3cf linear-gradient(#f1e9d6, #e4d9c0); }
+.documento.v-ficha .documento-valor { border-bottom: 1px solid #8a7f68; padding: 0 4px; }
+
+/* ofício, e-mail, memorando: folha quase branca, filete no topo */
+.documento.v-oficio { background: #f4f1ea; border-top: 6px solid #1b160c; }
+
+/* transcrição: papel de máquina com margem vermelha */
+.documento.v-transcricao { background: #efe8d6 repeating-linear-gradient(transparent 0 26px, rgba(120,100,60,.18) 26px 27px); padding-left: 44px; }
+.documento.v-transcricao::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; width: 1px; background: rgba(170,50,50,.55); }
+
+/* bilhete: papel pequeno, torto, letra de mão */
+.documento.v-bilhete { max-width: 420px; background: #f3e9a7; padding: 18px 22px 26px; transform: rotate(-1.2deg); box-shadow: 4px 6px 14px rgba(0,0,0,.65); }
+.documento.v-bilhete:nth-of-type(even) { transform: rotate(1deg); margin-left: auto; }
+.documento.v-bilhete .documento-timbre { display: none; }
+.documento.v-bilhete strong { font: 11px/1 "Courier New", monospace; letter-spacing: .12em; color: #8c7a2c; margin-bottom: 10px; }
+.documento.v-bilhete .documento-corpo p { font: italic 17px/1.55 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; color: #2b2a4a; }
+.documento.v-bilhete .documento-valor, .documento.v-bilhete .documento-campo { font-family: inherit; text-transform: none; letter-spacing: 0; color: inherit; }
+
+/* recorte de jornal: papel cinza, serifa, borda rasgada */
+.documento.v-recorte { max-width: 460px; background: #d8d4c6; padding: 16px 18px 20px; clip-path: polygon(0 2%, 4% 0, 12% 1.5%, 21% 0, 33% 1%, 47% 0, 60% 1.5%, 74% 0, 88% 1%, 100% 0, 99% 12%, 100% 28%, 98.5% 44%, 100% 60%, 99% 78%, 100% 100%, 90% 98.5%, 76% 100%, 62% 98.5%, 48% 100%, 33% 99%, 19% 100%, 8% 98.5%, 0 100%, 1.2% 80%, 0 62%, 1.5% 44%, 0 26%, 1% 10%); box-shadow: none; }
+.documento.v-recorte .documento-timbre { color: #5d5849; border-bottom: 2px solid #3a362c; font-size: 10px; letter-spacing: .22em; }
+.documento.v-recorte strong { display: none; }
+.documento.v-recorte .documento-corpo p:first-child { margin-bottom: 8px; font: 700 18px/1.25 Georgia, "Times New Roman", serif; text-align: left; color: #1b1912; }
+.documento.v-recorte .documento-campo { min-width: 0; margin-right: 8px; }
+.documento.v-recorte .documento-corpo p { font: 14px/1.6 Georgia, "Times New Roman", serif; color: #2f2c24; text-align: justify; }
+.documento.v-recorte .documento-valor { color: #2f2c24; }
+.documento.v-recorte .documento-campo { color: #6c6757; }
+
+/* carimbo vermelho, canto inferior direito */
+.documento-carimbo { position: absolute; right: 18px; bottom: 12px; padding: 3px 10px; border: 3px solid rgba(178,52,52,.78); border-radius: 4px; color: rgba(178,52,52,.82); font: 700 13px/1.2 "Courier New", monospace; letter-spacing: .12em; transform: rotate(-6deg); pointer-events: none; }
+
+/* documento-chave: o único escuro, com destaque, porque é dele que sai o próximo passo do mistério */
+.documento.v-chave { border: 1px solid #6f8fff; border-left: 4px solid #6f8fff; background: #0a0c14; box-shadow: 0 0 0 4px #050505, 0 0 22px rgba(111,143,255,.35); }
+.documento.v-chave .documento-timbre { color: #fff; border-bottom: 1px dotted #6f8fff; }
+.documento.v-chave > a { padding: 8px 14px; border: 1px solid #6f8fff; color: #fff; text-decoration: none; letter-spacing: .06em; }
+.documento.v-chave > a:hover { background: #6f8fff; color: #000; }
+@media (max-width: 520px) { .documento.v-bilhete, .documento.v-recorte { max-width: none; } .documento.v-transcricao { padding-left: 38px; } }
+@media (max-width: 520px) { .documento { padding: 14px 14px 12px; } .documento-campo { display: block; min-width: 0; } .documento-assinatura { text-align: left; } }
 
 /* As listas começam abaixo do olho flutuante, para todas as caixas terem a mesma largura */
 #cartas-lista, #capitulos { clear: right; }
