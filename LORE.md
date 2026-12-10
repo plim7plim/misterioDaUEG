@@ -59,6 +59,7 @@ Cofundador do Olho e investigador desaparecido. Inteligente, paciente e observad
 - Voz: pessoal, direta, por vezes cansada; escreve como alguém que precisa confiar em pessoas que ainda não conhece.
 - Assinatura: **— V.**
 - Segredo: está vivo e se afastou voluntariamente após ser incriminado.
+- **O nome no placar:** V. nunca saiu do jogo. Ele entrou no placar com um anagrama do próprio nome, **PLINIO**, escrito de outro jeito, à vista de todos. Quem desfaz o nome (o clique de sete vezes depois do Arquivo 07) lê o epílogo: o sétimo arquivo estava guardado por alguém que estava sempre ali. A carta final termina pedindo que os investigadores **mandem uma mensagem para V.**, e o jogador descobre que o endereço sempre foi esse nome: V. e PLINIO são a mesma pessoa. Isso encaixa com a Jooh: ela guardou a prova, e V. guardou o caminho até ela.
 
 ### O Curador — O Antagonista
 
@@ -79,6 +80,7 @@ Testemunha das adulterações. Auxiliou V. na recuperação dos registros origin
 - Objetivo: comprovar o crime sem ser exposta.
 - Método: guardar cópias fiéis dos registros e **marcar com ◈ tudo o que conferiu pessoalmente**. Os números que o Curador alterou nunca têm a marca. É a assinatura dela, e o Curador não sabe que ela existe.
 - Voz: curta, precisa, sem ornamento. Escreve como quem anota, não como quem discursa.
+- **Dupla função: informante e conferente.** Como informante, viu e guardou a prova. Como **conferente**, é quem verifica: a marca ◈ é o selo dela, posto só no que conferiu pessoalmente. É por isso que, no E6, a leitura do registro depende dela, e no E7 as peças autênticas trazem o selo.
 - Função narrativa: autenticar a evidência decisiva sem aparecer. A autenticação funciona por conferência (o lacre, abaixo), não por testemunho em pessoa.
 - A identidade dela não pode ser dita ao Curador nem aos jogadores durante a investigação. Se alguém a expõe, o final falha.
 - Jooh é uma personagem fictícia. Apenas empresta o apelido de uma pessoa real, em homenagem, e nada do que acontece com ela na história se refere à vida dessa pessoa. A pessoa real foi avisada e concordou em aparecer.
@@ -125,7 +127,16 @@ Como o jogador fica sabendo: a carta 1 avisa que dali em diante será muito mais
 
 O primeiro contato é um QR Code que direciona **diretamente à playlist no Spotify**. Não existe uma página intermediária antes da playlist.
 
-V. criou a playlist para disfarçar sua primeira mensagem. O código binário na descrição, quando decifrado, revela o endereço de entrada do jogo. O jogador acessa o site, entra com seu nome e encontra o formulário em 7enigmas.
+V. criou a playlist para disfarçar sua primeira mensagem. O código binário na descrição, quando decifrado, revela o endereço de entrada do jogo.
+
+**Por que uma playlist e um código binário (a lore do primeiro arquivo):**
+
+- **Música é o que o Curador não vigia.** Ele lê arquivos, fotografias, mensagens e fichas, porque é isso que o Olho guarda. Ninguém no Olho se preocupou em vigiar o que os outros *ouvem*. Uma playlist comum, de um gosto comum, não chama a atenção de ninguém.
+- **A playlist era do porão.** Os estudantes do turno da noite, V. e a Jooh entre eles, ouviam música enquanto catalogavam as fichas. A lista que V. publicou é a mesma que tocava ali, e o nome dela, "A Fita", vem do hábito do coletivo de chamar de fita qualquer gravação feita no arquivo. Quem esteve lá reconhece as faixas.
+- **A descrição fica à vista.** O texto de uma playlist é o último lugar onde alguém procura uma mensagem. V. escreveu o endereço ali, em binário, porque o binário parece um erro de formatação para quem passa rápido e uma porta para quem para e olha.
+- **Binário como cadeado mínimo.** V. sabia que o Curador seria capaz de abrir qualquer fechadura. O binário não é para impedir ninguém: é para filtrar quem está com pressa. Só passa quem desconfia de que aquilo é uma mensagem e perde alguns minutos para lê-la. É o único "cadeado" que um calouro curioso, e só ele, consegue abrir sem ajuda.
+- **O QR Code foi espalhado por V. antes de partir.** Ele deixou o código impresso em pontos do campus que quase ninguém olha: murais, quadros de aviso, portas de sala. O Curador só descobriu a trilha depois, e por isso a reativa em 2026, como isca (ver "A grande reviravolta").
+- **A fita liga o primeiro ao segundo arquivo.** A mensagem de V. leva à *última gravação*, a fita do Arquivo 02. Por isso o primeiro arquivo tem o nome de "A Fita": é a porta para a gravação que V. não queria que o Curador ouvisse sozinho. O jogador acessa o site, entra com seu nome e encontra o formulário em 7enigmas.
 
 A mecânica existente permanece: o jogador envia a resposta no formulário do jogo; visitar o site por si só não concede o ponto.
 
@@ -215,7 +226,11 @@ O Informante confirma que a prova final existe (o Livro de Revisões, ver abaixo
 
 Os investigadores descobrem que foi o próprio Curador quem recolocou a primeira pista em circulação. Ele estava usando os calouros para recuperar as evidências que nunca conseguiu encontrar.
 
-**Como se prova (proposta):** o jogador abre o "registro de acesso" do Olho e vê **a si mesmo** na lista: horários em que resolveu cada arquivo, anotados na "sala do Curador". Os três números do enigma são lidos nesse registro e são os que carregam a marca ◈ da Jooh, ou seja, os que o Curador não conseguiu alterar. Ninguém conta a reviravolta: o jogador a lê nos próprios dados.
+**Situação:** implementado.
+
+**Como se prova:** o jogador abre o "registro de acesso" do Olho e vê **a si mesmo** na lista: a hora em que resolveu cada um dos cinco primeiros arquivos, anotada na "sala do Curador". Três linhas (arquivos 1, 3 e 5) trazem a marca ◈ da conferente e têm a hora verdadeira; as outras duas (2 e 4) o Curador adulterou, e a hora está deslocada alguns minutos, sem marca. O código são os **minutos das linhas com ◈**, dois dígitos de cada, na ordem do registro. A segunda chave continua sendo a palavra do espectrograma na fita do acervo.
+
+Cada jogador recebe um registro diferente, então a resposta é só dele: não há o que copiar de um colega nem o que vazar. Ninguém conta a reviravolta ao jogador: ele a lê nos próprios dados, e entende que o Curador o vigiava desde o primeiro arquivo.
 
 O placar adquire um novo significado narrativo: dentro da ficção, representa o registro dos investigadores pelo antagonista. O olho que pisca nunca foi apenas decorativo.
 
@@ -352,6 +367,8 @@ Vocês guardaram o resto.
 ```
 
 Os créditos do jogo agradecem à pessoa real que inspirou o apelido.
+
+O epílogo do clique no placar fecha com o outro nome: **PLINIO** é V., e V. estava no placar o tempo todo.
 
 Um detalhe opcional para a tela final, que fecha o personagem: sob o nome, uma linha em tom de anotação, "(tá frio aqui.)". Quem leu as margens dos registros reconhece a mão.
 

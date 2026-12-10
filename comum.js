@@ -218,6 +218,19 @@ async function fetchFragment(name) {
   return response.json();
 }
 
+// Registro de acesso do desafio 6: as horas em que o jogador resolveu cada arquivo, como o Curador as anotou.
+// {jogador, linhas: [{desafio, titulo, quando, marca}]} ou null (so depois do desafio 5).
+async function fetchRegistro(name) {
+  const response = await fetch(restUrl + "/rpc/arquivo_registro", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível abrir o registro de acesso.");
+  return response.json();
+}
+
 // Dicas em degraus: lista, por enigma aberto e ainda não resolvido, os erros somados, os jogadores presos e as dicas já liberadas.
 async function fetchHints(name) {
   const response = await fetch(restUrl + "/rpc/arquivo_dicas", {

@@ -205,6 +205,32 @@
     challenge.children[1].textContent = "A Armadilha";
     challenge.querySelector(".challenge-status").textContent = "Pendente";
     document.querySelector("#armadilha-row").hidden = false;
+    loadRegistro();
+  }
+
+  // O registro de acesso é montado no servidor com as horas do próprio jogador. As linhas com ◈ são as verdadeiras.
+  async function loadRegistro() {
+    const target = document.querySelector("#registro-acesso");
+    if (!target) return;
+    try {
+      const registro = await fetchRegistro(name);
+      if (!registro) {
+        target.textContent = "O registro só se abre para quem concluiu o quinto arquivo.";
+        return;
+      }
+      const linhas = registro.linhas.map((linha) =>
+        (linha.marca ? "\u25c8 " : "  ") + String(linha.desafio).padStart(2, "0") + "  " + linha.titulo.padEnd(20, " ") + " " + linha.quando);
+      target.textContent = [
+        "REGISTRO DE ACESSO \u00b7 sala do Curador",
+        "jogador: " + registro.jogador,
+        "",
+        ...linhas,
+        "",
+        "leitura: sala do Curador",
+      ].join("\n");
+    } catch {
+      target.textContent = "Não foi possível abrir o registro agora. Recarregue a página.";
+    }
   }
 
   function markTrapSolved() {

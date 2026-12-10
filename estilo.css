@@ -564,3 +564,4 @@ label.livro-peca:has(input:checked) { border-color: #a3201f; background: #140a0a
 .livro-status.livro-fim-ruim { color: #d4443a; }
 .livro-ok { color: #8fbf8f; white-space: pre-line; }
 .revelacao { white-space: pre-wrap; margin: 0 0 10px; color: #e8e8e8; font-family: inherit; }
+.registro-acesso { white-space: pre-wrap; margin: 0 0 12px; padding: 10px 12px; border: 1px solid #333; background: #050505; color: #cfcfcf; font-family: inherit; overflow-x: auto; }
