@@ -81,7 +81,17 @@ Testemunha das adulterações. Auxiliou V. na recuperação dos registros origin
 - Voz: curta, precisa, sem ornamento. Escreve como quem anota, não como quem discursa.
 - Função narrativa: autenticar a evidência decisiva sem aparecer. A autenticação funciona por conferência (o lacre, abaixo), não por testemunho em pessoa.
 - A identidade dela não pode ser dita ao Curador nem aos jogadores durante a investigação. Se alguém a expõe, o final falha.
-- Jooh é uma personagem fictícia. Apenas empresta o apelido de uma pessoa real, em homenagem, e nada do que acontece com ela na história se refere à vida dessa pessoa.
+- Jooh é uma personagem fictícia. Apenas empresta o apelido de uma pessoa real, em homenagem, e nada do que acontece com ela na história se refere à vida dessa pessoa. A pessoa real foi avisada e concordou em aparecer.
+
+**Quem ela é na história**
+
+- **Antes de tudo:** estudante do turno da noite que pegou o serviço de catalogar fichas e fotografias no arquivo do Olho. Ninguém prestava atenção nela, e foi exatamente isso que a protegeu.
+- **O frio:** o arquivo ficava num porão com o ar-condicionado sempre no máximo, para conservar o papel. Ela é a pessoa que mais sente frio da sala e anda de casaco e manta o ano inteiro. É o detalhe que a denuncia sem querer: nas anotações dela, a margem sempre traz "tá frio" ou "congelando", e o Curador, que nunca desceu ao porão, não tem como imitar.
+- **A fala:** curta, seca, com um humor discreto. Quando escreve de verdade, escreve como quem anota; quando está cansada, reclama do frio. Os documentos que o Curador adultera nunca trazem esse tom.
+- **Por que ajudou V.:** viu as alterações acontecerem na madrugada de 18/03/2025 e entendeu que, se ficasse calada, ninguém mais teria como provar. Não queria aparecer, queria que a verdade ficasse de pé sem ela.
+- **O que ela deixou:** a cópia do livro de revisões, as marcas ◈ nos registros que conferiu, e a foto escura do E5, cortada em três para que nenhum investigador a segurasse sozinho: **a testemunha escrevia a giz, e o Curador, a tinta.**
+- **Como ela some:** depois do 18/03 deixa de descer ao porão. Não é fuga, é cuidado. Os jogadores só descobrem quem ela era no fim, e é só pelo apelido.
+- **O que ela quer no final:** que ninguém pergunte o nome dela. O lacre existe para isso.
 
 ### O Olho
 
@@ -342,6 +352,8 @@ Vocês guardaram o resto.
 ```
 
 Os créditos do jogo agradecem à pessoa real que inspirou o apelido.
+
+Um detalhe opcional para a tela final, que fecha o personagem: sob o nome, uma linha em tom de anotação, "(tá frio aqui.)". Quem leu as margens dos registros reconhece a mão.
 
 ### Cartas e sequências
 
