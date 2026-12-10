@@ -101,8 +101,8 @@ $$;
 revoke all on function arquivo_internal.resposta_certa(integer, text) from public, anon, authenticated;
 
 -- O registro de acesso do jogador, como o Curador o anotou. So quem concluiu o desafio 5.
--- Linhas dos desafios 1, 3 e 5: hora verdadeira, com a marca ◈ (conferida). Linhas 2 e 4: o Curador mexeu, e a hora
--- sai deslocada de 7 a 23 minutos, sem marca.
+-- Linhas dos desafios 1, 3 e 5: hora verdadeira, com segundos (a conferente guardou a hora exata). Linhas 2 e 4: o
+-- Curador mexeu; ele nao tem a hora exata, entao a hora sai deslocada de 7 a 23 minutos e arredondada (:00).
 create or replace function public.arquivo_registro()
 returns json
 language plpgsql stable security definer set search_path = ''
@@ -125,13 +125,15 @@ begin
       'desafio', r.desafio,
       'titulo', case r.desafio when 1 then 'A Fita' when 2 then 'A Última Gravação' when 3 then 'Os Apagados'
                                when 4 then 'O Ponto Cego' else 'O Informante' end,
-      'quando', to_char(
-        (case when r.desafio in (1, 3, 5) then r.em
-              else r.em + make_interval(mins =>
-                     (7 + get_byte(sha256(convert_to(v_id::text || ':' || r.desafio, 'UTF8')), 0) % 17)
-                     * (case when get_byte(sha256(convert_to(v_id::text || ':' || r.desafio, 'UTF8')), 1) % 2 = 0 then 1 else -1 end))
-         end) at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI'),
-      'marca', r.desafio in (1, 3, 5)
+      'quando', case when r.desafio in (1, 3, 5)
+        then to_char(r.em at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI:')
+             || lpad(greatest(1, floor(extract(second from (r.em at time zone 'America/Sao_Paulo')))::integer)::text, 2, '0')
+        else to_char(
+               (r.em + make_interval(mins =>
+                  (7 + get_byte(sha256(convert_to(v_id::text || ':' || r.desafio, 'UTF8')), 0) % 17)
+                  * (case when get_byte(sha256(convert_to(v_id::text || ':' || r.desafio, 'UTF8')), 1) % 2 = 0 then 1 else -1 end)))
+               at time zone 'America/Sao_Paulo', 'DD/MM HH24:MI') || ':00'
+      end
     ) order by r.desafio), '[]'::json)
   into v_linhas
   from arquivo_internal.resolvido_em r
@@ -146,6 +148,6 @@ grant execute on function public.arquivo_registro() to anon;
 -- Dicas novas do desafio 6.
 delete from arquivo_internal.dicas where desafio = 6;
 insert into arquivo_internal.dicas (desafio, nivel, erros_min, texto) values
-  (6, 1, 20, 'O Curador anota tudo o que você faz aqui. O registro de acesso está logo acima do formulário.'),
-  (6, 2, 40, 'Só valem as linhas com ◈: foram conferidas. Nas outras, o Curador mexeu nos horários.'),
-  (6, 3, 60, 'Das linhas com ◈, use só os minutos (dois dígitos de cada), na ordem em que aparecem. Junte os três num código de seis dígitos.');
+  (6, 1, 20, 'Nem todas as linhas do registro são verdadeiras. Procure o que diferencia as que o Curador não mexeu.'),
+  (6, 2, 40, 'O Curador não tem a hora exata: o que ele altera fica arredondado, sem segundos.'),
+  (6, 3, 60, 'Das três linhas verdadeiras, use só os minutos (dois dígitos de cada), na ordem em que aparecem. Junte os três num código de seis dígitos.');

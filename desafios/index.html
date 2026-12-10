@@ -169,6 +169,7 @@
               <div id="fragmento">
                 <p id="fragmento-legenda" class="meta">Abrindo o seu pedaço da foto...</p>
                 <p><img id="fragmento-img" class="escuro" alt="Um pedaço de uma foto muito escura de uma mulher de perfil, quase toda na sombra." width="398" hidden></p>
+                <p><a id="fragmento-baixar" class="baixar" download hidden>Baixar</a></p>
                 <div id="fragmento-extras"></div>
               </div>
               <div class="answer-controls">
@@ -191,8 +192,8 @@
         <tr class="answer-row" id="armadilha-row" hidden>
           <td colspan="3">
             <form id="armadilha-form">
-              <pre class="registro-acesso" id="registro-acesso" aria-label="Registro de acesso">Abrindo o registro de acesso...</pre>
-              <label for="armadilha-answer">O Curador nunca precisou entrar no arquivo: bastava anotar quem entrava, e a que horas. Este é o registro dele, com o seu nome. A conferente da cópia fiel marcou com ◈ as linhas que verificou; nas outras, o Curador mexeu. Das linhas com ◈, tire só os minutos, dois dígitos de cada, na ordem em que aparecem. Junte os três e digite o código.</label>
+              <div class="registro-acesso" id="registro-acesso" aria-label="Registro de acesso">Abrindo o registro de acesso...</div>
+              <label for="armadilha-answer">O Curador nunca precisou entrar no arquivo: bastava anotar quem entrava, e a que horas. Este é o registro dele, com o seu nome. Nem tudo nele é verdade. O código tem seis dígitos e é feito só de minutos: dois de cada hora que o Curador não conseguiu mexer, na ordem do registro.</label>
               <div class="answer-controls">
                 <input id="armadilha-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required>
               </div>

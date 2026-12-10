@@ -60,10 +60,60 @@
     return { first: solvedAnswer, second: recordingAnswer, third: originalAnswer, fourth: blindAnswer, fifth: informantAnswer, sixth: trapAnswer, seventh: finalAnswer };
   }
 
+  // Enigmas já resolvidos podem ser reabertos: o enunciado e a resposta que o jogador deu ficam à mão.
+  const reviewSpecs = [
+    { bit: 1, note: "#spotify-note", form: "#binary-form", answer: () => solvedAnswer },
+    { bit: 2, note: "#gravacao-note", form: "#gravacao-form", answer: () => recordingAnswer },
+    { bit: 4, note: "#original-note", form: "#original-form", answer: () => originalAnswer },
+    { bit: 8, note: "#cego-note", form: "#cego-form", answer: () => blindAnswer },
+    { bit: 16, note: "#informante-note", form: "#informante-form", answer: () => informantAnswer },
+    { bit: 32, note: "#armadilha-note", form: "#armadilha-form", answer: () => trapAnswer, registro: true },
+  ];
+
+  function attachReviews() {
+    for (const spec of reviewSpecs) {
+      if (!(solvedBits & spec.bit)) continue;
+      const note = document.querySelector(spec.note);
+      const form = document.querySelector(spec.form);
+      if (!note || !form || note.dataset.review) continue;
+      note.dataset.review = "1";
+      const clone = form.cloneNode(true);
+      clone.querySelector("#fragmento")?.remove();
+      clone.querySelector("#registro-acesso")?.remove();
+      clone.querySelectorAll(".answer-controls, .answer-status, button, input").forEach((node) => node.remove());
+      clone.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+      clone.querySelectorAll("label").forEach((label) => label.removeAttribute("for"));
+      clone.removeAttribute("id");
+      const given = spec.answer().split(":").filter(Boolean).join(" \u00b7 ");
+      const answerLine = document.createElement("p");
+      answerLine.className = "review-answer";
+      answerLine.textContent = given ? "Sua resposta: " + given : "Sua resposta não ficou guardada neste navegador.";
+      const body = document.createElement("div");
+      body.className = "review-body";
+      const registryBox = document.createElement("div");
+      registryBox.className = "registro-acesso";
+      if (spec.registro) body.append(registryBox);
+      body.append(clone, answerLine);
+      const summary = document.createElement("summary");
+      summary.textContent = "rever o enigma e a sua resposta";
+      const details = document.createElement("details");
+      details.append(summary, body);
+      if (spec.registro) details.addEventListener("toggle", () => { if (details.open) renderRegistro(registryBox); }, { once: false });
+      const cell = document.createElement("td");
+      cell.colSpan = 3;
+      cell.append(details);
+      const row = document.createElement("tr");
+      row.className = "review-row";
+      row.append(cell);
+      note.after(row);
+    }
+  }
+
   function updateChallengeCount() {
     let count = 0;
     for (let bit = 0; bit < 7; bit += 1) count += (solvedBits >> bit) & 1;
     document.querySelector("#challenge-count").textContent = count + " / 7";
+    attachReviews();
     if (window.mostrarCurador) window.mostrarCurador(count, playerName.textContent);
   }
 
@@ -154,6 +204,7 @@
     const legend = document.querySelector("#fragmento-legenda");
     const image = document.querySelector("#fragmento-img");
     const extras = document.querySelector("#fragmento-extras");
+    const baixar = document.querySelector("#fragmento-baixar");
     if (!legend) return;
     window.clearTimeout(fragmentTimer);
     try {
@@ -165,9 +216,11 @@
       image.src = piece.caminho;
       image.alt = "Pedaço " + piece.numero + " de " + piece.total + " de uma foto muito escura de uma mulher de perfil, quase toda na sombra.";
       image.hidden = false;
-      legend.textContent = "O seu pedaço: " + piece.numero + " de " + piece.total + " (as faixas se leem de cima para baixo). Os outros estão com os colegas: juntem o que cada um vê.";
+      baixar.href = piece.caminho;
+      baixar.download = "pedaco-" + piece.numero + "-de-" + piece.total + ".png";
+      baixar.hidden = false;
+      legend.hidden = true;
       if (piece.extras && piece.extras.length) {
-        legend.textContent += " O Informante mandou os outros pedaços a quem ficou sozinho.";
         extras.replaceChildren(...piece.extras.flatMap((outro) => {
           const rotulo = document.createElement("p");
           rotulo.className = "meta";
@@ -177,7 +230,14 @@
           imagem.src = outro.caminho;
           imagem.width = 398;
           imagem.alt = "Pedaço " + outro.numero + " de " + piece.total + " da mesma foto.";
-          return [rotulo, imagem];
+          const link = document.createElement("a");
+          link.className = "baixar";
+          link.href = outro.caminho;
+          link.download = "pedaco-" + outro.numero + "-de-" + piece.total + ".png";
+          link.textContent = "Baixar";
+          const linha = document.createElement("p");
+          linha.append(link);
+          return [rotulo, imagem, linha];
         }));
       } else if (piece.extras_em > 0) {
         fragmentTimer = window.setTimeout(loadFragment, Math.min(piece.extras_em + 1, 3600) * 1000);
@@ -208,26 +268,58 @@
     loadRegistro();
   }
 
-  // O registro de acesso é montado no servidor com as horas do próprio jogador. As linhas com ◈ são as verdadeiras.
+  // O registro de acesso é montado no servidor com as horas do próprio jogador. As três linhas com segundos são as verdadeiras.
   async function loadRegistro() {
     const target = document.querySelector("#registro-acesso");
-    if (!target) return;
+    if (target) await renderRegistro(target);
+  }
+
+  async function renderRegistro(target) {
     try {
       const registro = await fetchRegistro(name);
       if (!registro) {
         target.textContent = "O registro só se abre para quem concluiu o quinto arquivo.";
         return;
       }
-      const linhas = registro.linhas.map((linha) =>
-        (linha.marca ? "\u25c8 " : "  ") + String(linha.desafio).padStart(2, "0") + "  " + linha.titulo.padEnd(20, " ") + " " + linha.quando);
-      target.textContent = [
-        "REGISTRO DE ACESSO \u00b7 sala do Curador",
-        "jogador: " + registro.jogador,
-        "",
-        ...linhas,
-        "",
-        "leitura: sala do Curador",
-      ].join("\n");
+      const hash = await sha256Hex("sessao:" + registro.jogador);
+      const sessao = (hash.slice(0, 4) + "-" + hash.slice(4, 8)).toUpperCase();
+      const ano = new Date().getFullYear();
+      const make = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+      const topo = make("div", "reg-topo");
+      topo.append(make("strong", "", "REGISTRO DE ACESSO"), make("span", "", "CONFIDENCIAL \u00b7 SALA DO CURADOR"));
+      const meta = make("dl", "reg-meta");
+      [["terminal", "OLHO-07"], ["sess\u00e3o", sessao], ["jogador", registro.jogador], ["origem", "navegador externo"], ["fuso", "UTC-03:00"], ["leitura", "sala do Curador"]]
+        .forEach(([chave, valor]) => meta.append(make("dt", "", chave), make("dd", "", valor)));
+      const tabela = make("table", "reg-log");
+      const cabeca = make("tr");
+      ["seq", "data", "hora", "evento", "arquivo", "status"].forEach((titulo) => cabeca.append(make("th", "", titulo)));
+      const thead = make("thead");
+      thead.append(cabeca);
+      tabela.append(thead);
+      const corpo = make("tbody");
+      registro.linhas.forEach((linha, indice) => {
+        const [dia, hora] = linha.quando.split(" ");
+        const tr = make("tr");
+        tr.append(
+          make("td", "reg-seq", "#" + String(indice + 1).padStart(4, "0")),
+          make("td", "", dia + "/" + ano),
+          make("td", "reg-hora", hora),
+          make("td", "", "RESPOSTA ACEITA"),
+          make("td", "", String(linha.desafio).padStart(2, "0") + " \u00b7 " + linha.titulo),
+          make("td", "reg-ok", "ACEITO"),
+        );
+        corpo.append(tr);
+      });
+      tabela.append(corpo);
+      const rolagem = make("div", "reg-rolagem");
+      rolagem.append(tabela);
+      const rodape = make("div", "reg-rodape", registro.linhas.length + " eventos registrados \u00b7 fim do registro");
+      target.replaceChildren(topo, meta, rolagem, rodape);
     } catch {
       target.textContent = "Não foi possível abrir o registro agora. Recarregue a página.";
     }

@@ -228,7 +228,7 @@ Os investigadores descobrem que foi o próprio Curador quem recolocou a primeira
 
 **Situação:** implementado.
 
-**Como se prova:** o jogador abre o "registro de acesso" do Olho e vê **a si mesmo** na lista: a hora em que resolveu cada um dos cinco primeiros arquivos, anotada na "sala do Curador". Três linhas (arquivos 1, 3 e 5) trazem a marca ◈ da conferente e têm a hora verdadeira; as outras duas (2 e 4) o Curador adulterou, e a hora está deslocada alguns minutos, sem marca. O código são os **minutos das linhas com ◈**, dois dígitos de cada, na ordem do registro. A segunda chave continua sendo a palavra do espectrograma na fita do acervo.
+**Como se prova:** o jogador abre o "registro de acesso" do Olho e vê **a si mesmo** na lista: a hora em que resolveu cada um dos cinco primeiros arquivos, anotada na "sala do Curador". Três linhas (arquivos 1, 3 e 5) têm a hora verdadeira, com segundos: é a hora exata que a conferente guardou. As outras duas (2 e 4) o Curador adulterou, e como ele não tem a hora exata a dele sai deslocada alguns minutos e **arredondada, sem segundos**. O código são os **minutos das três linhas verdadeiras**, dois dígitos de cada, na ordem do registro. A segunda chave continua sendo a palavra do espectrograma na fita do acervo.
 
 Cada jogador recebe um registro diferente, então a resposta é só dele: não há o que copiar de um colega nem o que vazar. Ninguém conta a reviravolta ao jogador: ele a lê nos próprios dados, e entende que o Curador o vigiava desde o primeiro arquivo.
 
@@ -404,17 +404,24 @@ A frase final conserva a atmosfera de mistério sem anular a resolução do caso
 - A linguagem de V. e do Curador deve ser distinguível.
 - A tecnologia e a geografia devem servir à narrativa.
 - O primeiro desafio permanece com sua mecânica atual.
-- Os desafios 2 a 7 ainda necessitam de especificação, implementação e testes.
+- Os sete desafios estão implementados; falta testá-los com jogadores reais.
 - O universo ficcional deve permanecer claramente separado de pessoas, registros e acontecimentos reais da UEG.
 - A participação é voluntária; pistas físicas devem ser autorizadas, seguras e acessíveis.
 
 ## 10. Decisões pendentes
 
-1. Definir o conteúdo exato das evidências, códigos e respostas dos Arquivos 02 a 07. Os arquivos 02 a 04 já estão implementados; 05 a 07 seguem as propostas acima.
-2. Definir como cada arquivo entrega a pista seguinte.
-3. ~~Construir a prova documental que inocenta V. e identifica o Curador.~~ **Resolvido:** o Livro de Revisões (seção 6).
-4. ~~Definir a autenticação da prova final sem expor a testemunha.~~ **Resolvido:** o lacre de sete sequências (seção 6).
-4b. Escrever as oito peças da Etapa 1 do Arquivo 07 e o quadro de chaves (CR-01, CR-07).
-5. Selecionar pontos geográficos autorizados e a tecnologia cartográfica.
-6. Definir a representação narrativa do Protocolo Zero e do resultado final.
-7. Revisar as pistas com jogadores de teste para verificar dificuldade, clareza e coerência.
+**Resolvido e já no jogo:**
+
+- Evidências, códigos e respostas dos Arquivos 01 a 07 (o E6 é personalizado por jogador; o E7 tem três etapas).
+- A prova documental que inocenta V. e identifica o Curador: o Livro de Revisões (seção 6), com as oito peças e o quadro de chaves (CR-01, CR-07).
+- A autenticação da prova final sem expor a testemunha: o lacre de sete sequências.
+- Quem é a Jooh: informante e conferente (o ◈ é o selo dela), com o detalhe do frio.
+- O PLINIO é V., escondido no placar com o nome embaralhado. Aparece no epílogo do clique e na carta final.
+- Por que o Arquivo 01 é uma playlist em binário: está na carta 1 de V.
+- A representação narrativa do Protocolo Zero e do resultado final (tela de encerramento e revelação).
+
+**Ainda em aberto:**
+
+1. Como cada arquivo entrega a pista seguinte, revisado com jogadores de teste: dificuldade, clareza e coerência (o maior risco; ninguém sem IA jogou o jogo inteiro).
+2. Pontos geográficos e tecnologia cartográfica. **Fora do escopo atual:** o jogo é 100% digital, sem deslocamento.
+3. Intervalo entre arquivos, dicas por tempo e a camada de espectrograma/LSB, planejados para depois.
