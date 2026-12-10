@@ -18,7 +18,9 @@
       docs: [["COMPARATIVO · 25-0211", "versão A  responsável: ██████\nversão B  responsável: V.\n\ndata A: 11/02    data B: 11/03\nassinatura A: à mão    assinatura B: digitada\n\nconclusão: a versão B foi escrita depois."]] },
     { title: "O Ponto Cego", photos: [["foto-1.png", "O ponto de onde ninguém observa."]],
       docs: [["ANOTAÇÃO DE CAMPO", "sem câmeras. sem janelas voltadas.\ncópias entregues: 3\n\nnão anotar nomes.\nnão voltar duas vezes na mesma semana."]] },
-    { title: "O Informante", photos: [["foto-2.png", "A testemunha. Ninguém sabe o nome dela, e ela pediu que fosse assim."], ["foto-1.png", "Quem viu, e escolheu não desviar o olhar."]],
+    { title: "O Informante",
+      fita: { arquivo: "fita-v-lado-b.mp3", titulo: "V. · ARQUIVO 7", etiqueta: "o que eu não disse em voz alta", nota: "Achada entre as fichas da testemunha, sem caixa. Ninguém lembra de ter ouvido o lado B até o fim." },
+      photos: [["foto-2.png", "A testemunha. Ninguém sabe o nome dela, e ela pediu que fosse assim."], ["foto-1.png", "Quem viu, e escolheu não desviar o olhar."]],
       docs: [["DEPOIMENTO · fragmento 1 de 3", "… eu vi quando ele trocou o nome. Foi numa terça, depois do expediente. Não sabia a quem contar, então contei a quem também tinha perdido uma foto …"],
         ["FICHA · A TESTEMUNHA", "função: catalogar as fotos deixadas pelos estudantes (turno da noite)\nfichas catalogadas por noite: 31 ◈\nvínculo com o Olho: nenhum registro oficial\nvista pela última vez: de perfil, saindo do arquivo, sem pressa\n\nobservação de V.: ela nunca quis ser lembrada pelo rosto. Pediu que a imagem ficasse na sombra. Eu cumpri o pedido."],
         ["NOTA DE V. · sobre o Informante", "Ela trabalhava de noite, quando o arquivo ficava vazio e a única luz era a das fichas. Foi assim que viu o Curador trocar um nome e apagar uma foto sem avisar ninguém.\n\nNão me procurou por coragem. Procurou porque era a única que ainda lembrava como o Olho tinha começado, e porque eu era o único que ainda lembrava com ela.\n\nO que ela guardou, deixou escondido onde só olha quem não tem pressa. Pediu que ninguém entregasse nada a quem lê o placar. Eu ainda não entendia o motivo. Entendo agora."]] },
@@ -244,6 +246,71 @@
     gallery.className = "galeria";
     for (const item of data.photos) gallery.append(photo(number, item));
     section.append(gallery);
+
+    // Fita cassete deixada por V. (só em alguns capítulos): toca aqui e pode ser baixada.
+    if (data.fita) {
+      const fita = document.createElement("div");
+      fita.className = "fita";
+      const audio = new Audio();
+      audio.preload = "none";
+      audio.src = "/acervos/" + number + "/" + data.fita.arquivo;
+
+      const cassete = document.createElement("button");
+      cassete.type = "button";
+      cassete.className = "cassete";
+      cassete.setAttribute("aria-label", "tocar a fita");
+      cassete.innerHTML =
+        '<svg viewBox="0 0 320 200" aria-hidden="true">' +
+        '<rect class="k-corpo" x="4" y="4" width="312" height="192" rx="14"/>' +
+        '<circle class="k-parafuso" cx="20" cy="20" r="4"/><circle class="k-parafuso" cx="300" cy="20" r="4"/>' +
+        '<circle class="k-parafuso" cx="20" cy="180" r="4"/><circle class="k-parafuso" cx="300" cy="180" r="4"/>' +
+        '<rect class="k-etiqueta" x="30" y="18" width="260" height="112" rx="6"/>' +
+        '<line class="k-linha" x1="44" y1="44" x2="276" y2="44"/>' +
+        '<text class="k-titulo" x="160" y="38" text-anchor="middle"></text>' +
+        '<text class="k-lado" x="276" y="38" text-anchor="end">B</text>' +
+        '<rect class="k-janela" x="72" y="62" width="176" height="52" rx="26"/>' +
+        '<g transform="translate(112 88)"><g class="k-rolo"><circle r="20"/><path d="M0-20V-9M17.3 10L7.8 4.5M-17.3 10L-7.8 4.5"/><circle class="k-miolo" r="7"/></g></g>' +
+        '<g transform="translate(208 88)"><g class="k-rolo"><circle r="20"/><path d="M0-20V-9M17.3 10L7.8 4.5M-17.3 10L-7.8 4.5"/><circle class="k-miolo" r="7"/></g></g>' +
+        '<text class="k-mao" x="160" y="124" text-anchor="middle"></text>' +
+        '<path class="k-base" d="M70 196L84 152H236L250 196"/>' +
+        '<circle class="k-furo" cx="110" cy="176" r="6"/><circle class="k-furo" cx="210" cy="176" r="6"/>' +
+        '</svg>';
+      cassete.querySelector(".k-titulo").textContent = data.fita.titulo;
+      cassete.querySelector(".k-mao").textContent = data.fita.etiqueta || "";
+
+      const painel = document.createElement("div");
+      painel.className = "fita-painel";
+      const botao = document.createElement("span");
+      botao.className = "fita-botao";
+      botao.textContent = "▶ play";
+      const contador = document.createElement("span");
+      contador.className = "fita-contador";
+      contador.textContent = "000";
+      const baixar = document.createElement("a");
+      baixar.href = audio.src;
+      baixar.download = data.fita.arquivo;
+      baixar.textContent = "⤓ baixar a fita";
+      painel.append(botao, contador, baixar);
+
+      const nota = document.createElement("p");
+      nota.className = "meta";
+      nota.textContent = data.fita.nota;
+
+      const alternar = () => { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); };
+      cassete.addEventListener("click", alternar);
+      botao.addEventListener("click", alternar);
+      audio.addEventListener("play", () => {
+        fita.classList.add("tocando"); botao.textContent = "❚❚ pause"; cassete.setAttribute("aria-label", "pausar a fita");
+        // avisa o miniplayer para pausar
+        document.dispatchEvent(new CustomEvent("arquivo7-outro-som"));
+      });
+      audio.addEventListener("pause", () => { fita.classList.remove("tocando"); botao.textContent = "▶ play"; cassete.setAttribute("aria-label", "tocar a fita"); });
+      audio.addEventListener("ended", () => { audio.currentTime = 0; });
+      audio.addEventListener("timeupdate", () => { contador.textContent = String(Math.floor(audio.currentTime)).padStart(3, "0"); });
+
+      fita.append(cassete, painel, nota);
+      section.append(fita);
+    }
 
     const allDocs = [...data.docs, ...(extras[number - 1] || []), ...(moreExtras[number - 1] || [])];
     const dica = document.createElement("p");
