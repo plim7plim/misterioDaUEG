@@ -129,9 +129,13 @@
         <tr class="answer-row" id="original-row" hidden>
           <td colspan="3">
             <form id="original-form">
-              <label for="original-answer">O registro que circula não é o que foi escrito. O Olho guarda a cópia que o Curador não quis que ninguém lesse, e ele vê tudo, até o que foi apagado. Qual data o Curador mudou? Digite a data original, só os números.</label>
+              <label for="original-answer">O registro que circula não é o que foi escrito. Existe uma cópia que não deveria existir, e o Olho a guarda, mas não abre para qualquer um. Quem insistir vai encontrá-la. Compare as duas versões. Qual era a data original? Só os números.</label>
               <div class="answer-controls">
                 <input id="original-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" required>
+              </div>
+              <label for="original-responsavel" class="segunda-chave">A data não foi a única coisa trocada. Quem assinava o registro na cópia original?</label>
+              <div class="answer-controls">
+                <input id="original-responsavel" name="responsavel" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32" required>
                 <button type="submit">Conferir</button>
               </div>
               <p id="original-status" class="answer-status" role="status"></p>

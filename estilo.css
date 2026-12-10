@@ -289,6 +289,8 @@ div.carta summary, details.carta-capitulo summary { transition: color .15s; }
 
 /* O olho do 7enigmas leva ao registro original */
 .eye-link { cursor: pointer; }
+.eye-mexe { animation: eye-mexe .18s ease-out; }
+@keyframes eye-mexe { 25% { transform: translateX(-1px); } 75% { transform: translateX(1px); } }
 .eye-link:hover { color: #fff; }
 
 .pdf { display: block; width: 100%; height: 860px; border: 1px solid #333; background: #111; }
@@ -464,6 +466,8 @@ body { padding-bottom: 76px; }
 .agradecido .redes li { margin: 0 0 10px; }
 .agradecido .redes li:last-child { margin-bottom: 0; }
 .agradecido .redes p { margin: 0; }
+.agradecido-info { flex: 1; min-width: 0; }
+.agradecido-info > p { margin: 0 0 12px; }
 
 /* Créditos: pata e patinhos que seguem o cursor */
 .bichinhos { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }

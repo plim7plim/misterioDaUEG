@@ -21,6 +21,7 @@
   const originalForm = document.querySelector("#original-form");
   const originalInput = document.querySelector("#original-answer");
   const originalStatus = document.querySelector("#original-status");
+  const originalSigner = document.querySelector("#original-responsavel");
   const blindForm = document.querySelector("#cego-form");
   const blindInput = document.querySelector("#cego-answer");
   const blindStatus = document.querySelector("#cego-status");
@@ -617,7 +618,9 @@
   originalForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (await waits.original.blocked()) return;
-    const answer = originalInput.value.replace(/\D/g, "");
+    // Data e responsável vão juntos ("data:nome"); o artigo antes do nome não conta.
+    const signer = normalizeWord(originalSigner.value.replace(/^\s*(o|a|os|as)\s+/i, ""));
+    const answer = originalInput.value.replace(/\D/g, "") + ":" + signer;
     if (!await waits.original.attempt(answer)) return;
 
     originalAnswer = answer;
@@ -810,20 +813,22 @@
     await saveNewProgress("C\u00f3digo confirmado.");
   });
 
-  // O olho leva à cópia que o Curador não quis que circulasse.
+  // O olho guarda a cópia que o Curador não quis que circulasse, mas só abre para quem insiste:
+  // sete toques seguidos, sem parar mais de um segundo e meio entre eles. Cada toque só faz o olho estremecer.
   const eye = document.querySelector(".eye");
   if (eye) {
-    eye.classList.add("eye-link");
-    eye.setAttribute("role", "link");
-    eye.setAttribute("tabindex", "0");
-    eye.setAttribute("aria-label", "Olho");
-    eye.title = "O Olho guarda o que foi apagado";
-    const goToOriginal = () => { location.href = "/original/"; };
-    eye.addEventListener("click", goToOriginal);
-    eye.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        goToOriginal();
+    let toques = 0;
+    let ultimoToque = 0;
+    eye.addEventListener("click", () => {
+      const agora = Date.now();
+      toques = agora - ultimoToque > 1500 ? 1 : toques + 1;
+      ultimoToque = agora;
+      eye.classList.remove("eye-mexe");
+      void eye.offsetWidth;
+      eye.classList.add("eye-mexe");
+      if (toques >= 7) {
+        toques = 0;
+        location.href = atob("==wLjtWblFWYzJWLvRncv12L".split("").reverse().join(""));
       }
     });
   }

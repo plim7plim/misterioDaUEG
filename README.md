@@ -8,7 +8,7 @@ Jogo de sete enigmas para a semana de calouros da UEG em Itaberaí.
 
 ## Como funciona
 
-O primeiro desafio começa na descrição da playlist. O jogador decifra o binário e envia o endereço encontrado no formulario do site. A visita ao endereço, por si so, não concede o ponto. O segundo desafio fica escondido no código da própria página; a resposta é conferida só pelo servidor. O terceiro desafio compara duas versões de um registro: a adulterada está nos acervos e a original fica atrás do olho do 7enigmas (`/original/`). O quarto desafio é digital: o olho do site fechado mostra a chave de uma cifra de César, e o texto cifrado está escrito no PDF original. Os desafios 5 a 7 ainda estão a revelar.
+O primeiro desafio começa na descrição da playlist. O jogador decifra o binário e envia o endereço encontrado no formulario do site. A visita ao endereço, por si so, não concede o ponto. O segundo desafio fica escondido no código da própria página; a resposta é conferida só pelo servidor. O terceiro desafio compara duas versões de um registro: a adulterada está nos acervos e a original fica escondida atrás do olho do 7enigmas. O quarto desafio é digital: o olho do site fechado mostra a chave de uma cifra de César, e o texto cifrado está escrito no PDF original. Os desafios 5 a 7 ainda estão a revelar.
 
 O placar registra o apelido escolhido pelo jogador e os desafios concluídos. O login é só pelo nome: quem informa um nome já registrado (sem diferenciar maiúsculas) volta ao mesmo cadastro e recupera o progresso em qualquer aparelho. O nome não pode ser trocado depois de registrado. A leitura do placar é pública.
 

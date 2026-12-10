@@ -152,7 +152,7 @@ A conversa estabelece que V. estava sob pressão antes de desaparecer. Uma refer
 
 **Evidência:** versões conflitantes de documentos do Olho.
 
-**Situação:** implementado. A versão adulterada do registro 25-0211 está no capítulo 2 dos acervos (data 11/03, V. como responsável, assinatura digitada). A original fica atrás do olho do 7enigmas: clicar nele leva a `/original/` (data 11/02, o Curador como responsável, assinatura à mão). A resposta é a data original, só os dígitos (`1102`), validada por hash no JavaScript e no banco.
+**Situação:** implementado. A versão adulterada do registro 25-0211 está no capítulo 2 dos acervos. A original fica escondida atrás do olho do 7enigmas, que só abre para quem insiste. A resposta junta a data original e quem assinava a cópia original, conferida só pelo servidor (o hash fica fora do git).
 
 Os detetives comparam nomes, datas, assinaturas e alterações entre cópias aparentemente idênticas. Descobrem que os registros foram modificados para atribuir a V. a responsabilidade pela sabotagem.
 
