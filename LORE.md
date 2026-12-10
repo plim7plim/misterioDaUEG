@@ -74,9 +74,14 @@ Cofundador do Olho. Manipulador, metódico e convencido de que a estabilidade de
 
 Testemunha das adulterações. Auxiliou V. na recuperação dos registros originais.
 
-- Objetivo: comprovar o crime sem ter sua identidade exposta.
-- Função narrativa: autenticar a evidência decisiva.
-- Sua identidade civil não precisa ser revelada ao jogador nem ao Curador. A autenticação da prova deve ser independente dessa exposição.
+- Nome-código: **Jooh**. É um apelido, não um nome civil. Dentro da ficção ele só aparece no fim, como recompensa (ver "Desfecho").
+- Função: catalogava as fotografias e fichas deixadas pelos estudantes, no turno da noite. Por isso estava na sala quando as alterações aconteceram e viu o que ninguém via.
+- Objetivo: comprovar o crime sem ser exposta.
+- Método: guardar cópias fiéis dos registros e **marcar com ◈ tudo o que conferiu pessoalmente**. Os números que o Curador alterou nunca têm a marca. É a assinatura dela, e o Curador não sabe que ela existe.
+- Voz: curta, precisa, sem ornamento. Escreve como quem anota, não como quem discursa.
+- Função narrativa: autenticar a evidência decisiva sem aparecer. A autenticação funciona por conferência (o lacre, abaixo), não por testemunho em pessoa.
+- A identidade dela não pode ser dita ao Curador nem aos jogadores durante a investigação. Se alguém a expõe, o final falha.
+- Jooh é uma personagem fictícia. Apenas empresta o apelido de uma pessoa real, em homenagem, e nada do que acontece com ela na história se refere à vida dessa pessoa.
 
 ### O Olho
 
@@ -184,7 +189,11 @@ Nenhuma etapa deve exigir invasão de espaços, acesso a sistemas reais ou expos
 
 A colaboração permite reconstruir um documento ou depoimento incompleto. A evidência revela que V. e o Curador fundaram o Olho juntos e que a organização possuía originalmente uma finalidade legítima.
 
-O Informante confirma que a prova final existe, mas alerta os detetives sobre o risco de entregá-la ao responsável pelo registro do progresso.
+O Informante confirma que a prova final existe (o Livro de Revisões, ver abaixo), mas alerta os detetives sobre o risco de entregá-la ao responsável pelo registro do progresso.
+
+**Situação:** a foto escura está implementada; a punição de 24 h é uma isca deliberada para ensinar que o erro de um custa a todos. **Proposta ainda não implementada:** dividir o código em fragmentos por jogador, para que só se chegue a ele trabalhando junto, e acrescentar dicas por tempo.
+
+**Detalhe de lore:** a mentira do Curador fica na superfície (números plausíveis, sem ◈) e a verdade da Jooh desce (os dígitos reais). A marca dela é o que separa as duas.
 
 **Descoberta:** o antagonista e o veterano foram aliados.
 
@@ -195,6 +204,8 @@ O Informante confirma que a prova final existe, mas alerta os detetives sobre o 
 **Evidência:** registros fictícios do Curador, inconsistências em mensagens e a origem da recirculação do QR Code.
 
 Os investigadores descobrem que foi o próprio Curador quem recolocou a primeira pista em circulação. Ele estava usando os calouros para recuperar as evidências que nunca conseguiu encontrar.
+
+**Como se prova (proposta):** o jogador abre o "registro de acesso" do Olho e vê **a si mesmo** na lista: horários em que resolveu cada arquivo, anotados na "sala do Curador". Os três números do enigma são lidos nesse registro e são os que carregam a marca ◈ da Jooh, ou seja, os que o Curador não conseguiu alterar. Ninguém conta a reviravolta: o jogador a lê nos próprios dados.
 
 O placar adquire um novo significado narrativo: dentro da ficção, representa o registro dos investigadores pelo antagonista. O olho que pisca nunca foi apenas decorativo.
 
@@ -213,6 +224,20 @@ O desafio final exige que os investigadores identifiquem o responsável, expliqu
 Eles devem escolher uma forma de divulgar as evidências sem revelar a identidade do Informante. Entregar tudo exclusivamente ao Curador não soluciona o caso.
 
 V. é inocentado. O Protocolo Zero é frustrado porque a verdade deixa de depender de uma única cópia ou de um único guardião.
+
+**Situação:** implementado em três etapas, conferidas só no servidor (`supabase/migrations/20261210030000_final_tres_etapas.sql`, conteúdo em `supabase/seed-final.sql`, fora do git). O clique de sete vezes no nome embaralhado do placar virou o epílogo de quem já concluiu.
+
+**Etapa 1 · Separar o verdadeiro do forjado.** Oito peças do Livro de Revisões, quatro verdadeiras e quatro fabricadas pelo Curador. Cada falsa tem um erro que só o investigador atento vê: data fora do padrão do Olho (`2025-03-11`, quando as legítimas usam dia/mês/ano), ausência da marca ◈, fonte ou numeração que o Olho nunca usou, horário em que a sala estava vazia. O jogador marca cada peça e justifica em uma linha.
+
+**Etapa 2 · Nomear o responsável.** As quatro peças verdadeiras convergem em um fato: todas as alterações autênticas foram feitas na mesma madrugada (18/03/2025, entre 02h14 e 03h05) com a chave de revisão **CR-07**. O quadro de chaves do Olho mostra que V. tinha a CR-01 e que a CR-07 era do Curador, e o registro de presença mostra V. fora do campus de 17 a 20/03. A gravação do Arquivo 02 fecha o motivo: ele pediu a V. que esquecesse justamente o registro que alterou.
+
+**Etapa 3 · Divulgar sem expor.** O jogador escolhe uma forma de tornar a verdade pública:
+- entregar tudo ao Curador: ele ganha e o Protocolo Zero se cumpre (**final ruim**);
+- publicar com o nome da testemunha: a verdade aparece, mas a pessoa é exposta (**final ruim**);
+- queimar tudo: ninguém mais pode ser enganado, mas a verdade se perde (**final ruim**);
+- **publicar o lacre**: o jogador digita as seis sequências que V. deixou nas cartas de 1 a 6; a chave prova que a cópia é a de V. sem dizer quem a fez (**único final correto**; a sétima sequência vem como prêmio).
+
+**Epílogo.** Só quem acerta a etapa 3 vê o nome-código da testemunha. O clique de sete vezes no nome embaralhado do placar continua como segredo extra: leva ao nome de quem guardou o sétimo arquivo.
 
 **Descoberta final:** V. continua vivo e o sétimo arquivo são os próprios investigadores.
 
@@ -243,7 +268,34 @@ Estes são elementos planejados para os próximos desafios, não pistas já pres
 
 A autoria da recirculação do QR Code deve ser comprovada no Arquivo 06, e não simplesmente revelada em um monólogo. As pistas anteriores devem permitir que jogadores atentos suspeitem dessa possibilidade.
 
-## 6. Protocolo Zero
+## 6. A prova final: o Livro de Revisões
+
+O Olho mantinha um registro automático de cada alteração feita nos seus documentos: quem alterou, quando e com qual chave. O Curador apagou o dele. Mas a Jooh, que catalogava as fichas à noite, tirou uma cópia fiel do livro na madrugada de **18/03/2025**, logo depois das alterações, e V. a selou.
+
+O selo é o **lacre**: a chave formada pelas sete sequências de números, uma por arquivo, que também abre a carta final. Quem tem o lacre prova que a cópia é a de V., sem que alguém precise dizer quem a tirou. É assim que a testemunha autentica a prova **sem aparecer**.
+
+### O que cada arquivo entrega à prova
+
+| Arquivo | Contribuição para a prova |
+|---|---|
+| 1 · A Fita | A existência da investigação e do canal de V. |
+| 2 · A Última Gravação | O motivo: o Curador pede a V. que esqueça o registro 25-0211, o que ele mesmo alterou |
+| 3 · Os Apagados | A alteração em si: duas versões do 25-0211, com data, assinatura e responsável trocados |
+| 4 · O Ponto Cego | Que há uma testemunha |
+| 5 · O Informante | Que a prova existe e que quem controla o placar não pode recebê-la |
+| 6 · A Armadilha | O método: o Curador usava os calouros e os acompanhava; os números com ◈ são os que ele não alterou |
+| 7 · A Verdade | O Livro de Revisões completo: quem, quando, com qual chave, e como divulgar |
+
+### O que o jogador pode concluir só com evidências
+
+- As alterações foram **feitas por uma única chave, CR-07**, na mesma madrugada, e a CR-07 era do Curador.
+- V. **não poderia tê-las feito**: o horário em que foram gravadas coincide com um registro de ausência dele (ele estava fora do campus).
+- Os documentos que culpam V. não têm a marca ◈ e usam formatos que o Olho nunca usou.
+- Quem forneceu as cópias fiéis sabia detalhes que o Curador não sabia: números exatos de fichas e fotos catalogadas à noite.
+
+Isso torna a reviravolta dedutível retrospectivamente, como pedem as diretrizes narrativas.
+
+## 7. Protocolo Zero
 
 O Protocolo Zero é o plano final do Curador: consolidar a versão adulterada dos acontecimentos, localizar as provas que faltam e eliminar as últimas evidências ainda sob seu controle.
 
@@ -253,7 +305,7 @@ O objetivo dos investigadores não é apenas resolver sete enigmas. É impedir q
 
 A urgência pertence à ficção. Não há destruição real de arquivos, dados universitários, contas ou dispositivos. O placar não deve coletar informações pessoais adicionais sob o pretexto da história.
 
-## 7. Desfecho
+## 8. Desfecho
 
 V. está vivo. Afastou-se da universidade após ser incriminado, para proteger a testemunha e preservar a investigação.
 
@@ -279,6 +331,18 @@ Ao reconstruírem e divulgarem de maneira segura as evidências autenticadas, os
 >
 > — V.
 
+### A revelação da Informante
+
+Só depois de escolher o final correto, o jogador vê quem era a testemunha. Ela nunca foi nomeada durante a investigação para que ninguém pudesse expô-la. A tela final mostra o nome-código com uma marca ◈:
+
+```text
+INFORMANTE: JOOH ◈
+Ela guardou o que o Olho apagou.
+Vocês guardaram o resto.
+```
+
+Os créditos do jogo agradecem à pessoa real que inspirou o apelido.
+
 ### Cartas e sequências
 
 Cada arquivo concluído libera uma **carta** de V. e uma **sequência de números** única (por exemplo, a carta 1 traz 2789). As sete sequências, juntas e na ordem dos arquivos, formam a chave da **carta final**, a última mensagem de V. acima.
@@ -302,7 +366,7 @@ Ou pelo menos é nisso que queremos que vocês acreditem.
 
 A frase final conserva a atmosfera de mistério sem anular a resolução do caso. A investigação principal termina; apenas o futuro do Olho permanece aberto.
 
-## 8. Diretrizes narrativas
+## 9. Diretrizes narrativas
 
 - A investigação deve ser justa: toda conclusão necessária precisa de evidências recuperáveis.
 - Cada arquivo precisa avançar a história, não apenas oferecer um código desconectado.
@@ -315,12 +379,13 @@ A frase final conserva a atmosfera de mistério sem anular a resolução do caso
 - O universo ficcional deve permanecer claramente separado de pessoas, registros e acontecimentos reais da UEG.
 - A participação é voluntária; pistas físicas devem ser autorizadas, seguras e acessíveis.
 
-## 9. Decisões pendentes
+## 10. Decisões pendentes
 
-1. Definir o conteúdo exato das evidências, códigos e respostas dos Arquivos 02 a 07.
+1. Definir o conteúdo exato das evidências, códigos e respostas dos Arquivos 02 a 07. Os arquivos 02 a 04 já estão implementados; 05 a 07 seguem as propostas acima.
 2. Definir como cada arquivo entrega a pista seguinte.
-3. Construir a prova documental que inocenta V. e identifica o Curador.
-4. Definir a autenticação da prova final sem expor a testemunha.
+3. ~~Construir a prova documental que inocenta V. e identifica o Curador.~~ **Resolvido:** o Livro de Revisões (seção 6).
+4. ~~Definir a autenticação da prova final sem expor a testemunha.~~ **Resolvido:** o lacre de sete sequências (seção 6).
+4b. Escrever as oito peças da Etapa 1 do Arquivo 07 e o quadro de chaves (CR-01, CR-07).
 5. Selecionar pontos geográficos autorizados e a tecnologia cartográfica.
 6. Definir a representação narrativa do Protocolo Zero e do resultado final.
 7. Revisar as pistas com jogadores de teste para verificar dificuldade, clareza e coerência.

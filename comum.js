@@ -122,7 +122,7 @@ async function fetchFinalLetter(code, name) {
   return response.json();
 }
 
-// Código do desafio 7: o servidor só entrega a quem concluiu os seis primeiros (null caso contrário).
+// Epílogo do clique de sete vezes no nome embaralhado: só quem concluiu o desafio 7 recebe o texto (null caso contrário).
 async function fetchReveal(name) {
   const response = await fetch(restUrl + "/rpc/arquivo_revelar", {
     method: "POST",
@@ -130,6 +130,31 @@ async function fetchReveal(name) {
     body: "{}",
   });
   if (!response.ok) throw new Error("Não foi possível revelar o código.");
+  return response.json();
+}
+
+// Desafio 7 (A Verdade), em tres etapas. Quem confere tudo é o servidor; aqui só se pergunta e se envia.
+// Estado: {etapa, espera, intro, enunciado, pecas, quadro, opcoes} ou {etapa: 4, revelacao}; null se os seis primeiros não foram concluídos.
+async function fetchFinalState(name) {
+  const response = await fetch(restUrl + "/rpc/arquivo_final_estado", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível abrir o arquivo 7.");
+  return response.json();
+}
+
+// Resultado: {ok, etapa, espera, mensagem, fim_ruim, codigo, revelacao}.
+async function tryFinal(name, stage, answer, extra) {
+  const response = await fetch(restUrl + "/rpc/arquivo_final_tentar", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: JSON.stringify({ p_etapa: stage, p_resposta: answer, p_extra: extra || null }),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível conferir a etapa.");
   return response.json();
 }
 
@@ -178,6 +203,18 @@ async function fetchErrors() {
     cache: "no-store",
   });
   if (!response.ok) throw new Error("Contador de erros indisponível.");
+  return response.json();
+}
+
+// Foto escura do desafio 5, cortada em 3 faixas: cada jogador recebe a sua. {numero, total, caminho, extras_em (s), extras [{numero, caminho}]} ou null.
+async function fetchFragment(name) {
+  const response = await fetch(restUrl + "/rpc/arquivo_fragmento", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: "{}",
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível abrir o seu pedaço da foto.");
   return response.json();
 }
 

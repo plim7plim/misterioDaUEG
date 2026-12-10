@@ -18,7 +18,8 @@
 
   const salvo = ler();
   let atual = Number.isInteger(salvo.i) && salvo.i >= 0 && salvo.i < faixas.length ? salvo.i : 0;
-  let pausado = salvo.paused === true;
+  // Começa em silêncio: o som só toca depois que a pessoa aperta play (e passa a lembrar dessa escolha).
+  let pausado = salvo.paused !== false;
   let volume = typeof salvo.vol === "number" ? Math.min(1, Math.max(0, salvo.vol)) : 0.4;
   let retomar = typeof salvo.t === "number" ? salvo.t : 0;
 

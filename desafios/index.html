@@ -9,6 +9,8 @@
   <script src="/comum.js" defer></script>
   <script src="/olho.js" defer></script>
   <script src="/contador.js" defer></script>
+  <script src="/curador.js" defer></script>
+  <script src="/final.js" defer></script>
   <script src="/desafios.js" defer></script>
   <script src="/musica.js" defer></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -24,10 +26,10 @@
   [00:11] V.: Você nunca grava uma conversa que é só uma conversa.
   [00:15] CURADOR: Alguns documentos do Olho precisam ser revistos antes de circular. Uma medida de proteção, para todos.
   [00:23] V.: Revistos. Você quer dizer reescritos.
-  [00:27] CURADOR: Os registros 25-0211, 25-0306 e 25-0519 podem permanecer como estão. Os demais ficam sob minha guarda.
+  [00:27] CURADOR: Os registros 25-0306, 25-0414 e 25-0519 podem permanecer como estão. Os demais ficam sob minha guarda.
   [00:36] V.: E os que sumiram?
-  [00:38] CURADOR: Esqueça o registro >>>>>> 25-0414 <<<<<<. Esqueça que ele existiu. É o melhor para você.
-  [00:41] (a gravação repete três vezes: 25-0414, 25-0414, 25-0414. É este número que importa.)
+  [00:38] CURADOR: Esqueça o registro >>>>>> 25-0211 <<<<<<. Esqueça que ele existiu. É o melhor para você.
+  [00:41] (a gravação repete três vezes: 25-0211, 25-0211, 25-0211. É este número que importa.)
   [00:46] V.: (inaudível)
   [00:49] CURADOR: Não é um pedido.
   [00:52] V.: Se estava tudo em ordem, por que você precisa que eu esqueça?
@@ -94,6 +96,7 @@
     <h1>7enigmas</h1>
     <p class="meta"><span id="player-name"></span> | OLHO-V | <span id="challenge-count">0 / 7</span> recuperados</p>
     <p id="status" class="meta" role="status"></p>
+    <aside id="curador" class="curador" aria-live="polite" hidden></aside>
 
     <table class="files">
       <tbody>
@@ -162,8 +165,12 @@
         <tr class="answer-row" id="informante-row" hidden>
           <td colspan="3">
             <form id="informante-form">
-              <label for="informante-answer">O Informante nunca assinou nada. Deixou só esta foto, no escuro de propósito. O Curador também passou por aqui, e tudo o que ele toca vira mentira. Mas a mentira fica na superfície, e a verdade desce, e quem a lê desce com ela. Acenda uma luz. Qual é o código?</label>
-              <p><img class="escuro" src="/desafios/escuro.png" alt="Foto muito escura de uma mulher de perfil, quase toda na sombra." width="398" height="782"></p>
+              <label for="informante-answer"><strong>Aqui o erro de um é o erro de todos: combinem antes de digitar.</strong> O Informante nunca assinou nada. Deixou só uma foto, no escuro de propósito, e a cortou em três pedaços: cada um de vocês recebeu um, e nenhum basta sozinho. O Curador também passou por aqui, e tudo o que ele toca vira mentira. A testemunha escrevia a giz; o Curador, a tinta. Acenda uma luz, mas desconfie do que ela mostra primeiro. Qual é o código?</label>
+              <div id="fragmento">
+                <p id="fragmento-legenda" class="meta">Abrindo o seu pedaço da foto...</p>
+                <p><img id="fragmento-img" class="escuro" alt="Um pedaço de uma foto muito escura de uma mulher de perfil, quase toda na sombra." width="398" hidden></p>
+                <div id="fragmento-extras"></div>
+              </div>
               <div class="answer-controls">
                 <input id="informante-answer" name="answer" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" required>
                 <button type="submit">Conferir</button>
@@ -199,9 +206,9 @@
         <tr class="note" id="armadilha-note" hidden><td colspan="3">O Curador nunca precisou entrar no arquivo. Bastava esperar que alguém lesse tudo e juntasse os pedaços por ele. Sete arquivos, e um nome que ninguém reivindicou.</td></tr>
         <tr class="locked" id="arquivo-7"><td class="num">07</td><td>···</td><td class="challenge-status">A revelar</td></tr>
         <tr class="answer-row" id="final-row" hidden>
-          <td colspan="3"><p class="answer-status">Nem todo nome no placar é o que parece. Alguém lê o que vocês escrevem, e só se mostra a quem já viu o que ele esconde seis vezes. Procure no placar, e insista.</p></td>
+          <td colspan="3"><div id="final-area"></div></td>
         </tr>
-        <tr class="note" id="final-note" hidden><td colspan="3">O Informante nunca esteve escondido. Estava no placar, à vista de todos, esperando que alguém insistisse.</td></tr>
+        <tr class="note" id="final-note" hidden><td colspan="3"><pre class="revelacao" id="final-revelacao"></pre>Nem todo nome no placar é o que parece. Quem concluiu o sétimo arquivo ainda pode procurá-lo, e insistir.</td></tr>
       </tbody>
     </table>
 

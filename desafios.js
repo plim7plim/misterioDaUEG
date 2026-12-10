@@ -64,6 +64,7 @@
     let count = 0;
     for (let bit = 0; bit < 7; bit += 1) count += (solvedBits >> bit) & 1;
     document.querySelector("#challenge-count").textContent = count + " / 7";
+    if (window.mostrarCurador) window.mostrarCurador(count, playerName.textContent);
   }
 
   function markSpotifySolved() {
@@ -144,6 +145,46 @@
     challenge.querySelector(".challenge-status").textContent = "Pendente";
     document.querySelector("#informante-row").hidden = false;
     refreshPhotoPenalty();
+    loadFragment();
+  }
+
+  // A foto escura vem cortada em 3 faixas e cada jogador recebe a sua. Quem fica sozinho recebe as outras depois de um tempo.
+  let fragmentTimer = 0;
+  async function loadFragment() {
+    const legend = document.querySelector("#fragmento-legenda");
+    const image = document.querySelector("#fragmento-img");
+    const extras = document.querySelector("#fragmento-extras");
+    if (!legend) return;
+    window.clearTimeout(fragmentTimer);
+    try {
+      const piece = await fetchFragment(name);
+      if (!piece) {
+        legend.textContent = "O seu pedaço da foto só aparece para quem concluiu os quatro primeiros arquivos.";
+        return;
+      }
+      image.src = piece.caminho;
+      image.alt = "Pedaço " + piece.numero + " de " + piece.total + " de uma foto muito escura de uma mulher de perfil, quase toda na sombra.";
+      image.hidden = false;
+      legend.textContent = "O seu pedaço: " + piece.numero + " de " + piece.total + " (as faixas se leem de cima para baixo). Os outros estão com os colegas: juntem o que cada um vê.";
+      if (piece.extras && piece.extras.length) {
+        legend.textContent += " O Informante mandou os outros pedaços a quem ficou sozinho.";
+        extras.replaceChildren(...piece.extras.flatMap((outro) => {
+          const rotulo = document.createElement("p");
+          rotulo.className = "meta";
+          rotulo.textContent = "Pedaço " + outro.numero + " de " + piece.total;
+          const imagem = document.createElement("img");
+          imagem.className = "escuro";
+          imagem.src = outro.caminho;
+          imagem.width = 398;
+          imagem.alt = "Pedaço " + outro.numero + " de " + piece.total + " da mesma foto.";
+          return [rotulo, imagem];
+        }));
+      } else if (piece.extras_em > 0) {
+        fragmentTimer = window.setTimeout(loadFragment, Math.min(piece.extras_em + 1, 3600) * 1000);
+      }
+    } catch {
+      legend.textContent = "Não foi possível abrir o seu pedaço da foto agora. Recarregue a página.";
+    }
   }
 
   function markInformantSolved() {
@@ -184,6 +225,24 @@
     challenge.children[1].textContent = "O Olho";
     challenge.querySelector(".challenge-status").textContent = "Pendente";
     document.querySelector("#final-row").hidden = false;
+    if (window.montarFinal) window.montarFinal(name, document.querySelector("#final-area"), concluirFinal);
+  }
+
+  // Chamado quando a terceira etapa do arquivo 7 é vencida (código e texto vêm do servidor) ou quando o livro já estava concluído.
+  async function concluirFinal(code, revelacao) {
+    if (code) finalAnswer = code;
+    const jaSalvo = Boolean(solvedBits & 64);
+    solvedBits |= 64;
+    markFinalSolved();
+    if (revelacao) document.querySelector("#final-revelacao").textContent = revelacao;
+    if (!code || jaSalvo) return;
+    pageStatus.textContent = "Protocolo Zero interrompido. A última carta foi liberada.";
+    try {
+      await pushProgress(account || (await connect(), account), solvedBits, proofs());
+      await refreshScores();
+    } catch {
+      pageStatus.textContent = "Concluído, mas não foi possível salvar no placar. Recarregue a página para tentar de novo.";
+    }
   }
 
   function markFinalSolved() {
@@ -194,7 +253,7 @@
     challenge.querySelector(".challenge-status").textContent = "Conclu\u00eddo";
     document.querySelector("#final-row").hidden = true;
     document.querySelector("#final-note").hidden = false;
-    decoyRevealed = true;
+    if (window.mostrarRevelacaoFinal) window.mostrarRevelacaoFinal(name, document.querySelector("#final-revelacao"));
     updateChallengeCount();
   }
 
@@ -359,7 +418,8 @@
   }
 
   async function decoyClick(nickname) {
-    if ((solvedBits & 63) !== 63 || (solvedBits & 64) || decoyRevealed) return;
+    // O clique de sete vezes agora é só o epílogo de quem já concluiu o arquivo 7.
+    if (!(solvedBits & 64) || decoyRevealed) return;
     decoyClicks += 1;
     if (decoyClicks < 7) {
       refreshScores();
@@ -367,17 +427,13 @@
     }
     decoyClicks = 0;
     try {
-      const code = await fetchReveal(name);
-      if (!code) return;
-      finalAnswer = code;
+      const epilogo = await fetchReveal(name);
+      if (!epilogo) return;
       decoyRevealed = true;
-      solvedBits |= 64;
-      markFinalSolved();
-      pageStatus.textContent = "O nome se desfaz: PLINIO. C\u00f3digo do Olho: " + code + ". A \u00faltima carta foi liberada.";
-      await pushProgress(account || (await connect(), account), solvedBits, proofs());
+      pageStatus.textContent = epilogo;
       await refreshScores();
     } catch {
-      pageStatus.textContent = "N\u00e3o foi poss\u00edvel salvar. Tente de novo.";
+      pageStatus.textContent = "Não foi possível abrir o epílogo. Tente de novo.";
     }
   }
 
@@ -487,7 +543,7 @@
     const minutes = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
     const seconds = String(total % 60).padStart(2, "0");
     informantStatus.textContent = photoInfo.jogador + " digitou " + photoInfo.tentativa
-      + ". Está errado, como punição todos devem aguardar " + hours + ":" + minutes + ":" + seconds + ".";
+      + ". Está errado, como punição todos devem aguardar " + hours + ":" + minutes + ":" + seconds + ". Um erro custa a todos: combinem antes de digitar.";
     if (!photoTimer) photoTimer = window.setInterval(showPhotoPenalty, 1000);
   }
 
