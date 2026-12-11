@@ -53,7 +53,7 @@
   playerName.textContent = name;
   document.querySelector("#logout").addEventListener("click", () => {
     leaveGame();
-    location.href = "/";
+    if (window.irPara) window.irPara("/"); else location.href = "/";
   });
 
   function proofs() {
@@ -109,6 +109,15 @@
     }
   }
 
+  // Ao acertar, o formulario some em fade (so quando o jogador acabou de enviar nele; ao restaurar, some direto).
+  function hideRow(row) {
+    if (!row || row.hidden) return;
+    const reduzido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduzido || !row.contains(document.activeElement)) { row.hidden = true; return; }
+    row.classList.add("some");
+    window.setTimeout(() => { row.hidden = true; row.classList.remove("some"); }, 380);
+  }
+
   function updateChallengeCount() {
     let count = 0;
     for (let bit = 0; bit < 7; bit += 1) count += (solvedBits >> bit) & 1;
@@ -121,7 +130,7 @@
     const challenge = document.querySelector("#spotify-challenge");
     challenge.setAttribute("data-complete", "");
     challenge.querySelector(".challenge-status").textContent = "Concluído";
-    document.querySelector("#answer-row").hidden = true;
+    hideRow(document.querySelector("#answer-row"));
     document.querySelector("#spotify-note").hidden = false;
     updateChallengeCount();
     if (!(solvedBits & 2)) unlockRecording();
@@ -141,7 +150,7 @@
     challenge.children[1].textContent = "A Última Gravação";
     challenge.setAttribute("data-complete", "");
     challenge.querySelector(".challenge-status").textContent = "Concluído";
-    document.querySelector("#gravacao-row").hidden = true;
+    hideRow(document.querySelector("#gravacao-row"));
     document.querySelector("#gravacao-note").hidden = false;
     updateChallengeCount();
     if (!(solvedBits & 4)) unlockOriginal();
@@ -161,7 +170,7 @@
     challenge.children[1].textContent = "Os Apagados";
     challenge.setAttribute("data-complete", "");
     challenge.querySelector(".challenge-status").textContent = "Concluído";
-    document.querySelector("#original-row").hidden = true;
+    hideRow(document.querySelector("#original-row"));
     document.querySelector("#original-note").hidden = false;
     updateChallengeCount();
     if (!(solvedBits & 8)) unlockBlindSpot();
@@ -181,7 +190,7 @@
     challenge.children[1].textContent = "O Ponto Cego";
     challenge.setAttribute("data-complete", "");
     challenge.querySelector(".challenge-status").textContent = "Conclu"+"\u00eddo";
-    document.querySelector("#cego-row").hidden = true;
+    hideRow(document.querySelector("#cego-row"));
     document.querySelector("#cego-note").hidden = false;
     if (window.fecharOlho) window.fecharOlho(false);
     updateChallengeCount();
@@ -253,7 +262,7 @@
     challenge.children[1].textContent = "O Informante";
     challenge.setAttribute("data-complete", "");
     challenge.querySelector(".challenge-status").textContent = "Concluído";
-    document.querySelector("#informante-row").hidden = true;
+    hideRow(document.querySelector("#informante-row"));
     document.querySelector("#informante-note").hidden = false;
     updateChallengeCount();
     if (!(solvedBits & 32)) unlockTrap();
@@ -331,7 +340,7 @@
     challenge.children[1].textContent = "A Armadilha";
     challenge.setAttribute("data-complete", "");
     challenge.querySelector(".challenge-status").textContent = "Conclu\u00eddo";
-    document.querySelector("#armadilha-row").hidden = true;
+    hideRow(document.querySelector("#armadilha-row"));
     document.querySelector("#armadilha-note").hidden = false;
     updateChallengeCount();
     if (!(solvedBits & 64)) unlockFinal();
@@ -369,7 +378,7 @@
     challenge.children[1].textContent = "O Olho";
     challenge.setAttribute("data-complete", "");
     challenge.querySelector(".challenge-status").textContent = "Conclu\u00eddo";
-    document.querySelector("#final-row").hidden = true;
+    hideRow(document.querySelector("#final-row"));
     document.querySelector("#final-note").hidden = false;
     if (window.mostrarRevelacaoFinal) window.mostrarRevelacaoFinal(name, document.querySelector("#final-revelacao"));
     updateChallengeCount();
@@ -514,6 +523,8 @@
       await pushProgress(account, solvedBits, proofs());
       await refreshScores();
       pageStatus.textContent = "Carta liberada. Leia na aba cartas.";
+      // O próximo enigma já aparece, mas só aceita respostas 15 min depois: pergunta ao banco quanto falta.
+      Object.values(waits).forEach((wait) => wait.sync());
     } catch {
       pageStatus.textContent = confirmation + " Não foi possível salvar no placar. Tente de novo.";
     }
@@ -644,9 +655,16 @@
   function showPhotoPenalty() {
     const submit = informantForm.querySelector("button[type=submit]");
     const left = photoDeadline - Date.now();
+    const opening = waits.informant ? waits.informant.opening() : 0;
+    if (opening > 0 && photoInfo && left > 0) {
+      if (!photoTimer) photoTimer = window.setInterval(showPhotoPenalty, 1000);
+      return;
+    }
     if (!photoInfo || left <= 0) {
-      informantInput.disabled = false;
-      submit.disabled = false;
+      if (opening <= 0) {
+        informantInput.disabled = false;
+        submit.disabled = false;
+      }
       if (photoTimer) {
         window.clearInterval(photoTimer);
         photoTimer = 0;
@@ -691,11 +709,32 @@
   }
 
   // A espera vale no banco (para não sumir ao limpar o navegador); o navegador só mostra a contagem.
-  function makeWait(id, challenge, form, input, status) {
+  // Há dois motivos de espera: resposta errada (10 min, só neste enigma) e a abertura do enigma (ele aparece na hora,
+  // mas só aceita respostas 15 min depois do anterior). A contagem mostrada é a maior das duas.
+  function challengeRow(challenge) {
+    return document.querySelector(challenge === 1 ? "#spotify-challenge" : challenge === 2 ? "#gravacao-challenge" : "#arquivo-" + challenge);
+  }
+
+  function clock(totalSeconds) {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+    const seconds = String(totalSeconds % 60).padStart(2, "0");
+    return (hours ? hours + ":" : "") + minutes + ":" + seconds;
+  }
+
+  function makeWait(id, challenge, form, input, status, options = {}) {
     const key = "arquivo7-espera-" + id + "-" + String(name).toLowerCase();
     const submit = form.querySelector("button[type=submit]");
+    const badge = document.createElement("span");
+    badge.className = "abre-em";
+    badge.hidden = true;
+    submit.after(badge);
     let timer = 0;
+    let openingUntil = 0;
     const wait = {
+      opening() {
+        return Math.max(0, openingUntil - Date.now());
+      },
       left() {
         return Math.max(0, (Number(readSetting(key)) || 0) - Date.now());
       },
@@ -703,34 +742,55 @@
         saveSetting(key, String(seconds > 0 ? Date.now() + seconds * 1000 : 0));
         wait.update();
       },
+      setOpening(seconds) {
+        openingUntil = seconds > 0 ? Date.now() + seconds * 1000 : 0;
+        wait.update();
+      },
       // Pergunta ao banco quanto falta (sem rede, vale o que o navegador lembra).
       async sync() {
         try { wait.set(await fetchWait(name, challenge)); } catch { wait.update(); }
+        if (challenge > 1) {
+          try { wait.setOpening(await fetchOpening(name, challenge)); } catch { wait.update(); }
+        }
       },
       update() {
-        const left = wait.left();
+        const wrong = wait.left();
+        const opening = wait.opening();
+        const left = Math.max(wrong, opening);
+        const row = challengeRow(challenge);
+        const rowStatus = row && row.querySelector(".challenge-status");
+        if (opening > 0) {
+          badge.hidden = false;
+          badge.textContent = "responder em " + clock(Math.ceil(opening / 1000));
+          if (rowStatus && !row.hasAttribute("data-complete")) rowStatus.textContent = "abre em " + clock(Math.ceil(opening / 1000));
+        } else {
+          badge.hidden = true;
+          if (rowStatus && !row.hasAttribute("data-complete") && /^abre em/.test(rowStatus.textContent)) rowStatus.textContent = "Pendente";
+        }
         if (left <= 0) {
-          input.disabled = false;
-          submit.disabled = false;
+          if (!(options.extraBlock && options.extraBlock())) {
+            input.disabled = false;
+            submit.disabled = false;
+          }
           if (timer) {
             window.clearInterval(timer);
             timer = 0;
-            status.textContent = "";
+            if (!(options.extraBlock && options.extraBlock())) status.textContent = "";
           }
           return;
         }
         input.disabled = true;
         submit.disabled = true;
         const total = Math.ceil(left / 1000);
-        const minutes = String(Math.floor(total / 60)).padStart(2, "0");
-        const seconds = String(total % 60).padStart(2, "0");
-        status.textContent = "Resposta incorreta. Nova tentativa em " + minutes + ":" + seconds + ".";
+        status.textContent = opening >= wrong
+          ? "Você já pode ler o enigma, mas só responder em " + clock(total) + "."
+          : "Resposta incorreta. Nova tentativa em " + clock(total) + ".";
         if (!timer) timer = window.setInterval(wait.update, 1000);
       },
       // true se ainda está em espera (a tentativa nem é conferida).
       async blocked() {
         await wait.sync();
-        return wait.left() > 0;
+        return wait.left() > 0 || wait.opening() > 0;
       },
       // Manda a tentativa ao servidor. true se está certa; se errada, mostra a espera que o servidor impôs.
       async attempt(answer) {
@@ -739,7 +799,9 @@
           const result = await tryAnswer(name, challenge, answer);
           if (result.certa) return true;
           input.value = "";
-          if (Number(result.espera) > 0) {
+          if (Number(result.aguarde) > 0) {
+            wait.setOpening(Number(result.aguarde));
+          } else if (Number(result.espera) > 0) {
             wait.wrong = true;
             wait.set(Number(result.espera));
           } else if (result.livre) {
@@ -759,6 +821,7 @@
     recording: makeWait("gravacao", 2, recordingForm, recordingInput, recordingStatus),
     original: makeWait("original", 3, originalForm, originalInput, originalStatus),
     blind: makeWait("ponto-cego", 4, blindForm, blindInput, blindStatus),
+    informant: makeWait("informante", 5, informantForm, informantInput, informantStatus, { extraBlock: () => photoDeadline > Date.now() }),
     trap: makeWait("armadilha", 6, trapForm, trapInput, trapStatus),
   };
 
@@ -831,6 +894,7 @@
       showPhotoPenalty();
       return;
     }
+    if (await waits.informant.blocked()) return;
     const typed = informantInput.value.trim();
     let result;
     try {
@@ -840,7 +904,9 @@
       return;
     }
     if (!result.certa) {
-      if (result.penalidade) {
+      if (Number(result.aguarde) > 0) {
+        waits.informant.setOpening(Number(result.aguarde));
+      } else if (result.penalidade) {
         applyPhotoPenalty(result.penalidade);
         refreshPhotoAttempts().catch(() => {});
       } else if (result.livre) {
@@ -858,8 +924,8 @@
     await saveNewProgress("Código confirmado.");
   });
 
-  // Dicas em degraus ("checkpoint"): liberam para todos quando os erros somados e os jogadores presos
-  // chegam ao mínimo. Quem decide é o banco; aqui só se mostra o progresso.
+  // Dicas por tempo: cada jogador recebe a dica 1 depois de 1 h, a 2 depois de 2 h 30 e a 3 depois de 4 h,
+  // contadas a partir da abertura do enigma. Quem decide é o banco; aqui só se mostra a contagem.
   const hintSlots = [
     [1, binaryStatus], [2, recordingStatus], [3, originalStatus],
     [4, blindStatus], [5, informantStatus], [6, trapStatus],
@@ -908,9 +974,8 @@
       parts.box.hidden = false;
       parts.button.textContent = "Dica " + open.length + "/" + levels.length;
       parts.button.disabled = open.length === 0;
-      parts.meter.textContent = next
-        ? "erros " + item.erros + "/" + next.erros_min + " · presos " + item.presos + "/" + item.presos_min
-        : "todas liberadas";
+      parts.next = next ? Date.now() + Number(next.restante) * 1000 : 0;
+      parts.meter.textContent = next ? "próxima dica em " + clock(Math.ceil(Number(next.restante))) : "todas liberadas";
       parts.list.replaceChildren(...open.map((level) => {
         const row = document.createElement("li");
         // **palavra** vira destaque.
@@ -961,6 +1026,16 @@
       status.textContent = "Contador de erros indisponível no momento. Tentando novamente.";
     }
   }
+
+  // A próxima dica abre por tempo: o relógio anda no navegador entre uma consulta e outra ao banco.
+  window.setInterval(() => {
+    for (const parts of hintBoxes.values()) {
+      if (!parts.next || parts.box.hidden) continue;
+      const left = Math.ceil((parts.next - Date.now()) / 1000);
+      if (left <= 0) { parts.next = 0; refreshHints(); continue; }
+      parts.meter.textContent = "próxima dica em " + clock(left);
+    }
+  }, 1000);
 
   async function refreshHints() {
     if (!name || document.hidden) return;

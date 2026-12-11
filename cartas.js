@@ -23,7 +23,7 @@
   document.querySelector("#player-name").textContent = name;
   document.querySelector("#logout").addEventListener("click", () => {
     leaveGame();
-    location.href = "/";
+    if (window.irPara) window.irPara("/"); else location.href = "/";
   });
 
   function paragraphs(text) {

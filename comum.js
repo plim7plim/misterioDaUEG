@@ -194,6 +194,18 @@ async function fetchWait(name, challenge) {
   return Number(await response.json()) || 0;
 }
 
+// Segundos que faltam para o enigma aceitar respostas (ele aparece na hora, mas só abre 15 min depois do anterior).
+async function fetchOpening(name, challenge) {
+  const response = await fetch(restUrl + "/rpc/arquivo_abertura", {
+    method: "POST",
+    headers: await ownerHeaders(name),
+    body: JSON.stringify({ p_desafio: challenge }),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Não foi possível ler a abertura.");
+  return Number(await response.json()) || 0;
+}
+
 // Contador público de erros: {jogadores: [{nickname, e1..e6, total}], totais: [6 números]}.
 async function fetchErrors() {
   const response = await fetch(restUrl + "/rpc/arquivo_erros", {
