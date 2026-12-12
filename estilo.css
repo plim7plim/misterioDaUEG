@@ -109,6 +109,26 @@ form label { display: block; margin-bottom: 6px; color: #aaa; }
 .inline-form input { width: 20ch; max-width: 100%; }
 .answer-controls { display: flex; flex-wrap: wrap; gap: 6px; }
 .answer-controls input { flex: 1 1 18ch; min-width: 0; }
+
+/* O arquivo em investigação, com o formulário original e suas pistas. */
+.dossie-atual {
+  clear: both;
+  margin: 14px 0 12px;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 0 9px rgba(111, 143, 255, .12);
+}
+.dossie-numero { margin-right: 4px; color: #999; font-weight: normal; }
+.dossie-atual h2 { margin: 0; padding: 5px 8px; font-size: inherit; text-transform: none; }
+.dossie-atual > table > tbody > tr.answer-row > td { padding: 10px 8px; border: 0; border-top: 1px dotted #333; }
+.dossie-atual table { table-layout: fixed; }
+.dossie-atual .scoreboard { table-layout: auto; }
+.dossie-atual .answer-controls { align-items: center; gap: 8px; }
+.dossie-atual .answer-controls button { min-height: 42px; }
+.dossie-atual .answer-controls .abre-em { margin-left: 0; }
+@media (max-width: 520px) {
+  .dossie-atual .answer-controls > * { flex: 1 1 100%; }
+  .dossie-atual .answer-controls input { min-height: 44px; font-size: 16px; }
+}
 form label.segunda-chave { margin-top: 12px; }
 .answer-status { margin: 6px 0 0; color: #999; }
 .answer-status:empty { margin: 0; }

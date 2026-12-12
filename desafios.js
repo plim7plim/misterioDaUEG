@@ -1105,5 +1105,37 @@
     window.setInterval(refreshPhotoPenalty, 15000);
   }
 
+  const dossier = document.querySelector(".dossie-atual");
+  const dossierContents = document.querySelector("#dossie-conteudo");
+  const files = [...document.querySelectorAll(".files > tbody > .answer-row")].map((answer) => {
+    const heading = answer.previousElementSibling;
+    const anchor = document.createComment("Posição original do formulário");
+    answer.before(anchor);
+    return { answer, heading, anchor };
+  });
+  let openFile;
+
+  function updateDossier() {
+    const next = files.find(({ heading, answer }) => !heading.hasAttribute("data-complete") && !answer.hidden);
+    if (next === openFile) return;
+    if (openFile) {
+      openFile.anchor.after(openFile.answer);
+      openFile.heading.hidden = false;
+    }
+    openFile = next;
+    dossier.hidden = !next;
+    if (!next) return;
+    document.querySelector("#dossie-numero").textContent = "[" + next.heading.cells[0].textContent + "]";
+    document.querySelector("#dossie-titulo").textContent = next.heading.cells[1].textContent;
+    next.heading.hidden = true;
+    dossierContents.append(next.answer);
+  }
+
+  const progressObserver = new MutationObserver(updateDossier);
+  for (const { heading, answer } of files) {
+    progressObserver.observe(heading, { attributeFilter: ["data-complete"] });
+    progressObserver.observe(answer, { attributeFilter: ["hidden"] });
+  }
+  updateDossier();
   start();
 })();

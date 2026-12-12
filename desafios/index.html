@@ -99,7 +99,12 @@
     <p id="status" class="meta" role="status"></p>
     <aside id="curador" class="curador" aria-live="polite" hidden></aside>
 
-    <table class="files">
+    <section class="dossie-atual" aria-labelledby="dossie-titulo" hidden>
+      <h2><span class="dossie-numero" id="dossie-numero"></span> <span id="dossie-titulo"></span></h2>
+      <table role="presentation"><tbody id="dossie-conteudo"></tbody></table>
+    </section>
+
+    <table class="files" aria-label="Arquivos da investigação">
       <tbody>
         <tr id="spotify-challenge"><td class="num">01</td><td>A Fita</td><td class="challenge-status">Pendente</td></tr>
         <tr class="answer-row" id="answer-row">
