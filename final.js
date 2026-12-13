@@ -141,6 +141,12 @@
       form.append(...blocos, el("div", "answer-controls"));
       form.lastChild.append(enviar);
       form.append(status);
+      const caderno = el("a", "livro-caderno", "[ consultar minhas evidências ]");
+      caderno.href = "/acervos/#minhas-evidencias";
+      caderno.target = "_blank";
+      caderno.rel = "noopener";
+      caderno.setAttribute("aria-label", "Consultar minhas evidências em outra aba");
+      form.prepend(caderno);
 
       function esperar(segundos) {
         parar();

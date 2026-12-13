@@ -306,6 +306,20 @@ div.carta summary, details.carta-capitulo summary { transition: color .15s; }
 
 /* As listas começam abaixo do olho flutuante, para todas as caixas terem a mesma largura */
 #cartas-lista, #capitulos { clear: right; }
+.caderno { clear: both; margin: 14px 0; padding: 8px 10px; border: 1px solid #2a2a2a; box-shadow: 0 0 9px rgba(111, 143, 255, .12); }
+.caderno summary { color: #9aafff; cursor: pointer; }
+#caderno-contagem { float: right; margin-left: 8px; color: #aaa; font-variant-numeric: tabular-nums; }
+.caderno[open] summary { margin-bottom: 8px; }
+.caderno-entrada { padding: 8px 0; border-top: 1px dotted #333; }
+.caderno-arquivo { margin: 0 0 2px; color: #999; font-size: 11px; text-transform: uppercase; }
+.caderno-nota { margin: 6px 0 2px; padding-left: 8px; border-left: 1px solid #444; white-space: pre-wrap; overflow-wrap: anywhere; }
+.caderno-editar { color: #9aafff; cursor: pointer; }
+.caderno-entrada label { display: block; margin-top: 6px; }
+.caderno-entrada textarea { display: block; width: 100%; padding: 6px; font: inherit; color: inherit; background: #080808; border: 1px solid #444; resize: vertical; }
+.documento .fixar-evidencia { display: block; margin-top: 12px; position: relative; z-index: 1; }
+.documento.fixado .documento-abrir-titulo::before, .documento.fixado > strong::before { content: "◆ "; }
+.documento:target { outline: 1px solid #6f8fff; outline-offset: 3px; }
+.livro-caderno { display: inline-block; margin-bottom: 8px; }
 
 /* O olho do 7enigmas leva ao registro original */
 .eye-link { cursor: pointer; }

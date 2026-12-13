@@ -181,6 +181,81 @@
     return figure;
   }
 
+  const caderno = document.querySelector("#minhas-evidencias");
+  const cadernoLista = document.querySelector("#caderno-lista");
+  const cadernoKey = "arquivo7-evidencias:" + name.toLowerCase();
+  const documentos = new Map();
+  let notas;
+  try {
+    notas = new Map(JSON.parse(readSetting(cadernoKey) || "[]"));
+  } catch {
+    notas = new Map();
+  }
+
+  function salvarCaderno() {
+    saveSetting(cadernoKey, JSON.stringify([...notas]));
+  }
+
+  function desenharCaderno() {
+    cadernoLista.replaceChildren();
+    for (const [id, nota] of notas) {
+      const item = documentos.get(id);
+      if (!item) continue;
+      const entrada = document.createElement("div");
+      entrada.className = "caderno-entrada";
+      const arquivo = document.createElement("p");
+      arquivo.className = "caderno-arquivo";
+      arquivo.textContent = "Arquivo " + String(item.number).padStart(2, "0");
+      const link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent = item.heading;
+      link.addEventListener("click", () => {
+        document.querySelector(".filtro-docs button")?.click();
+        const abrir = item.doc.querySelector(".documento-abrir[aria-expanded='false']");
+        abrir?.click();
+        (abrir || item.doc.querySelector("button")).focus({ preventScroll: true });
+        item.doc.scrollIntoView({ block: "center" });
+      });
+      const label = document.createElement("label");
+      label.textContent = "Anotação";
+      const campo = document.createElement("textarea");
+      campo.rows = 2;
+      campo.maxLength = 400;
+      campo.value = nota;
+      campo.addEventListener("input", () => {
+        notas.set(id, campo.value);
+        salvarCaderno();
+      });
+      label.append(campo);
+      const leitura = document.createElement("p");
+      leitura.className = "caderno-nota";
+      leitura.textContent = nota || "Sem anotação.";
+      const editar = document.createElement("button");
+      editar.type = "button";
+      editar.className = "link-button caderno-editar";
+      editar.textContent = "[ editar ]";
+      editar.setAttribute("aria-expanded", "false");
+      label.hidden = true;
+      editar.addEventListener("click", () => {
+        label.hidden = !label.hidden;
+        leitura.hidden = !label.hidden;
+        leitura.textContent = campo.value || "Sem anotação.";
+        editar.textContent = label.hidden ? "[ editar ]" : "[ concluir ]";
+        editar.setAttribute("aria-expanded", String(!label.hidden));
+        if (!label.hidden) campo.focus();
+      });
+      entrada.append(arquivo, link, leitura, label, editar);
+      cadernoLista.append(entrada);
+    }
+    const quantidade = cadernoLista.childElementCount;
+    document.querySelector("#caderno-contagem").textContent = String(quantidade).padStart(2, "0") + (quantidade === 1 ? " fixada" : " fixadas");
+    if (!cadernoLista.childElementCount) {
+      const vazio = document.createElement("p");
+      vazio.textContent = "Nenhuma evidência fixada.";
+      cadernoLista.append(vazio);
+    }
+  }
+
   function openChapter(number, letter) {
     const data = chapters[number - 1];
     const section = document.createElement("section");
@@ -359,6 +434,27 @@
         link.textContent = "abrir o documento original (PDF)";
         doc.append(link);
       }
+      const id = "evidencia-" + number + "-" + lista.children.length;
+      doc.id = id;
+      documentos.set(id, { doc, heading, number });
+      const fixar = document.createElement("button");
+      fixar.type = "button";
+      fixar.className = "fixar-evidencia";
+      const atualizar = () => {
+        const fixado = notas.has(id);
+        doc.classList.toggle("fixado", fixado);
+        fixar.setAttribute("aria-pressed", String(fixado));
+        fixar.textContent = fixado ? "[ fixado × ]" : "[ fixar ]";
+      };
+      atualizar();
+      fixar.addEventListener("click", () => {
+        if (notas.has(id)) notas.delete(id);
+        else notas.set(id, "");
+        salvarCaderno();
+        atualizar();
+        desenharCaderno();
+      });
+      doc.append(fixar);
       lista.append(doc);
     }
     return section;
@@ -395,6 +491,8 @@
     }
     document.querySelector("#chapter-count").textContent = opened + " / 7";
     if (opened > 0) container.before(filterBar());
+    desenharCaderno();
+    if (location.hash === "#minhas-evidencias") caderno.open = true;
   }
 
   // Faz o papel "subir" suavemente (atraso escalonado pela posição). Ver @keyframes subir em estilo.css.
