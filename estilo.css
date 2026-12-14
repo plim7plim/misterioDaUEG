@@ -531,6 +531,16 @@ body { padding-bottom: 76px; }
 .agradecido .redes p { margin: 0; }
 .agradecido-info { flex: 1; min-width: 0; }
 .agradecido-info > p { margin: 0 0 12px; }
+/* Créditos: bloco "Feito por" compacto, com recado ao lado */
+.agradecido { align-items: center; gap: 14px; }
+.agradecido .agradecido-foto { width: 72px; height: 72px; }
+.agradecido .redes li { gap: 8px; margin: 0 0 4px; }
+.agradecido .rede-icone svg { width: 18px; height: 18px; }
+.agradecido .rede-nome { min-width: 64px; }
+.agradecido-info > p { margin: 0 0 6px; }
+.feito-por { flex-wrap: wrap; }
+.feito-por .redes { flex: 0 1 auto; }
+.recado { flex: 1 1 180px; margin: 0; padding: 8px 10px; border: 1px dashed #fff; color: #ccc; }
 
 /* Créditos: pata e patinhos que seguem o cursor */
 .bichinhos { position: fixed; inset: 0; pointer-events: none; z-index: 40; overflow: hidden; }
