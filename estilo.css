@@ -618,9 +618,10 @@ label.livro-peca:has(input:checked) { border-color: #a3201f; background: #140a0a
 .reg-meta dt { color: #777; text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; }
 .reg-meta dd { margin: 0; color: #d8d8d8; }
 .reg-rolagem { overflow-x: auto; }
-.reg-log { width: 100%; border-collapse: collapse; }
-.reg-log th { text-align: left; padding: 6px 12px; color: #777; font-weight: normal; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; border-bottom: 1px solid #2a2a2a; white-space: nowrap; }
-.reg-log td { padding: 5px 12px; border-bottom: 1px dotted #1f1f1f; white-space: nowrap; }
+/* .registro-acesso na frente para vencer ".dossie-atual table { table-layout: fixed }" e as bordas genéricas de th/td */
+.registro-acesso .reg-log { display: table; width: 100%; max-width: none; border-collapse: collapse; table-layout: auto; }
+.registro-acesso .reg-log th { text-align: left; padding: 6px 12px; color: #777; font-weight: normal; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; border: 0; border-bottom: 1px solid #2a2a2a; white-space: nowrap; }
+.registro-acesso .reg-log td { padding: 5px 12px; border: 0; border-bottom: 1px dotted #1f1f1f; white-space: nowrap; vertical-align: middle; }
 .reg-log tbody tr:hover { background: #101010; }
 .reg-seq { color: #666; }
 .reg-hora { color: #e8e8e8; font-variant-numeric: tabular-nums; }
